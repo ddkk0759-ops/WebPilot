@@ -219,6 +219,8 @@ uv sync --locked --extra gym
 
 #### 读表后填写两个输入框
 
+**免安装体验。** [回到一次填错的记录](https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/labels/4)，先退到第 2 步，确认姓名和颜色都对。回到第 4 步，观察姓名的变化。点「逐项核对」看同一题的另一条记录。点[我来试填](https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/practice)可以直接输入，也可以先选框再点表格里的值。练习只在当前页核对。切到「留出组」可查看 18 个新种子上两种任务的完整统计。
+
 在工作台选择「BrowserGym → 读表填写两项」，保持「本地规则」「智能切换」和种子 42。实际运行只需要本机的配套网页、浏览器和 BrowserGym。先看表格里的 Language 和 Gender，再看下面的输入框。页面把这两项的顺序调换了。填写时应先把 Female 填到 Gender，接着把 English 填到 Language，最后提交。点开「核验依据」可以看到 MiniWoB++ 给出的奖励。
 
 把种子换为 101，运行后会见到另一组数据。开始前的示例图仍是种子 42。单框任务叫「读表填写一项」，字段名写在英文指令里。[运行记录和任务边界](../reports/forms-v7/README.md)列出了两种任务的测试方法。

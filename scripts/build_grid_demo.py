@@ -3,23 +3,18 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import re
 from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree
 
-from field_report import embedded_evidence
 from grid_cases import Question, Split, Start, digest, questions
 from grid_inputs import Inputs
 from grid_results import Protocol, Trial, contains_extra, read, success, summarize
-
-from webpilot.web.reliability import script_hash
+from showcase_page import render_experiment
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "scripts" / "showcase"
 DATA = ROOT / "reports" / "grid-v6"
-ASSETS = ROOT / "src" / "webpilot" / "web" / "static"
 ORIGINAL = "b2319b38853c336b1a54dd1fb0df24f39b2d095fa41802c828fdf5d9d74e56b2"
 UPDATED = "619e2c9c6f7359edcc0e892a9c1f199d2e0e50479e02ca17c9bd152c3f985cbe"
 # The experiment kept hashes of user context and images, not the system string.
@@ -151,23 +146,7 @@ def check_pair(one: Protocol, two: Protocol) -> None:
 
 
 def render(data: Data) -> str:
-    script = (SOURCE / "grid.js").read_text("utf-8")
-    if "</script" in script.lower():
-        raise ValueError("不可内嵌的脚本")
-    template = (SOURCE / "grid.html").read_text("utf-8")
-    logo = base64.b64encode((ASSETS / "mark.svg").read_bytes()).decode("ascii")
-    for key, content in {
-        "MARK": "data:image/svg+xml;base64," + logo,
-        "HASH": script_hash(script.encode()),
-        "CSS": (SOURCE / "grid.css").read_text("utf-8"),
-        "SCRIPT": script,
-        "DATA": embedded_evidence(data),
-    }.items():
-        marker = f"%%{key}%%"
-        if marker not in template:
-            raise ValueError(f"模板缺少 {key}")
-        template = template.replace(marker, content)
-    return template
+    return render_experiment("grid", data)
 
 
 def build() -> str:

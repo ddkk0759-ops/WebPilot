@@ -263,6 +263,7 @@ body:has(#experiments[open]) { overflow: hidden; }
 @media (min-width: 780px) {
   #experiments { width: min(840px, 94vw); }
   .experiment-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+  .experiment-list .featured:first-child { grid-column: 1 / -1; }
   .experiment-list a { padding: 17px 2px; }
 }
 @media (max-width: 570px) {

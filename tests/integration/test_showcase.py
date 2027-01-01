@@ -330,6 +330,7 @@ def test_gallery_export_only_packages_reviewed_relatives_and_preserves_ownership
         assert b"<body data-demo>" in bundle.read("WebPilot-Demo/reliability.html")
         assert names == {
             "index.html",
+            "forms.html",
             "field.html",
             "grid.html",
             "reliability.html",
@@ -356,6 +357,7 @@ def test_gallery_export_only_packages_reviewed_relatives_and_preserves_ownership
         }
         for name in (
             "index.html",
+            "forms.html",
             "field.html",
             "grid.html",
             "gallery.html",
@@ -604,9 +606,10 @@ async def test_experiment_choices_are_keyboard_accessible_and_do_not_seek_the_to
     await page.keyboard.press("Tab")
     await expect(dialog.locator("a").first).to_be_focused()
     assert await page.locator("#seek").input_value() == value
-    assert await dialog.locator("a").count() == 12
-    await expect(dialog.locator("a").first).to_have_attribute("href", "field.html")
-    await expect(dialog.locator("a").nth(1)).to_have_attribute("href", "grid.html")
+    assert await dialog.locator("a").count() == 13
+    await expect(dialog.locator("a").first).to_have_attribute("href", "forms.html")
+    await expect(dialog.locator("a").nth(1)).to_have_attribute("href", "field.html")
+    await expect(dialog.locator("a").nth(2)).to_have_attribute("href", "grid.html")
     await expect(dialog.locator('a[href*="group=fragments"]')).to_have_count(1)
     await expect(dialog.locator('a[href*="study=timetable"]')).to_have_count(1)
     await expect(dialog.locator('a[href*="study=retry"]')).to_have_count(1)

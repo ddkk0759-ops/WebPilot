@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="在同一张 MiniWoB++ 表上逐步复查本机 Qwen3-VL-4B 的填写动作，或自己配对字段。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '%%HASH%%'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="%%MARK%%">
+  <title>填对两格后，为什么还会失败？ · WebPilot</title>
+  <style>%%CSS%%</style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="%%MARK%%" alt="" width="30" height="30">WebPilot</a>
+    <span class="crumb">MiniWoB++　/　读表填表</span>
+    <a class="more" href="grid.html">只读问答</a>
+    <a href="index.html">返回导览</a>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1 id="headline">填对两格后，为什么还会失败？</h1>
+        <p id="lead">复查一次真实的本机模型运行。逐步查看两个框的变化，或自己试填。</p>
+      </div>
+      <div class="picker">
+        <label class="visually-hidden" for="sample">选择任务和种子</label>
+        <select id="sample"></select>
+        <button id="next-sample" type="button">换一题 <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <noscript>请在浏览器里启用 JavaScript 查看离线记录和练习。</noscript>
+    <section class="workspace" aria-label="填表实验">
+      <div class="surface">
+        <div class="toolbar">
+          <div class="switch" role="group" aria-label="查看方式">
+            <button type="button" data-mode="labels">只认标签</button>
+            <button type="button" data-mode="paired">逐项核对</button>
+            <button type="button" data-mode="practice">我来试填</button>
+          </div>
+          <span id="phase"></span>
+        </div>
+        <div class="question">
+          <div id="ask"></div>
+          <p lang="en" id="goal"></p>
+        </div>
+        <div class="columns">
+          <div>
+            <h2>来源表格</h2>
+            <table id="source" aria-label="同一种子重新打开的页面原文">
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="destination">
+            <div class="title"><h2>目标表单</h2><span id="matched"></span></div>
+            <div id="boxes" role="group" aria-label="待填项目"></div>
+            <div id="replayed">已记录的动作</div>
+            <div id="practice-actions" hidden>
+              <button type="button" id="verify">核对填写</button>
+              <button type="button" id="reset">重填</button>
+            </div>
+          </div>
+        </div>
+        <div id="explanation" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>
+      <aside>
+        <div id="walk">
+          <div class="title"><h2>模型动作</h2><span id="progress"></span></div>
+          <ol id="steps" aria-label="选择一步查看执行结果"></ol>
+          <div id="controls">
+            <button type="button" id="prev">上一步</button>
+            <button type="button" id="play">从头播放</button>
+            <button type="button" id="next">下一步</button>
+          </div>
+        </div>
+        <div id="help" hidden>
+          <h2>试试按标签填写</h2>
+          <p>先选择一个输入框，再点表格里的值。键盘操作也可以直接输入原文。</p>
+          <p>全部填好后点「核对填写」。注意表格和输入框的顺序可能不同。</p>
+          <p>练习只在当前页面核对，不会调用模型或提交到网站。不要填写个人资料。</p>
+          <button type="button" id="show-answer">看模型怎样完成</button>
+        </div>
+      </aside>
+    </section>
+    <p class="caption" id="caption"></p>
+    <section class="records" aria-labelledby="results">
+      <div class="title">
+        <h2 id="results">同一题的模型记录</h2>
+        <div class="switch small" role="group" aria-label="查看统计范围">
+          <button type="button" data-group="case">本题</button>
+          <button type="button" data-group="dev">开发组</button>
+          <button type="button" data-group="holdout">留出组</button>
+        </div>
+      </div>
+      <div id="stats"></div>
+      <p class="note" id="scope"></p>
+      <details id="raw"><summary>看这道题的原始动作和每步开销</summary><div id="logs"></div></details>
+      <details>
+        <summary>页面和分数从哪里来？</summary>
+        <p>这里展示本机 Qwen3-VL-4B 在 BrowserGym 的 MiniWoB++ 环境中的真实决策。表格来自同一任务和种子的再次运行，按原文重新排版。显示的输入框状态由已记录的动作在新浏览器中逐步复现，并和环境的终止奖励核对。没有在线推理。</p>
+        <p>原版遇到无名输入框时没有记录框号，因此只展示动作清单。「只认标签」会从网页布局识别未关联的标签。「逐项核对」还根据可见原文提示下一处差异，并在不匹配时拦截提交。两者的操作仍由模型决定。环境正奖励计为通过，零奖励和没有完成提交均未通过。</p>
+        <p>两项任务共用相同的版本和预算，每次最多 6 步。只认标签的额外对照仅在开发组测过。留出组使用相同模板的新种子。不得由此推断任意网站的填表能力。</p>
+      </details>
+      <details><summary>MiniWoB++ 许可</summary><pre lang="en">%%LICENSE%%</pre></details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span id="origin">WebPilot · 本机运行记录</span>
+    <a href="field.html#repeat">试试同名站点 →</a>
+  </footer>
+  <script id="records" type="application/json">%%DATA%%</script>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>
