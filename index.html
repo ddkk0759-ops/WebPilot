@@ -277,7 +277,6 @@ body:has(#experiments[open]) { overflow: hidden; }
 @media (min-width: 780px) {
   #experiments { width: min(840px, 94vw); }
   .experiment-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
-  .experiment-list .featured:first-child { grid-column: 1 / -1; }
   .experiment-list a { padding: 17px 2px; }
 }
 @media (max-width: 570px) {
@@ -300,16 +299,19 @@ body:has(#experiments[open]) { overflow: hidden; }
       <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMyNzU5ZWMiLz4KICA8cGF0aCBkPSJNNiAxNy43IDI5IDYuOWwtOC45IDIzLjItMy45LTkuNi03LjktMS42TDYgMTcuN1oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTYuMyAyMC41IDkuNi0xMC4yLTEyLjEgOS42WiIgZmlsbD0iIzI3NTllYyIvPgogIDxwYXRoIGQ9Im0xMi41IDIzLTMuOSA0LjRtMS4xLTUuNi0yIDIuMSIgc3Ryb2tlPSIjYThkZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" width="34" height="34" alt="">WebPilot</div>
       <div class="tagline">多模态自主浏览器智能体</div>
       <div class="marker" id="edition"><i></i></div>
-      <button class="link latest" id="latest" type="button" aria-haspopup="dialog" aria-controls="experiments">新版实验 <span>V7</span></button>
+      <button class="link latest" id="latest" type="button" aria-haspopup="dialog" aria-controls="experiments">新版实验 <span>V8</span></button>
       <a class="link" href="report.html#reports/lab-optimized">评测报告 <span aria-hidden="true">↗</span></a>
     </header>
     <dialog id="experiments" aria-labelledby="experiment-title">
       <div class="experiment-head">
-        <div><span>WEBPILOT　/　V7</span><h2 id="experiment-title">从一条指令到一次操作</h2></div>
+        <div><span>WEBPILOT　/　V8</span><h2 id="experiment-title">从一条指令到一次操作</h2></div>
         <button type="button" aria-label="关闭新版实验" autofocus>×</button>
       </div>
       <p>亲手试一次，或打开下方的实验记录。演示不会调用模型或提交任务。</p>
       <div class="experiment-list">
+        <a class="featured" href="changes.html">
+          <span>V8</span><div><strong>座位换了，旧表单还能交吗？</strong><small>做一道判断题，看看三版程序实际提交了什么。</small></div>
+        </a>
         <a class="featured" href="forms.html">
           <span>V7</span><div><strong>填对两格后，为什么还会失败？</strong><small>回到第 4 步，看模型改写了哪一项。也可以自己试填。</small></div>
         </a>

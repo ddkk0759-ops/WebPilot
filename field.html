@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="交换两行时间，看看 WebPilot 如何检查回答是否来自正确的行和列。可在浏览器中直接操作。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qPfi412IYynphMs6zUcZDrSul5Xf3QSFpOozA31wIpE='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zC5jN4dIOcPJbIFBEOUw/nRhxS5B3vIkHpuUooda2Uo='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMyNzU5ZWMiLz4KICA8cGF0aCBkPSJNNiAxNy43IDI5IDYuOWwtOC45IDIzLjItMy45LTkuNi03LjktMS42TDYgMTcuN1oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTYuMyAyMC41IDkuNi0xMC4yLTEyLjEgOS42WiIgZmlsbD0iIzI3NTllYyIvPgogIDxwYXRoIGQ9Im0xMi41IDIzLTMuOSA0LjRtMS4xLTUuNi0yIDIuMSIgc3Ryb2tlPSIjYThkZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
   <title>西门的末班车是几点？ · WebPilot 交互实验</title>
   <style>* { box-sizing: border-box; }
@@ -459,9 +459,10 @@ footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); col
     else if (node.hasAttribute("aria-checked")) checked = node.getAttribute("aria-checked") === "true";
     const options = node.options ? Array.from(node.options).slice(0, 50).map(o => clean(o.label, 80)) : [];
     const value = hidden ? "" : node.options ? node.selectedOptions?.[0]?.label : node.value;
+    const exact = role === "textbox" || role === "searchbox";
     const control = {
       role, ref, name, text, context: near, sensitive: hidden, options, popup: popup(node),
-      value: clean(value), href: clean(node.href, 600),
+      value: exact ? String(value ?? "").slice(0, 160) : clean(value), href: clean(node.href, 600),
       disabled: node.matches(":disabled,[aria-disabled=true]"), checked,
       box: boxOf(box), visible: !clipped(node.parentElement, box)
     };
