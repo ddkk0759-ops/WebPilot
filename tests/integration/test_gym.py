@@ -218,3 +218,29 @@ async def test_standalone_gym_replay_uses_real_viewport_and_reward(browser, tmp_
     await expect(page.locator("#counter")).to_have_text("2 / 2")
     await expect(page.locator("#inspect")).to_contain_text("奖励 1")
     await context.close()
+
+
+@pytest.mark.parametrize(
+    ("name", "visited"),
+    [("click-tab-2", ["Tab #2"]), ("click-collapsible-2-nodelay", ["Section #1", "Section #2"])],
+)
+async def test_development_pages_advance_only_after_visible_state_changes(
+    name, visited, monkeypatch
+):
+    from webpilot.eval.miniwob import MiniwobPlanner
+
+    steps = TraceCollector()
+    decide = MiniwobPlanner.decide
+
+    async def check_instruction(self, turn):
+        assert turn.goal == turn.memory.facts.goal
+        assert "请 click 编号" in turn.context or "直接 click 编号" in turn.context
+        return await decide(self, turn)
+
+    monkeypatch.setattr(MiniwobPlanner, "decide", check_instruction)
+    result = await run_gym(name, seed=42, settings=Settings(), events=steps)
+    assert result.status == Status.SUCCEEDED, result.reason
+    assert result.check.evidence[-1] == "reward=1"
+    assert [step.element for step in steps.trace] == [*visited, "dignissim"]
+    assert all(step.tool == "click" for step in steps.trace)
+    assert result.metrics.usage.calls == 0

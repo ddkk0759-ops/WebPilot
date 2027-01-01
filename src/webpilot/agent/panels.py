@@ -19,14 +19,14 @@ class PanelChoice:
     target: Element | None = None
 
 
-def _group(obs: Observation) -> list[Element]:
+def panel_headings(obs: Observation) -> list[Element]:
     if (
         not obs.url.startswith("miniwob://")
         or "dom" not in obs.channels
         or obs.modal
         or obs.truncated
         or obs.unnumbered
-        or any(el.disabled or not el.visible or not el.name for el in obs.elements)
+        or any(el.disabled or el.sensitive or not el.visible or not el.name for el in obs.elements)
         or len({el.id for el in obs.elements}) != len(obs.elements)
     ):
         return []
@@ -51,7 +51,7 @@ class PanelProgress:
         self._seen: set[str] = set()
 
     def observe(self, obs: Observation) -> None:
-        tabs = _group(obs)
+        tabs = panel_headings(obs)
         key = (obs.url, tuple(tab.name for tab in tabs)) if tabs else None
         if key != self._key:
             self._seen.clear()
@@ -60,7 +60,7 @@ class PanelProgress:
 
     def choose(self, goal: str, obs: Observation) -> PanelChoice | None:
         match = _FIND_LINK.fullmatch(goal)
-        if not match or not (tabs := _group(obs)):
+        if not match or not (tabs := panel_headings(obs)):
             return None
         links = [el for el in obs.elements if el.role == "link" and el.name == match[1]]
         if len(links) > 1:

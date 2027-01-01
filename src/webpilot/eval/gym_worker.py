@@ -66,6 +66,16 @@ def observation(raw: dict[str, Any], dom: dict[str, Any], task: str, mode: Mode)
         for bid, info in headings.items()
     ):
         panels, headings = None, {}
+    if panels and any(
+        not props.get(link["bid"], {}).get("bbox")
+        or (
+            mode != Mode.DOM
+            and (label := access.get(link["bid"], {}).get("name", {}).get("value", ""))
+            and compact(label) != compact(link["name"])
+        )
+        for link in panels["links"]
+    ):
+        panels, headings = None, {}
     for item in dom["nodes"]:
         bid = item["bid"]
         if panels and bid in panels["aliases"]:

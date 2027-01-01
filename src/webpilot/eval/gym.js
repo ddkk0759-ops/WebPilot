@@ -92,6 +92,7 @@
       const bid = tab.getAttribute('bid'), id = tab.getAttribute('aria-controls');
       const section = id && document.getElementById(id);
       if (!bid || !section || section.getAttribute('role') !== 'tabpanel' ||
+          document.querySelectorAll('#' + CSS.escape(id)).length !== 1 ||
           sections.has(section) || section.contains(tab) || tab.contains(section)) return null;
       const open = selected === 'true';
       if (Boolean(shown(section)) !== open ||
@@ -117,11 +118,22 @@
     }
     const links = [...nodes, ...probes].filter(n => n.role === 'link' && !aliases.includes(n.bid));
     if (links.length && !active) return null;
-    const inside = new Set(active ? [...active.querySelectorAll('[bid]')].map(e => e.getAttribute('bid')) : []);
+    const inside = new Map();
+    if (active) {
+      for (const el of active.querySelectorAll('[bid],a[href],[role=link],span')) {
+        if (!shown(el) || el.closest('[aria-hidden=true],[inert],[hidden]')) continue;
+        const bid = el.getAttribute('bid');
+        if (!bid || inside.has(bid)) return null;
+        inside.set(bid, el);
+      }
+    }
     if (links.some(link => !inside.has(link.bid))) return null;
     const bids = [...entries.map(e => e.bid), ...aliases, ...links.map(l => l.bid)];
     if (new Set(bids).size !== bids.length || links.some(link => link.disabled)) return null;
-    return {entries, aliases, links:links.map(({bid,name}) => ({bid,name}))};
+    return {entries, aliases, links:links.map(({bid,name}) => {
+      const el = inside.get(bid);
+      return {bid, name, href:el.getAttribute('href'), label:el.getAttribute('aria-label')};
+    })};
   }
   // A new control can appear before BrowserGym assigns it a bid. Count it for
   // invalidation only. It cannot become a target until a fresh observation.

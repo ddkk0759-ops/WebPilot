@@ -13,6 +13,7 @@ import httpx
 from pydantic import Field, ValidationError, field_validator
 
 from webpilot.agent.context import Turn, make_context
+from webpilot.agent.panels import panel_headings
 from webpilot.agent.planner import PlannerError
 from webpilot.agent.tables import static_table
 from webpilot.config import ModelConfig
@@ -44,12 +45,25 @@ _TABLE = (
 )
 
 
+_PANELS = (
+    _RULES
+    + """
+在同一页面内找指定链接。每次只输出一个 JSON 对象，不写思考过程。
+页面内的区域标题和链接都用 click。target 写当前控件方括号里的整数，value 写空字符串。每步编号可能变化。
+可见链接精确匹配时直接点击，找不到时点击一个未查看的区域标题。不要重复开关同一区域。
+点击的格式为 {"intent":"查看区域","tool":"click","target":2,"value":""}。按当前页面选择编号。
+页面还在更新时可用 wait，无法确定时用 stop 并在 value 中说明原因。这两种操作 target 写 null。"""
+)
+
+
 def system_prompt(obs: Observation) -> str:
-    """Remove the numbered click example only on a control-free table page.
+    """Offer a smaller action vocabulary on verified panel and table pages.
 
     Select from fixed instructions. Neither the goal, the verifier's query nor
     any page text is interpolated into the system message.
     """
+    if panel_headings(obs):
+        return _PANELS
     return _TABLE if static_table(obs) else SYSTEM
 
 

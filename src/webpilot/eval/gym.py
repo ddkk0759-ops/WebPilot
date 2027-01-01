@@ -18,6 +18,7 @@ from uuid import uuid4
 import httpx
 
 from webpilot.agent.loop import AgentLoop, Events
+from webpilot.agent.memory import TraceMemory
 from webpilot.agent.model import ModelPlanner
 from webpilot.agent.planner import Planner
 from webpilot.config import Settings
@@ -215,6 +216,9 @@ async def run_gym(
     try:
         async with asyncio.timeout(request.budget.seconds), AsyncExitStack() as stack:
             request.goal = await session.start()
+            # Reset supplies the actual instruction. The placeholder task name
+            # used while timing startup must never become the memory's goal.
+            loop.memory = TraceMemory(goal=request.goal)
             if on_goal:
                 on_goal(request.goal)
             planner: Planner
