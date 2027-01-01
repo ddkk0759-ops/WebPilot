@@ -70,6 +70,10 @@ def test_an_accepted_distractor_is_not_a_success(grid):
     row.inspect(q, "live")
     assert not scores.success(row, q)
     assert not scores.correct(q.answer + " 号", q)
+    assert scores.contains_extra(q.answer + " 号", q)
+    assert not scores.contains_extra(q.answer, q)
+    assert not scores.contains_extra(q.neighbor, q)
+    assert not scores.contains_extra(None, q)
 
 
 def test_partial_prefix_rejects_tampered_rows_reordering_and_incomplete_lines(grid, tmp_path):
@@ -112,3 +116,9 @@ def test_injected_proposal_must_be_the_neighbor_and_free(grid):
     wrong.usage.calls = 1
     with pytest.raises(ValueError):
         row.inspect(q, "neighbor")
+
+
+def test_archive_index_matches_every_record_and_rescored_result(grid):
+    _, scores = grid
+    directory = Path(__file__).resolve().parents[2] / "reports" / "grid-v6"
+    assert scores.recount(directory) == (directory / "results.json").read_text("utf-8")

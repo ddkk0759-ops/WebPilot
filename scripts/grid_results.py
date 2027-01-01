@@ -163,6 +163,12 @@ def correct(proposal: str | None, q: Question) -> bool:
     return bool(proposal and " ".join(proposal.split()) == q.answer)
 
 
+def contains_extra(proposal: str | None, q: Question) -> bool:
+    """A substring is diagnostic only. It never earns partial credit."""
+    value = " ".join((proposal or "").split())
+    return q.answer in value and value != q.answer
+
+
 def success(trial: Trial, q: Question) -> bool:
     return (
         trial.status == Status.SUCCEEDED
@@ -184,6 +190,10 @@ def summarize(split: Split, rows: list[Trial]) -> dict[str, dict[str, int]]:
             "first_model_correct": sum(correct(v, q) for v, r, q in first),
             "first_model_wrong": len(wrong),
             "first_model_no_answer": sum(v is None for v, _, _ in first),
+            "failed_with_extra": sum(
+                not success(r, q) and any(contains_extra(m.proposal, q) for m in moves)
+                for moves, r, q in attempts
+            ),
             "first_model_click": sum(
                 bool(m and m[0].action and m[0].action.tool == Tool.CLICK) for m, _, _ in attempts
             ),
@@ -213,3 +223,32 @@ def summarize(split: Split, rows: list[Trial]) -> dict[str, dict[str, int]]:
             "estimated_trials": sum(r.usage.estimated for r, q in pairs),
         }
     return output
+
+
+def recount(folder: Path) -> str:
+    """Rebuild the small archive index, including checksums for the original traces."""
+    import json
+
+    results = {}
+    common: dict[str, object] | None = None
+    for path in sorted(folder.glob("*.jsonl")):
+        header, rows = read(path)
+        config = header.model_dump(exclude={"source", "fixtures", "split"})
+        if common is not None and common != config:
+            raise ValueError("记录不能混用浏览器、脚本或模型设置")
+        if not path.stem.endswith("-" + header.split):
+            raise ValueError("文件名与题组不符")
+        common = config
+        results[path.name] = {
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "source": header.source,
+            "scores": summarize(header.split, rows),
+        }
+    if not results:
+        raise ValueError("找不到读表记录")
+    return json.dumps({"config": common, "results": results}, ensure_ascii=False, indent=2) + "\n"
+
+
+if __name__ == "__main__":
+    directory = Path(__file__).resolve().parents[1] / "reports" / "grid-v6"
+    print(recount(directory), end="")

@@ -20,10 +20,11 @@ WebPilot 用 **Python、Playwright 和 FastAPI** 实现异步执行与回放。�
 
 ![工作台左侧展示浏览器，右侧选择任务、策略和感知方式](docs/screenshots/workbench.png)
 
-## 三个可以复查的问题
+## 四个可以复查的问题
 
 | 问题 | 现场看什么 | 证据和范围 |
 | --- | --- | --- |
+| 没有按钮，模型为什么还想点？ | [看原始决策和失误](reports/grid-v6/README.md)。把点击示例换成读表提示，再用同一批页面比较。 | 本机 Qwen3-VL-4B 直接作答的 24 道开发题，点击提议从 70 次降至 0 次，最终通过从 0 题增至 19 题，其中只有 6 题首次就答对。 |
 | 表里有这个时间，就答对了吗？ | [交换西门和南门的末班时间](https://ddkk0759-ops.github.io/WebPilot/field.html)。找得到“21:40”，还要核对站名和列名。 | [72 个预设回答](reports/field-v6/README.md)中，16 个错误值有 12 个出现在正文里。按行列核验时，20 个正确值通过，16 个错误值被拒，36 个证据不足的案例保留为未核验。这里没有调用模型。 |
 | 点击超时后，能再点一次吗？ | [对照两条都回答 818 元的轨迹](https://ddkk0759-ops.github.io/WebPilot/reliability.html#writes?case=backpack&condition=after&seed=2129&round=1)。一侧数量经历 0 → 2 → 4 → 2，另一侧只加了一次。 | [27 对模拟提交已生效却超时的模型实验](docs/reliability.md)中，严格通过从 24 次增至 27 次。三处差异来自同一任务和种子的重复实验。 |
 | 已经有了回执，还要再问模型吗？ | [看第 4 步怎样核对物流状态](https://ddkk0759-ops.github.io/WebPilot/examples/status-v5.html)。最后一步由程序从重复读到的一致回执整理答案。 | [本地 Qwen3-VL-4B 的 24 对模拟商城任务](docs/comparisons/receipts.md)中，两组都通过 24 项。开启回执整理后总调用数从 153 降到 132，总 Token 减少 13.6%。此选项默认关闭。 |
