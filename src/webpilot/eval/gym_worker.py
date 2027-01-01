@@ -17,7 +17,7 @@ from playwright.sync_api import Page
 from webpilot.agent.transcription import read_form_rows, transcription
 from webpilot.browser.listeners import gym_click_refs
 from webpilot.browser.perception import _MARK, AX_CONTROLS, choose_channels, compact, fingerprint
-from webpilot.eval.miniwob import TASKS, translate
+from webpilot.eval.miniwob import BENCH_TASKS, translate
 from webpilot.models import Action, Box, Element, Mode, Observation, Tab, Tool
 
 # Read only visible, marked controls. MiniWoB links may be spans with click handlers.
@@ -251,7 +251,7 @@ def main() -> None:
     from browsergym.core.action.highlevel import HighLevelActionSet
 
     task, seed, mode_value = sys.argv[1:4]
-    if task not in TASKS or not os.environ.get("MINIWOB_URL", "").startswith("file:///"):
+    if task not in BENCH_TASKS or not os.environ.get("MINIWOB_URL", "").startswith("file:///"):
         raise ValueError("MiniWoB 只支持已安装的本地评测任务")
     mode = Mode(mode_value)
     actions = HighLevelActionSet(subsets=["bid"], multiaction=False, strict=True)

@@ -4,7 +4,7 @@ import pytest
 
 from webpilot.config import Settings
 from webpilot.eval.gym import check_gym, run_gym
-from webpilot.eval.miniwob import CORE_TASKS, TASKS
+from webpilot.eval.miniwob import CORE_TASKS, PANEL_TASKS, PANELS_SHA256, TASKS, fixture_digest
 from webpilot.eval.report import TraceCollector
 from webpilot.models import Mode, Policy, Status
 
@@ -19,6 +19,10 @@ def gym_available():
         if os.environ.get("WEBPILOT_REQUIRE_GYM") == "1":
             raise
         pytest.skip(str(error))
+
+
+def test_navigation_benchmark_uses_the_expected_pages_and_ui_support_files():
+    assert fixture_digest(check_gym(PANEL_TASKS), PANEL_TASKS) == PANELS_SHA256
 
 
 @pytest.mark.parametrize("cases", [CORE_TASKS, TASKS, ("read-table",), ("click-link",)])

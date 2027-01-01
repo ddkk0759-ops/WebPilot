@@ -13,7 +13,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from webpilot.agent.loop import Events
-from webpilot.eval.miniwob import TASKS
+from webpilot.eval.miniwob import BENCH_TASKS, TASKS
 from webpilot.lab.scenarios import SCENARIOS
 from webpilot.models import (
     ActionEffect,
@@ -43,8 +43,8 @@ class Experiment(Schema):
 
     @model_validator(mode="after")
     def valid_grid(self) -> Experiment:
-        allowed = tuple(SCENARIOS) if self.suite == "lab" else TASKS
-        self.cases = self.cases or allowed
+        allowed = tuple(SCENARIOS) if self.suite == "lab" else BENCH_TASKS
+        self.cases = self.cases or (allowed if self.suite == "lab" else TASKS)
         if self.policy == Policy.LOCAL and Mode.VISION in self.modes:
             raise ValueError("纯视觉模式不支持本地规则基线")
         if self.reuse_navigation and (

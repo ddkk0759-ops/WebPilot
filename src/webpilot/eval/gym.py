@@ -21,7 +21,7 @@ from webpilot.agent.loop import AgentLoop, Events
 from webpilot.agent.model import ModelPlanner
 from webpilot.agent.planner import Planner
 from webpilot.config import Settings
-from webpilot.eval.miniwob import CORE_TASKS, TASKS, MiniwobPlanner
+from webpilot.eval.miniwob import BENCH_TASKS, CORE_TASKS, MiniwobPlanner
 from webpilot.models import (
     Budget,
     Check,
@@ -55,7 +55,7 @@ def check_gym(cases: tuple[str, ...] = CORE_TASKS) -> Path:
     if not available:
         raise ValueError("缺少 BrowserGym，请先运行 uv sync --extra gym")
     root = miniwob_path()
-    if not cases or not set(cases).issubset(TASKS):
+    if not cases or not set(cases).issubset(BENCH_TASKS):
         raise ValueError("不支持的 MiniWoB++ 任务列表")
     if not all((root / (task + ".html")).is_file() for task in cases):
         raise ValueError("未找到 MiniWoB++ 本地网页，请先运行 ./scripts/setup-miniwob.sh")
@@ -68,7 +68,7 @@ class WorkerFailure(RuntimeError):
 
 class GymEnv:
     def __init__(self, task: str, seed: int, mode: Mode, record: bool) -> None:
-        if task not in TASKS:
+        if task not in BENCH_TASKS:
             raise ValueError("不支持的 MiniWoB 任务")
         self.task = task
         self.seed = seed

@@ -17,7 +17,7 @@ from webpilot.browser.session import chromium
 from webpilot.config import Settings
 from webpilot.eval.benchmark import benchmark
 from webpilot.eval.gym import check_gym, run_gym
-from webpilot.eval.miniwob import TASKS
+from webpilot.eval.miniwob import BENCH_TASKS, PANEL_TASKS, TASKS
 from webpilot.eval.report import Experiment, Trial
 from webpilot.lab.intent import prepare_request
 from webpilot.lab.scenarios import SCENARIOS
@@ -154,7 +154,7 @@ def parser() -> argparse.ArgumentParser:
         help="在内置商城模型自动模式中，用两次公开页面读取复核不可行条件，提前停止",
     )
     gym = sub.add_parser("gym", help="运行单个 BrowserGym / MiniWoB++ 任务并查看环境奖励")
-    gym.add_argument("--case", required=True, choices=TASKS, help="MiniWoB++ 任务编号")
+    gym.add_argument("--case", required=True, choices=BENCH_TASKS, help="MiniWoB++ 任务编号")
     gym.add_argument("--seed", type=int, default=42)
     gym.add_argument("--mode", choices=list(Mode), default=Mode.AUTO)
     gym.add_argument("--json", action="store_true", help="只打印结构化最终结果")
@@ -162,7 +162,7 @@ def parser() -> argparse.ArgumentParser:
     policy_flags(gym)
     bench = sub.add_parser("bench", help="运行同任务、同种子的对照评测")
     bench.add_argument("--suite", choices=["lab", "miniwob"], default="lab")
-    bench.add_argument("--cases", nargs="+", help="不指定则运行该套件的全部任务")
+    bench.add_argument("--cases", nargs="+", help="默认运行商城全部任务或 MiniWoB++ 常规十项")
     bench.add_argument(
         "--modes", choices=list(Mode), nargs="+", default=["auto", "dom", "ax", "fusion"]
     )
@@ -609,6 +609,7 @@ def main() -> int:
             for case in SCENARIOS.values():
                 print(f"{case.id:<12} {case.goal}")
             print("\nMiniWoB++", " ".join(TASKS))
+            print("MiniWoB++ 额外导航任务（需指定）", " ".join(PANEL_TASKS))
             return 0
         if args.command == "doctor":
             return asyncio.run(doctor(settings))

@@ -21,11 +21,21 @@ CORE_TASKS = (
     "click-checkboxes",
 )
 TABLE_TASKS = ("read-table", "read-table-2")
+# Preserve the original ten-task default and its fixture identity. The panel
+# tasks are opt-in for gym / bench and use a separate, expanded file manifest.
 TASKS = CORE_TASKS + TABLE_TASKS
+PANEL_TASKS = (
+    "click-tab-2",
+    "click-collapsible-2-nodelay",
+    "click-tab-2-hard",
+    "click-collapsible-2",
+)
+BENCH_TASKS = TASKS + PANEL_TASKS
 REVISION = "7fd85d71a4b60325c6585396ec4f48377d049838"
 # Keep the exact eight-task identity used by earlier published studies.
 FIXTURE_SHA256 = "bcaae054aace49a97d57caaafaa2c57d0fd1d3f5a1d9ab87c0912b483e5cd74b"
 CATALOG_SHA256 = "d8201cbb332bc1258e242257733b5d4b9d98daa59a64d07a917d79c98e9f90f4"
+PANELS_SHA256 = "a921c05fb4421bafe69d5e692d32cce950b8ddbca40d0df2f51a408109ea13f2"
 _COMMON = (
     "../common/ui_utils.js",
     "../core/core.css",
@@ -37,17 +47,32 @@ _COMMON = (
 )
 FIXTURE_FILES = (*(task + ".html" for task in CORE_TASKS), *_COMMON)
 _CATALOG_FILES = (*(task + ".html" for task in TASKS), *_COMMON)
+PANEL_FILES = (
+    *(task + ".html" for task in BENCH_TASKS),
+    *_COMMON,
+    "../core/jquery-ui-hacks.js",
+    *(
+        f"../core/jquery-ui/images/ui-icons_{color}_256x240.png"
+        for color in ("444444", "555555", "777620", "777777", "cc0000", "ffffff")
+    ),
+)
 
 
 def expected_digest(cases: tuple[str, ...]) -> str:
-    if not cases or not set(cases).issubset(TASKS):
+    if not cases or not set(cases).issubset(BENCH_TASKS):
         raise ValueError("不支持的 MiniWoB++ 任务列表")
+    if set(PANEL_TASKS).intersection(cases):
+        return PANELS_SHA256
     return CATALOG_SHA256 if set(TABLE_TASKS).intersection(cases) else FIXTURE_SHA256
 
 
 def fixture_digest(directory: Path, cases: tuple[str, ...] = CORE_TASKS) -> str:
     """Fingerprint the required catalog, never a user-supplied path from a task name."""
-    files = _CATALOG_FILES if expected_digest(cases) == CATALOG_SHA256 else FIXTURE_FILES
+    files = {
+        FIXTURE_SHA256: FIXTURE_FILES,
+        CATALOG_SHA256: _CATALOG_FILES,
+        PANELS_SHA256: PANEL_FILES,
+    }[expected_digest(cases)]
     digest = hashlib.sha256()
     for name in files:
         file = directory / name
