@@ -33,7 +33,9 @@ jobs:
             node --input-type=module --check < "$file"
           done
       - name: Recheck paired records and offline experiment page
-        run: .venv/bin/python scripts/check_reliability.py
+        run: |
+          .venv/bin/python scripts/rebuild_replays.py
+          .venv/bin/python scripts/check_reliability.py
       - name: Install Chromium and local MiniWoB fixtures
         run: |
           .venv/bin/playwright install --with-deps chromium --only-shell

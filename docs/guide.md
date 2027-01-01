@@ -257,6 +257,7 @@ uv sync --locked --extra gym
 
 ```bash
 .venv/bin/python scripts/check_evidence.py
+.venv/bin/python scripts/rebuild_replays.py
 .venv/bin/python scripts/check_reliability.py
 .venv/bin/python scripts/field_study.py
 .venv/bin/python scripts/matching_study.py
@@ -280,6 +281,8 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 运行 `.venv/bin/python scripts/build_brief.py --html docs/my-brief.html --pdf my-brief.pdf`，可从真实回放和已归档报告生成一页简介。PDF 由本机 Chromium 打印，需要可用的中文字体。
 
 运行 `.venv/bin/python scripts/build_gallery.py --out docs/my-gallery.html --zip WebPilot-demo.zip` 可重新生成任务列表和便携演示包。打包脚本只读取明确列出的演示文件，跳过本机历史、权重和其他用户回放。
+
+修改回放界面后，运行 `.venv/bin/python scripts/rebuild_replays.py --refresh`，统一更新 [8 份已发布的示例](examples/)。脚本只读取清单中的 ZIP，先逐字节核对 HTML 内的任务、步骤和截图，再更新显示脚本和样式。若数据不同，会停止并指出文件名。省略 `--refresh` 只检查。
 
 用 `.venv/bin/python scripts/build_gallery.py --pages dist/pages` 可以生成静态站点。请选择一个尚不存在的输出目录。发布时只需将该目录内的内容（包括 `.nojekyll`）放在 `gh-pages` 分支根目录。仓库首页使用 `main` 分支，在线导览使用独立的静态快照。更新源码后，重新构建并发布快照才会更新在线导览。
 
