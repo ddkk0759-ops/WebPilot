@@ -105,3 +105,56 @@ async def test_attest_only_a_single_visible_plain_table(browser):
         await page.set_content(markup)
         assert not (await page.evaluate(_READ_DOM))["formRows"], markup[:150]
     await page.close()
+
+
+async def test_unmarked_new_controls_invalidate_without_receiving_a_target(browser):
+    page = await browser.new_page()
+    await page.set_content(START)
+    old = await page.evaluate(_READ_DOM)
+    await page.locator("#a").evaluate('el=>el.insertAdjacentHTML("afterend","<input>")')
+    live = await page.evaluate(_READ_DOM)
+    assert len(live["form"]["controls"]) == 4 and old["form"] != live["form"]
+    assert [n["bid"] for n in live["nodes"]] == ["a", "b", "c"]
+
+
+async def test_capture_ignores_clocks_but_keeps_field_state_and_explicit_labels(browser):
+    page = await browser.new_page()
+    html = """
+    <form><span id="label">Section</span>
+    <input bid="a" aria-labelledby="label" value=" A  B ">
+    <select bid="b"><option>C</option><option>D</option></select>
+    <label><input bid="c" type="checkbox">Early</label>
+    <button bid="d">Submit</button></form><p id="clock">0</p>
+    """
+    await page.set_content(html)
+    old = await page.evaluate(_READ_DOM)
+    assert old["nodes"][0]["value"] == " A  B "
+    await page.locator("#clock").evaluate('el=>el.innerText="1"')
+    assert (await page.evaluate(_READ_DOM))["form"] == old["form"]
+    for change in [
+        'document.querySelector("#label").textContent="Row"',
+        'document.querySelector("select").selectedIndex=1',
+        'document.querySelector("[bid=c]").checked=true',
+        'document.querySelector("[bid=a]").value="A B"',
+        'document.querySelector("[bid=a]").readOnly=true',
+        'document.querySelector("button").disabled=true',
+        'document.querySelector("form").ariaBusy="true"',
+    ]:
+        await page.set_content(html)
+        await page.evaluate(change)
+        assert (await page.evaluate(_READ_DOM))["form"] != old["form"], change
+
+
+async def test_playwright_retains_exact_non_private_values(browser):
+    from webpilot.browser.network import Blocked
+    from webpilot.browser.perception import read_page
+
+    page = await browser.new_page()
+    await page.set_content('<label>Route<input value=" R  5 "></label>')
+    for mode in (Mode.DOM, Mode.AUTO, Mode.AX):
+        obs, _ = await read_page(page, mode, [])
+        assert obs.elements[0].value == " R  5 "
+    await page.locator("input").evaluate("el => el.setAttribute('data-private', '')")
+    for mode in Mode:
+        with pytest.raises(Blocked):
+            await read_page(page, mode, [])

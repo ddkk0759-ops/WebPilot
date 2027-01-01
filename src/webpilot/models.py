@@ -5,7 +5,14 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_validator,
+)
 
 
 class Schema(BaseModel):
@@ -268,7 +275,8 @@ class Element(Schema):
     name: str = ""
     text: str = ""
     context: str = ""
-    value: str = ""
+    # A displayed input may contain significant leading or trailing whitespace.
+    value: Annotated[str, StringConstraints(strip_whitespace=False)] = ""
     href: str = ""
     disabled: bool = False
     checked: bool | None = None

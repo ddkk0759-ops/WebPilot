@@ -1,6 +1,8 @@
 () => {
   const nodes = [];
   const probes = [];
+  const controls = [];
+  let hasFields = false;
   function box(el) {
     if (el.closest("[hidden],[inert],[aria-hidden=true]") ||
         !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) return null;
@@ -69,7 +71,9 @@
     }
     return false;
   }
-  for (const el of document.querySelectorAll("[bid]")) {
+  // A new control can appear before BrowserGym assigns it a bid. Count it for
+  // invalidation only. It cannot become a target until a fresh observation.
+  for (const el of document.querySelectorAll("[bid],input,textarea,select,button")) {
     if (!el.getClientRects().length || el.closest("[hidden],[inert],[aria-hidden=true]") ||
         !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) continue;
     let tag = el.tagName.toLowerCase();
@@ -92,15 +96,31 @@
     if (!role) continue;
     const label = el.labels?.[0]?.innerText || el.placeholder || "";
     const adjacent = !label && role === "textbox" ? adjacentLabel(el) : "";
-    (tentative ? probes : nodes).push({bid: el.getAttribute("bid"), role,
+    const item = {bid: el.getAttribute("bid"), role,
       adjacent, nativeLabel: !!el.labels?.[0]?.innerText,
       centerCovered: tag === "button" && partlyCovered(el),
       name: role === "combobox" ? label : label || el.innerText || (role === "button" ? el.value : "") || "",
       checked: ["checkbox","radio"].includes(role) ? el.checked : null,
       value: el.options ? el.selectedOptions[0]?.label || "" : (el.value || ""),
-      disabled: !!el.disabled || el.matches("[aria-disabled=true]"),
-      options: el.options ? [...el.options].map(o => o.label) : []});
+      disabled: el.matches(":disabled,[aria-disabled=true]"),
+      options: el.options ? [...el.options].map(o => o.label) : []};
+    if (el.matches("input,textarea,select,button")) {
+      if (role !== "button") hasFields = true;
+      const labels = (el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean);
+      controls.push({
+        ...item, tag, type: el.type, readOnly: !!el.readOnly,
+        aria: el.getAttribute("aria-label"),
+        labelled: labels.map(id => document.getElementById(id)?.innerText || ""),
+        selected: el.options ? el.selectedIndex : null,
+        blocked: !box(el)
+      });
+    }
+    if (item.bid) (tentative ? probes : nodes).push(item);
   }
   const text = document.body.innerText;
-  return {nodes, probes, text, formRows:formRows(text), title:document.title};
+  // Only the worker keeps this comparison. Never put it in model messages or traces.
+  const form = hasFields ? {
+    controls, busy: !!document.querySelector("dialog[open],[aria-modal=true],[aria-busy=true]")
+  } : null;
+  return {nodes, probes, text, form, formRows:formRows(text), title:document.title};
 }

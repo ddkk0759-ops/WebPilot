@@ -14,6 +14,7 @@ from typing import Any
 from PIL import Image
 from playwright.sync_api import Page
 
+from webpilot.agent.transcription import read_form_rows, transcription
 from webpilot.browser.listeners import gym_click_refs
 from webpilot.browser.perception import _MARK, AX_CONTROLS, choose_channels, compact, fingerprint
 from webpilot.eval.miniwob import TASKS, translate
@@ -70,13 +71,20 @@ def observation(raw: dict[str, Any], dom: dict[str, Any], task: str, mode: Mode)
                 context = "按同排相邻标签推断"
             elif dom.get("formRows") and item.get("nativeLabel"):
                 context = "网页关联标签"
+        value = str(ax.get("value", {}).get("value", item["value"]))
+        if role in {"textbox", "searchbox"}:
+            if mode not in {Mode.AX, Mode.VISION}:
+                value = item["value"]
+            value = value[:160]
+        else:
+            value = compact(value)
         el = Element(
             id=len(elements) + 1,
             ref=bid,
             role=role,
             name=compact(name),
             context=context,
-            value=compact(str(ax.get("value", {}).get("value", item["value"]))),
+            value=value,
             disabled=item["disabled"],
             checked=item["checked"],
             options=item["options"][:75],
@@ -124,6 +132,25 @@ def render(page: Any, obs: Observation, raw: dict[str, Any], *, annotate: bool) 
     return base64.b64encode(frame).decode("ascii")
 
 
+def same_form(goal: str, obs: Observation, before: dict[str, Any], current: dict[str, Any]) -> bool:
+    """Compare controls and the copy sources that supported the proposed action."""
+    if not current["form"] or before["form"] != current["form"] or current["form"]["busy"]:
+        return False
+    if copy := transcription(goal, obs):
+        # Row order, a clock and values never requested need not invalidate the plan.
+        rows = read_form_rows(current["text"], current["formRows"])
+        return all(rows.get(entry.label) == entry.value for entry in copy.entries)
+    if before["formRows"] != current["formRows"]:
+        return False
+    if not before["formRows"]:
+        return True
+    # Without a trusted pairing, compare all visible source lines. Do not switch
+    # perception modes or feed DOM values into a vision-only turn.
+    return sorted(s for s in before["text"].splitlines() if "\t" in s) == sorted(
+        s for s in current["text"].splitlines() if "\t" in s
+    )
+
+
 class Episode:
     """A worker's current BrowserGym snapshot and strict one-action dispatch."""
 
@@ -169,6 +196,27 @@ class Episode:
             return dict(
                 ok=False, error="不支持该操作或目标编号", reward=0, done=False, changed=False
             )
+        if self.dom["form"] and action.tool in {
+            Tool.CLICK,
+            Tool.PRESS,
+            Tool.FILL,
+            Tool.CHECK,
+            Tool.SELECT,
+        }:
+            current_dom = self.page.evaluate(_READ_DOM)
+            if not same_form(self.goal, self.obs, self.dom, current_dom):
+                # BrowserGym 0.13 does not expose a public refresh without a
+                # step. Re-extract the entire snapshot, including bids, AX and
+                # screenshot. No synthetic noop or hidden action is dispatched.
+                self._update(self.env.unwrapped._get_obs())
+                return dict(
+                    ok=False,
+                    code="not_sent",
+                    error="表单或来源已变化，未发送操作，请重新观察",
+                    reward=0,
+                    done=False,
+                    changed=True,
+                )
         raw, reward, terminated, truncated, _ = self.env.step(encoded)
         previous = self.obs.fingerprint
         self._update(raw)

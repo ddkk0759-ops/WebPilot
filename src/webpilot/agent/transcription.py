@@ -49,10 +49,10 @@ class Transcription:
         )
 
 
-def _read_rows(obs: Observation) -> dict[str, str]:
+def read_form_rows(text: str, count: int) -> dict[str, str]:
     """Only structured two-cell lines from the same fully rendered table."""
-    lines = [line.split("\t") for line in obs.text.splitlines() if "\t" in line]
-    if len(lines) != obs.form_rows:
+    lines = [line.split("\t") for line in text.splitlines() if "\t" in line]
+    if len(lines) != count:
         return {}
     rows: dict[str, str] = {}
     for pair in lines:
@@ -93,7 +93,7 @@ def transcription(goal: str, obs: Observation) -> Transcription | None:
             return None
     else:
         return None
-    rows = _read_rows(obs)
+    rows = read_form_rows(obs.text, obs.form_rows)
     if any(label not in rows for label in labels):
         return None
     entries = tuple(Entry(e, name, rows[name]) for e, name in zip(edits, labels, strict=True))

@@ -76,6 +76,7 @@ class GymEnv:
         self.record = record
         self.process: asyncio.subprocess.Process | None = None
         self._terminal: Check | None = None
+        self._observed: Observation | None = None
 
     async def _exchange(self, command: dict[str, Any] | None = None) -> dict[str, Any]:
         process = self.process
@@ -116,6 +117,7 @@ class GymEnv:
         return str(result["goal"])
 
     async def close(self) -> None:
+        self._observed = None
         proc = self.process
         if proc is None or proc.returncode is not None:
             return
@@ -129,6 +131,7 @@ class GymEnv:
             await proc.wait()
 
     async def observe(self, goal: str, *, force_vision: bool = False) -> Observation:
+        self._observed = None
         response = await self._exchange(
             {"op": "observe", "force": force_vision, "record": self.record}
         )
@@ -139,6 +142,7 @@ class GymEnv:
                 obs.preview = frame
             if "vision" in obs.channels:
                 obs.image = frame
+        self._observed = obs
         return obs
 
     async def act(self, decision: Decision, observation: Observation) -> Outcome:
@@ -146,9 +150,16 @@ class GymEnv:
             if self.mode != Mode.AUTO:
                 return Outcome(ok=False, code="mode", detail="当前实验禁止切换感知方式")
             return Outcome(ok=True, detail="下次观察将补充截图")
+        # Numeric targets belong to exactly one observation. A refreshed
+        # worker may have reassigned the same number to a different control.
+        if self._observed is not observation or self._terminal:
+            return Outcome(ok=False, code="not_sent", detail="观察已过期，未发送操作，请重新观察")
+        self._observed = None
         response = await self._exchange(
             {"op": "act", "action": decision.action.model_dump(mode="json")}
         )
+        if response.get("code") == "not_sent":
+            return Outcome(ok=False, code="not_sent", changed=True, detail=response["error"])
         if response["done"]:
             reward = float(response["reward"])
             self._terminal = Check(

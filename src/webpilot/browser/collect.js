@@ -165,9 +165,10 @@
     else if (node.hasAttribute("aria-checked")) checked = node.getAttribute("aria-checked") === "true";
     const options = node.options ? Array.from(node.options).slice(0, 50).map(o => clean(o.label, 80)) : [];
     const value = hidden ? "" : node.options ? node.selectedOptions?.[0]?.label : node.value;
+    const exact = role === "textbox" || role === "searchbox";
     const control = {
       role, ref, name, text, context: near, sensitive: hidden, options, popup: popup(node),
-      value: clean(value), href: clean(node.href, 600),
+      value: exact ? String(value ?? "").slice(0, 160) : clean(value), href: clean(node.href, 600),
       disabled: node.matches(":disabled,[aria-disabled=true]"), checked,
       box: boxOf(box), visible: !clipped(node.parentElement, box)
     };
