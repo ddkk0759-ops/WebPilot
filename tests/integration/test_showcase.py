@@ -39,7 +39,13 @@ def test_brief_matches_the_published_benchmarks(tour):
     page = (ROOT / "docs/brief.html").read_text(encoding="utf-8")
     assert page == brief.build()
     assert "%%" not in page and "43.9%" in page
-    assert (ROOT / "output/pdf/WebPilot.pdf").read_bytes().startswith(b"%PDF-")
+    assert all(value in page for value in ("41.3%", "64.7%", "336 次暂不作答", "5 → 0 次误交"))
+    pdf = (ROOT / "output/pdf/WebPilot.pdf").read_bytes()
+    brief.verify_pdf(pdf, page)
+    with pytest.raises(ValueError, match="公开链接"):
+        brief.verify_pdf(pdf.replace(b"workshop/", b"another/"), page)
+    with pytest.raises(ValueError, match="单页"):
+        brief.verify_pdf(pdf + pdf, page)
 
 
 @pytest.mark.browser
@@ -61,6 +67,7 @@ async def test_portable_brief_and_tour_fit_and_link_offline(browser):
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if name == "brief":
                 assert await page.locator(".table").evaluate("e=>e.scrollWidth<=e.clientWidth")
+                await expect(page.locator(".checks a")).to_have_count(4)
     await expect(page.locator("tbody tr")).to_have_count(4)
     await expect(page.locator("tbody tr").nth(2)).to_contain_text("MiniWoB++")
     await page.emulate_media(media="print")

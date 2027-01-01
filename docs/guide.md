@@ -311,7 +311,7 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 
 如果想重新生成导览，可运行 `.venv/bin/python scripts/build_tour.py --out docs/my-tour.html`。脚本先核对原始记录、截图和评测指标。使用 `.venv/bin/python scripts/record_tour.py --out my-tour.mp4` 可导出相同章节的无声视频。只有视频生成需要安装支持 libx264 的 FFmpeg。
 
-运行 `.venv/bin/python scripts/build_brief.py --html docs/my-brief.html --pdf my-brief.pdf`，可从真实回放和已归档报告生成一页简介。PDF 由本机 Chromium 打印，需要可用的中文字体。
+运行 `.venv/bin/python scripts/build_brief.py --html docs/my-brief.html --pdf my-brief.pdf`，可从真实回放和已归档报告生成一页简介。PDF 由本机 Chromium 打印，需要可用的中文字体。HTML 通过相对路径打开离线演示，PDF 将同一批链接转到 GitHub Pages，右上二维码指向公开导览。生成和打包时都会核对 PDF 的页数和链接。二维码为预先生成的本机矢量图，生成简介无需联网。
 
 运行 `.venv/bin/python scripts/build_gallery.py --out docs/my-gallery.html --zip WebPilot-demo.zip` 可重新生成任务列表和便携演示包。打包脚本只读取明确列出的演示文件，跳过本机历史、权重和其他用户回放。
 

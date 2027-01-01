@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 
+from build_brief import verify_pdf
 from build_tour import DEMOS, SOURCE, recording
 from build_tour import build as build_tour
 from check_showcase import verify as verify_showcase
@@ -239,6 +240,7 @@ def demo_files(gallery: str) -> dict[str, bytes]:
             raise ValueError(f"不支持归档链接文件 {name}")
         files[name] = source.read_bytes()
     verify_showcase(files)
+    verify_pdf(files["WebPilot.pdf"], files["brief.html"].decode())
     return files
 
 

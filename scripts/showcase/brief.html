@@ -13,39 +13,38 @@
     body { font:14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
       font-variant-numeric:tabular-nums; color:var(--text); background:#eef2f8;
       -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    main { width:210mm; max-width:100%; margin:24px auto; min-height:296.6mm; padding:38px 44px 28px;
+    main { width:210mm; max-width:100%; margin:24px auto; min-height:296.6mm; padding:27px 42px 25px;
       background:white; box-shadow:0 4px 42px #172d5815; display:flex; flex-direction:column; }
     header,footer,.section-heading,.comparison { display:flex; justify-content:space-between; gap:14px; align-items:center; }
-    header { padding-bottom:14px; border-bottom:1px solid var(--light); }
+    header { padding-bottom:12px; border-bottom:1px solid var(--light); }
     .brand { display:flex; gap:10px; align-items:center; color:var(--ink); font-size:23px; font-weight:750; letter-spacing:-.8px; }
     .brand img { width:33px; height:33px; }
-    .tools { color:var(--muted); font-size:13.5px; font-weight:500; }
     h1,h2,h3 { color:var(--ink); font-weight:680; }
-    h1 { margin:20px 0 6px; font-size:34px; line-height:1.27; letter-spacing:.6px; }
-    .lede { line-height:1.7; font-size:15px; color:var(--text); }
-    .demo { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:24px; margin-top:19px; }
+    h1 { margin:10px 0 5px; font-size:31px; line-height:1.27; letter-spacing:.6px; }
+    .lede { line-height:1.58; font-size:14.5px; color:var(--text); }
+    .demo { display:grid; grid-template-columns:0.95fr 1.16fr; align-items:center; gap:23px; margin-top:13px; }
     figure { margin:0; min-width:0; }
     .frame { position:relative; overflow:hidden; border-radius:8px; border:1px solid var(--light); background:#f6f6ef; }
     .frame img { width:100%; display:block; }
     .target { position:absolute; border-radius:5px; border:2px solid var(--blue); outline:1px solid white; }
     figcaption { color:var(--muted); margin-top:7px; font-size:12px; }
-    .method { display:grid; gap:13px; }
+    .method { display:grid; gap:8px; }
     .method h2 { font-size:15px; line-height:1.6; margin-bottom:2px; }
     .method b { font-size:12px; color:var(--blue); letter-spacing:1px; margin-right:9px; }
-    .method p { font-size:13.5px; line-height:1.65; }
-    .evidence { margin-top:21px; padding-top:16px; border-top:1px solid var(--light); }
+    .method p { font-size:13.5px; line-height:1.53; }
+    .evidence { margin-top:13px; padding-top:12px; border-top:1px solid var(--light); }
     .section-heading { align-items:baseline; }
     .section-heading p { font-size:12.5px; color:var(--muted); }
     h2 { font-size:19px; line-height:1.4; }
     .table { overflow:auto; }
     table { border-collapse:collapse; text-align:right; width:100%; font-size:13px; white-space:nowrap; margin-top:12px; }
     thead th { font-weight:560; font-size:12.5px; background:#eff4fb; color:var(--muted); }
-    td,th { padding:6px 10px; border-bottom:1px solid #e4eaf3; }
+    td,th { padding:4px 10px; border-bottom:1px solid #e4eaf3; }
     td:first-child,th:first-child { text-align:left; }
     tbody th { font-weight:610; color:var(--ink); }
     td:nth-child(3) { color:var(--blue); font-weight:650; }
-    .note { font-size:12.5px; color:var(--muted); line-height:1.55; margin:9px 0 0; }
-    .comparison { background:#eff5ff; padding:15px 17px; margin-top:16px; border-radius:8px; gap:23px; }
+    .note { font-size:12.5px; color:var(--muted); line-height:1.55; margin:10px 0 14px; }
+    .comparison { background:#eff5ff; padding:11px 17px; margin-top:12px; border-radius:8px; gap:23px; }
     .savings { width:28%; flex-shrink:0; color:var(--blue); font-size:13px; font-weight:550; line-height:1.55; }
     .savings strong { display:block; font-size:32px; line-height:1.12; margin-bottom:4px; letter-spacing:-.5px; }
     .bars { flex:auto; display:grid; grid-template-columns:auto minmax(55px,1fr) auto; gap:6px 12px; align-items:center; font-size:12.5px; }
@@ -53,10 +52,17 @@
     .bars b.auto { background:var(--blue); }
     .bars span { text-align:right; font-weight:600; }
     .bars p { font-size:12px; grid-column:1/-1; }
-    .limits { margin:18px 0 14px; }
-    .checks { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:12px 0; }
-    .checks p { font-size:13.3px; line-height:1.64; border-left:2px solid #69b7ae; padding-left:11px; }
-    .checks b { color:var(--teal); margin-right:.5em; }
+    a { color:var(--blue); text-decoration:none; text-underline-offset:3px; }
+    a:hover { text-decoration:underline; }
+    .brand span { color:var(--muted); font-size:13.5px; letter-spacing:0; font-weight:500; margin-left:9px; }
+    .qr { display:flex; flex-direction:column; align-items:center; flex-shrink:0; font-size:12px; font-weight:600; }
+    .qr img { display:block; }
+    .experiments { margin:13px 0 0; border-top:1px solid var(--light); padding-top:12px; }
+    .checks { display:grid; grid-template-columns:1fr 1fr; gap:17px 24px; margin-top:13px; }
+    article { min-width:0; }
+    article h3 { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:3px; font-size:15px; margin:0 0 3px; }
+    article h3 span { color:var(--teal); font-size:14px; font-weight:650; }
+    article p { font-size:13.5px; line-height:1.6; text-wrap:pretty; }
     footer { margin-top:auto; padding-top:10px; border-top:1px solid var(--light); color:var(--muted); font-size:12px; }
     footer a { color:var(--blue); text-decoration:none; }
     .print { display:none; }
@@ -74,6 +80,13 @@
       .comparison { display:block; }
       .savings { width:auto; margin-bottom:12px; }
       .checks p,.method p { font-size:14px; }
+      .qr img { display:none; }
+      .qr { font-size:14px; margin-top:5px; }
+      .brand { flex-wrap:wrap; }
+      .brand span { margin:0; font-size:12px; }
+      .lede br { display:none; }
+      article h3 { gap:4px 8px; }
+      footer { margin-top:7px; }
       .note { font-size:13px; }
       .table { overflow:visible; }
       table,tbody { display:block; }
@@ -89,52 +102,61 @@
 <body>
 <main>
   <header>
-    <div class="brand"><img alt="" src="%%LOGO%%">WebPilot</div>
-    <div class="tools">Python · AsyncIO · Playwright · FastAPI · BrowserGym</div>
+    <div>
+      <div class="brand"><img alt="" src="%%LOGO%%">WebPilot<span>Python · asyncio · Playwright · FastAPI · BrowserGym</span></div>
+      <h1>多模态浏览器智能体</h1>
+      <p class="lede">接收中文目标，在 Chromium 中完成选品、预约与填表。<br>模型提出下一步，程序检查能否执行，再用页面回执或环境奖励验收。</p>
+    </div>
+    <a class="qr" href="index.html" aria-label="打开 80 秒交互导览">
+      <img src="%%QR%%" width="102" height="102" alt="扫码打开项目导览">80 秒交互导览
+    </a>
   </header>
-  <h1>多模态自主浏览器智能体</h1>
-  <p class="lede">用户用自然语言描述目标。智能体在 Chromium 中观察网页、规划下一步并调用受限工具。<br class="print">每次操作后重新读取页面，最终用独立回执或环境奖励判断任务是否完成。</p>
   <section class="demo">
     <figure>
       <div class="frame"><img src="%%FRAME%%" alt="第 2 步的真实页面截图，橙色色样在最右侧"><span class="target" style="%%BOX%%"></span></div>
-      <figcaption>模型选择橙色帐篷，6 步中仅第 2 步发送截图。</figcaption>
+      <figcaption><a href="demos/color.html">看原始回放 ↗</a>　选橙色帐篷，6 步只发 1 张图。</figcaption>
     </figure>
     <div class="method">
-      <div><h2><b>01</b>按需读取截图</h2><p>优先读取 DOM 和可访问性树。控件只标注色样编号时，结合截图与像素颜色定位，再回读选中状态。</p></div>
-      <div><h2><b>02</b>跨页保留关键证据</h2><p>压缩旧轨迹，保留最近五步和带来源的事实。切换标签页后仍能取用会员指南里的优惠码。</p></div>
-      <div><h2><b>03</b>执行前后分别核验</h2><p>目标变化后仅在匹配唯一时重定位。循环、超时和验收失败会反馈给规划器，由预算限制重试。</p></div>
+      <div><h2><b>01</b>按需读取截图</h2><p>先读 DOM 和无障碍树。色样只有编号时，再结合截图与像素颜色定位，点击后回读选中状态。</p></div>
+      <div><h2><b>02</b>把写入限制在授权范围内</h2><p>执行前重查控件。模拟预约遇到满员时，重新核对备选场次并请求确认，提交后再检查回执。</p></div>
+      <div><h2><b>03</b>保留可复查的执行记录</h2><p>工作台可逐步查看页面、操作、用量和失败原因。遇到同名入口且无法区分时，暂停点击。</p></div>
+    </div>
+  </section>
+  <section class="experiments">
+    <div class="section-heading"><h2>从读表到提交的四个实验</h2><p>点击各项标题查看实测</p></div>
+    <div class="checks">
+      <article><h3><a href="lookup.html#workshop/3/1/full">工位查错行 ↗</a><span>%%FULLOLD%% → %%FULLNEW%% 张全对</span></h3>
+        <p>程序选行，模型选列。%%TABLES%% 张留出合成表各问四题，总 Token 减少 %%SAVED%%，%%HIGHER%% 题用量上升。</p></article>
+      <article><h3><a href="forms.html#dev/202/2/labels/4">填对后又改错 ↗</a><span>%%FORMOLD%% → %%FORMNEW%% 次成功</span></h3>
+        <p>提交前逐项核验。MiniWoB++ 两种填表任务共 %%FORMN%% 次，换新种子按环境奖励计分，总 Token 减少 %%FORMSAVED%%。</p></article>
+      <article><h3><a href="changes.html#duplicate/model/bounded">提交前表单变化 ↗</a><span>%%RISKOLD%% → %%RISKNEW%% 次误交</span></h3>
+        <p>提交前重查。%%LOST%% 个歧义案例均停下，仍计失败。另 %%READY%% 个可完成案例中，通过数从 %%FIXOLD%% 增至 %%FIXNEW%%。</p></article>
+      <article><h3><a href="lookup.html#workshop/3/1/drop2">缺条件时追问 ↗</a><span>%%MISSING%% 次暂不作答</span></h3>
+        <p>无需模型，%%SOLVED%% 次查到正确原文和位置。零行或多行时停下。%%AMBIGUOUS%% 次缺条件中，%%ASKED%% 次提示列名。</p></article>
     </div>
   </section>
   <section class="evidence">
-    <div class="section-heading"><h2>固定任务与种子的模型对照</h2><p>Qwen3-VL-4B-Instruct · Apple M5 本机推理</p></div>
+    <div class="section-heading"><h2><a href="report.html#reports/lab-optimized">早期基准对照 ↗</a></h2><p>本机 Qwen3-VL-4B · 两个环境各 8 项任务 × 3 个种子</p></div>
     <div class="table">
       <table aria-label="初版与改进版的四组实测结果">
         <thead><tr><th scope="col">环境与感知策略</th>%%COLUMNS%%</tr></thead>
         <tbody>%%ROWS%%</tbody>
       </table>
     </div>
-    <p class="note">各环境均为 8 项任务 × 3 个种子。均值取改进版全部运行，含失败样本。两版之间同时调整了感知、决策提示和执行检查。MiniWoB++ 使用 BrowserGym 的真实终止奖励。</p>
     <div class="comparison">
       <div class="savings"><strong>%%DELTA%%</strong>商城平均 Token 降幅</div>
       <div class="bars">
         <div>每步读图</div><b></b><span>%%BASE%%</span>
         <div>按需读图</div><b class="auto" style="width:%%WIDTH%%"></b><span>%%AUTO%%</span>
-        <p>同一改进版的 24 对商城任务，模型输入图像从 %%IMAGES%% 张降到 %%ROUTED%% 张。</p>
+        <p>同一改进版的 24 对商城任务，送入模型的图像从 %%IMAGES%% 张降到 %%ROUTED%% 张。</p>
       </div>
     </div>
   </section>
-  <section class="limits">
-    <div class="section-heading"><h2>单独验证记忆与故障恢复</h2><p>本地规则实验 · 单独计数</p></div>
-    <div class="checks">
-      <p><b>长轨迹</b>额外浏览四个商品页后，压缩历史并保留摘录的输入仍能找回 6/6 条证据，只取最近五步时为 0/6。</p>
-      <p><b>控件冲突</b>42 次查询中制造了 15 次双候选。两个同名入口同时存在时，页面记录到 0 次点击。</p>
-    </div>
-    <p class="note">商城商品与交易为模拟数据。以上结果只覆盖指定任务与种子，无法推断任意网站的成功率。</p>
-  </section>
+  <p class="note">均值含失败样本，来自同时调整感知、提示和执行检查的改进版。商城与动态表单均为本机模拟。各组任务单独计分，结果仅适用于对应模板和种子，不能推算任意网站的通过率。</p>
   <footer>
-    <span class="print">项目内复查　docs/index.html　·　docs/report.html　·　reports/README.md</span>
-    <span class="screen"><a href="index.html">观看 80 秒导览</a>　·　<a href="report.html#reports/lab-optimized">交互评测</a></span>
-    <span>WebPilot　 /　 01</span>
+    <span class="screen"><a href="index.html">观看导览</a>　·　<a href="gallery.html">分步回放</a>　·　<a href="lookup.html">交互查表</a></span>
+    <span class="print"><a data-repository>github.com/ddkk0759-ops/WebPilot</a></span>
+    <a href="index.html">ddkk0759-ops.github.io/WebPilot/</a>
   </footer>
 </main>
 </body>

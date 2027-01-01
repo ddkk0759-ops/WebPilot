@@ -46,6 +46,8 @@
 
 ## 简历写法
 
+建议把 [GitHub 源码](https://github.com/ddkk0759-ops/WebPilot)和[在线演示](https://ddkk0759-ops.github.io/WebPilot/)直接放在项目名旁。如果只有一个附件位置，[一页 PDF](https://ddkk0759-ops.github.io/WebPilot/WebPilot.pdf)里也能点击各项实验名，或扫码打开导览。
+
 **WebPilot · 多模态自主浏览器智能体**  
 Python、AsyncIO、Playwright、FastAPI、Qwen3-VL、BrowserGym、SQLite
 
