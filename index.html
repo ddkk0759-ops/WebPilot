@@ -269,7 +269,7 @@ body:has(#experiments[open]) { overflow: hidden; }
 .experiment-list a::after { content: "↗"; color: var(--blue); font-size: 17px; }
 .experiment-list small { display: block; color: var(--sub); font-weight: 400; margin-top: 3px; }
 .experiment-list a.featured {
-  grid-column: 1 / -1; border: 1px solid #cfdcfc; border-radius: 12px;
+  border: 1px solid #cfdcfc; border-radius: 12px;
   padding: 13px 14px; margin-bottom: 13px; background: #f2f6ff; color: #133aa8;
 }
 .experiment-list a.featured:hover { border-color: #94b1ff; background: #edf2ff; }
@@ -310,7 +310,10 @@ body:has(#experiments[open]) { overflow: hidden; }
       <p>亲手试一次，或打开下方的实验记录。演示不会调用模型或提交任务。</p>
       <div class="experiment-list">
         <a class="featured" href="field.html">
-          <span>V6</span><div><strong>试一试 · 西门的末班车是几点？</strong><small>交换两行时间，看核验器能否发现答案来自另一站</small></div>
+          <span>V6</span><div><strong>西门的末班车是几点？</strong><small>交换时间，看程序能否辨别同列错行</small></div>
+        </a>
+        <a class="featured" href="grid.html">
+          <span>V6</span><div><strong>换一行，模型还能读对吗？</strong><small>逐题比较改动前后的回答和调用次数</small></div>
         </a>
         <a href="reliability.html#instructions?group=prices">
           <span>01</span><div><strong>只问价格，会被加购吗？</strong><small>对比试算、报价和实际写入次数</small></div>

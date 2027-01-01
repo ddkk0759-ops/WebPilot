@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="交换两行时间，看看 WebPilot 如何检查回答是否来自正确的行和列。可在浏览器中直接操作。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FjD+O7UGlV0uAGKp3S4McLusvMMikDJsvpnQ1VShgdY='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nvAqXnrm9n8bpa7CsnD7Hq938cHiT1BFygjCdHVjcoU='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMyNzU5ZWMiLz4KICA8cGF0aCBkPSJNNiAxNy43IDI5IDYuOWwtOC45IDIzLjItMy45LTkuNi03LjktMS42TDYgMTcuN1oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTYuMyAyMC41IDkuNi0xMC4yLTEyLjEgOS42WiIgZmlsbD0iIzI3NTllYyIvPgogIDxwYXRoIGQ9Im0xMi41IDIzLTMuOSA0LjRtMS4xLTUuNi0yIDIuMSIgc3Ryb2tlPSIjYThkZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
   <title>西门的末班车是几点？ · WebPilot 交互实验</title>
   <style>* { box-sizing: border-box; }
@@ -27,8 +27,8 @@ header { min-height: 76px; border-bottom: 1px solid var(--edge); gap: 18px; }
 .brand { font-size: 23px; font-weight: 740; letter-spacing: -.05em; color: var(--ink); gap: 9px; }
 .brand:hover { text-decoration: none; }
 .edition { color: var(--muted); font-weight: 550; font-size: 14px; border-left: 1px solid #c4cfe2; padding-left: 18px; }
-.tour { margin-left: auto; font-size: 14px; }
-.tour span { font-size: 18px; }
+.tour, .compare { font-size: 14px; }
+.compare { margin-left: auto; }
 .intro { margin: 37px 0 25px; }
 h1 { font-size: clamp(28px, 3.3vw, 42px); letter-spacing: -.045em; }
 .intro p, .records p, details p { margin-top: 10px; color: var(--muted); text-wrap: pretty; }
@@ -114,7 +114,7 @@ footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); col
   .brand { font-size: 20px; gap: 7px; }
   .brand img { width: 28px; height: 28px; }
   .edition { font-size: 12px; padding-left: 12px; }
-  .tour { font-size: 13px; }
+  .tour, .compare { font-size: 13px; }
   .intro { margin: 23px 0 17px; }
   h1 { font-size: clamp(24px, 7vw, 32px); }
   .intro p { font-size: 14px; margin-top: 6px; }
@@ -147,8 +147,10 @@ footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); col
   ul { display: grid; gap: 9px; padding-block: 14px; }
   li b { font-size: 20px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 465px) {
   .edition { display: none; }
+}
+@media (max-width: 380px) {
   .switches button { font-size: 12px; }
   .choices button { font-size: 16px; }
 }
@@ -183,7 +185,8 @@ footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); col
     <header>
       <a class="brand" href="index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMyNzU5ZWMiLz4KICA8cGF0aCBkPSJNNiAxNy43IDI5IDYuOWwtOC45IDIzLjItMy45LTkuNi03LjktMS42TDYgMTcuN1oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTYuMyAyMC41IDkuNi0xMC4yLTEyLjEgOS42WiIgZmlsbD0iIzI3NTllYyIvPgogIDxwYXRoIGQ9Im0xMi41IDIzLTMuOSA0LjRtMS4xLTUuNi0yIDIuMSIgc3Ryb2tlPSIjYThkZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" width="32" height="32"> WebPilot</a>
       <span class="edition">V6　/　字段核验</span>
-      <a class="tour" href="index.html"><span aria-hidden="true">←</span> 返回导览</a>
+      <a class="compare" href="grid.html">模型对照</a>
+      <a class="tour" href="index.html">返回导览</a>
     </header>
     <main>
       <div class="intro">
@@ -333,7 +336,7 @@ footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); col
   const privatePage = Boolean(document.querySelector(sensitive));
   // Only an explicit external check requests this sample. It stays outside the
   // planner's observation and is taken before assigning any control references.
-  const field = readField && !privatePage ? readField(query, scope, visible, insideClips) : null;
+  const field = readField && query && !privatePage ? readField(query, scope, visible, insideClips) : null;
   if (assignRefs && !privatePage) {
     const containers = scope.querySelectorAll("section,main,article,aside,ul,ol,table,tbody,nav,div,[role=list],[role=region]");
     const roots = scope === document.body ? [] : [scope];
@@ -550,6 +553,11 @@ footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); col
     return expected.join("\n") === text ? records.length : 0;
   };
   const aligned = alignedFields();
+  const grid = maxLabels && readField && scope === document.body && !privatePage &&
+      !overflow && !elements.length && !areas.size && !scrollY && text.length <= 2400 &&
+      document.documentElement.scrollHeight <= innerHeight && scope.querySelector("table")
+    ? readField({layoutOnly: true}, scope, visible, insideClips).shapes || []
+    : [];
   if (overflow || (text.length > 2400 && (scrollY > 0 || areas.size))) {
     const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
@@ -576,12 +584,12 @@ footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); col
     title: clean(document.title), url: location.href, key: String(performance.timeOrigin),
     scroll: Math.round(scrollY), height: innerHeight, width: innerWidth, full: document.documentElement.scrollHeight,
     canvas: [...scope.querySelectorAll("canvas")].some(visible),
-    private: privatePage, modal: scope !== document.body, aligned, field
+    private: privatePage, modal: scope !== document.body, aligned, field, grid
   };
 }
 ;
   const readField = /* Run synchronously in the same browser task as collect.js. Never serialize a whole grid. */
-({name, where}, scope, visible, insideClips) => {
+({name, where, layoutOnly}, scope, visible, insideClips) => {
   if (scope !== document.body || document.querySelector('[aria-busy="true"]')) return {status: "busy"};
   const tables = scope.querySelectorAll("table");
   const lists = where ? [] : scope.querySelectorAll("dl");
@@ -652,6 +660,34 @@ footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); col
   const matches = [];
   const unsupported = {status: "unsupported"};
   const obscured = {status: "obscured"};
+  // Separate pass for the planner. No requested field, row key or cell value
+  // crosses this boundary. Attest the shape only for small, fully legible grids.
+  if (layoutOnly) {
+    if (!tables.length || tables.length > 4 || scope.querySelectorAll("th,td").length > 128)
+      return unsupported;
+    const shapes = [];
+    for (const table of tables) {
+      const rows = [...table.rows];
+      if (rows.length < 2 || rows.length > 16 || !rendered(table) ||
+          table.matches("[role]") || table.closest("dl") ||
+          table.querySelector("table,dl,[headers],[rowspan],[colspan],[role]")) return unsupported;
+      const headers = [...rows[0].cells];
+      if (headers.length < 2 || headers.length > 12 ||
+          headers.some(h => !h.matches("th") || !["", "col"].includes(h.scope))) return unsupported;
+      for (const [r, row] of rows.entries()) {
+        if (row.cells.length !== headers.length) return unsupported;
+        for (const [c, cell] of [...row.cells].entries()) {
+          if (r && !cell.matches("td,th[scope=row]")) return unsupported;
+          if (!plain(cell) || text(cell).length > 60 || !sameRow(row.cells[0], cell) ||
+              (r && (!sameColumn(headers[c], cell) ||
+                box(rows[r-1].cells[c]).bottom > box(cell).top + 1)) ||
+              (c && box(row.cells[c-1]).right > box(cell).left + 1)) return obscured;
+        }
+      }
+      shapes.push({rows: rows.length, columns: headers.length});
+    }
+    return {status: "aligned", shapes};
+  }
   // Scan even off-screen records for competing keys. Only the chosen record and its
   // labels must fit in the current viewport. Never guess across merged headers.
   for (const [index, table] of tables.entries()) {
