@@ -396,12 +396,19 @@ def _unmatched_rows(
 
 
 async def read_page(
+    page: Page, mode: Mode, tabs: list[Tab], *, goal: str = ""
+) -> tuple[Observation, bool]:
+    """Public page-only read, also used by archived measurement scripts."""
+    return await read_observation(page, mode, tabs, goal=goal, field=None)
+
+
+async def read_observation(
     page: Page,
     mode: Mode,
     tabs: list[Tab],
     *,
-    goal: str = "",
-    field: FieldProbe | None = None,
+    goal: str,
+    field: FieldProbe | None,
 ) -> tuple[Observation, bool]:
     match_goal = goal if mode in {Mode.AUTO, Mode.FUSION} else ""
     raw = await page.evaluate(

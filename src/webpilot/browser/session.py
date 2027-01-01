@@ -23,7 +23,13 @@ from webpilot.agent.recovery import needs_field_image
 from webpilot.agent.rows import resolved_group
 from webpilot.browser.fields import FieldProbe, unsure
 from webpilot.browser.network import Blocked, Network
-from webpilot.browser.perception import PageChanged, choose_channels, compact, read_page, screenshot
+from webpilot.browser.perception import (
+    PageChanged,
+    choose_channels,
+    compact,
+    read_observation,
+    screenshot,
+)
 from webpilot.browser.vision import annotate_colors
 from webpilot.config import LAB_ORIGIN, Settings
 from webpilot.lab.intent import parse_goal
@@ -300,7 +306,7 @@ class BrowserSession:
         page = self.page
         self.network.require(page.url)
         tabs = await self._tabs()
-        obs, canvas = await read_page(
+        obs, canvas = await read_observation(
             page, self.request.mode, tabs, goal=self.request.goal, field=field
         )
         if self.page != page or not obs.url:
