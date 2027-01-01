@@ -1,5 +1,5 @@
 /* Run synchronously in the same browser task as collect.js. Never serialize a whole grid. */
-({name, where}, scope, visible, insideClips) => {
+({name, where, layoutOnly}, scope, visible, insideClips) => {
   if (scope !== document.body || document.querySelector('[aria-busy="true"]')) return {status: "busy"};
   const tables = scope.querySelectorAll("table");
   const lists = where ? [] : scope.querySelectorAll("dl");
@@ -70,6 +70,34 @@
   const matches = [];
   const unsupported = {status: "unsupported"};
   const obscured = {status: "obscured"};
+  // Separate pass for the planner. No requested field, row key or cell value
+  // crosses this boundary. Attest the shape only for small, fully legible grids.
+  if (layoutOnly) {
+    if (!tables.length || tables.length > 4 || scope.querySelectorAll("th,td").length > 128)
+      return unsupported;
+    const shapes = [];
+    for (const table of tables) {
+      const rows = [...table.rows];
+      if (rows.length < 2 || rows.length > 16 || !rendered(table) ||
+          table.matches("[role]") || table.closest("dl") ||
+          table.querySelector("table,dl,[headers],[rowspan],[colspan],[role]")) return unsupported;
+      const headers = [...rows[0].cells];
+      if (headers.length < 2 || headers.length > 12 ||
+          headers.some(h => !h.matches("th") || !["", "col"].includes(h.scope))) return unsupported;
+      for (const [r, row] of rows.entries()) {
+        if (row.cells.length !== headers.length) return unsupported;
+        for (const [c, cell] of [...row.cells].entries()) {
+          if (r && !cell.matches("td,th[scope=row]")) return unsupported;
+          if (!plain(cell) || text(cell).length > 60 || !sameRow(row.cells[0], cell) ||
+              (r && (!sameColumn(headers[c], cell) ||
+                box(rows[r-1].cells[c]).bottom > box(cell).top + 1)) ||
+              (c && box(row.cells[c-1]).right > box(cell).left + 1)) return obscured;
+        }
+      }
+      shapes.push({rows: rows.length, columns: headers.length});
+    }
+    return {status: "aligned", shapes};
+  }
   // Scan even off-screen records for competing keys. Only the chosen record and its
   // labels must fit in the current viewport. Never guess across merged headers.
   for (const [index, table] of tables.entries()) {

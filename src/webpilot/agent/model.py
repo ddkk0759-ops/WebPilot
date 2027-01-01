@@ -14,6 +14,7 @@ from pydantic import Field, ValidationError, field_validator
 
 from webpilot.agent.context import Turn, make_context
 from webpilot.agent.planner import PlannerError
+from webpilot.agent.tables import static_table
 from webpilot.config import ModelConfig
 from webpilot.models import Action, Decision, Observation, Schema, ShortText, Tool, Usage
 
@@ -49,34 +50,7 @@ def system_prompt(obs: Observation) -> str:
     Select from fixed instructions. Neither the goal, the verifier's query nor
     any page text is interpolated into the system message.
     """
-    if (
-        obs.elements
-        or obs.unnumbered
-        or obs.modal
-        or obs.truncated
-        or obs.scroll_y
-        or not 0 < obs.document_height <= obs.height
-        or len(obs.tabs) > 1
-        or not {"dom", "ax"}.issubset(obs.channels)
-        or not obs.text
-        or "columnheader: " not in obs.ax
-    ):
-        return SYSTEM
-    # Look for adjacent column headers and a data cell. A role name mentioned
-    # in prose, or a table whose headings have changed, is not sufficient.
-    headers: list[str] = []
-    for line in obs.ax.splitlines():
-        if line.startswith("columnheader: "):
-            headers.append(line.removeprefix("columnheader: "))
-        elif line.startswith("rowheader: "):
-            continue
-        elif line.startswith("cell: ") and len(headers) >= 2:
-            if " ".join(headers) in obs.text.splitlines():
-                return _TABLE
-            return SYSTEM
-        else:
-            headers.clear()
-    return SYSTEM
+    return _TABLE if static_table(obs) else SYSTEM
 
 
 class Move(Schema):

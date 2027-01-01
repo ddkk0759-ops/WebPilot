@@ -149,3 +149,13 @@ def visible_field(goal: str, obs: Observation) -> VisibleField | None:
 
 def field_retry(goal: str, obs: Observation) -> bool:
     return visible_field(goal, obs) is not None
+
+
+def safe_cell_text(value: str) -> bool:
+    """Never repeat directions, rich content or placeholder values as field evidence."""
+    return bool(
+        re.fullmatch(r"[\w·. ℃°%％¥￥/+:：-]{1,60}", value)
+        and not _MISSING.fullmatch(value)
+        and not _UNSUITABLE.search(value)
+        and not _CONTROL_WORDS.search(value)
+    )

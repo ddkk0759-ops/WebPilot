@@ -21,6 +21,7 @@ from playwright.async_api import TimeoutError as PlaywrightTimeout
 
 from webpilot.agent.recovery import needs_field_image
 from webpilot.agent.rows import resolved_group
+from webpilot.agent.tables import static_table
 from webpilot.browser.fields import FieldProbe, unsure
 from webpilot.browser.network import Blocked, Network
 from webpilot.browser.perception import (
@@ -331,6 +332,8 @@ class BrowserSession:
                     if self.request.mode == Mode.AUTO
                     else frozenset(),
                 )
+                if "vision" not in obs.channels and static_table(obs):
+                    obs.rationale = "表头与页面文字相符，当前没有编号控件"
                 if (
                     self.request.mode == Mode.AUTO
                     and self.request.policy == Policy.MODEL

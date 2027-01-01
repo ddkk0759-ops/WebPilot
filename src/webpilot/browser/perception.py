@@ -291,7 +291,9 @@ def fingerprint(obs: Observation) -> str:
         tuple((t.title, t.current) for t in obs.tabs),
         tuple((e.signature, e.scroll or e.value, e.checked, e.disabled) for e in obs.elements),
     )
-    material = (state, obs.aligned_fields) if obs.aligned_fields else state
+    material: tuple[object, ...] = (state, obs.aligned_fields) if obs.aligned_fields else state
+    if obs.grid_shapes:
+        material = (material, tuple((g.rows, g.columns) for g in obs.grid_shapes))
     return hashlib.blake2s(repr(material).encode(), digest_size=12).hexdigest()
 
 
@@ -412,7 +414,7 @@ async def read_observation(
 ) -> tuple[Observation, bool]:
     match_goal = goal if mode in {Mode.AUTO, Mode.FUSION} else ""
     raw = await page.evaluate(
-        _COLLECT_FIELD if field else COLLECT,
+        _COLLECT_FIELD if field or match_goal else COLLECT,
         {
             "query": field.query.model_dump() if field else None,
             "assignRefs": mode != Mode.AX,
@@ -463,6 +465,7 @@ async def read_observation(
         elements=elements,
         unnumbered=_unmatched_rows(raw, elements, unconfirmed),
         aligned_fields=raw.get("aligned", 0),
+        grid_shapes=raw.get("grid", []),
         text=raw["text"] if mode != Mode.AX else "",
         ax=ax,
         page_key=raw["key"] + raw["url"],

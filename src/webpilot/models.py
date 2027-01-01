@@ -214,6 +214,13 @@ class UnnumberedLabel(Schema):
     row: str = Field(min_length=1, max_length=180)
 
 
+class GridShape(Schema):
+    """Physical layout of one visible, unmerged table, including the header row."""
+
+    rows: int = Field(ge=2, le=16)
+    columns: int = Field(ge=2, le=12)
+
+
 class Observation(Schema):
     url: str
     title: str
@@ -227,6 +234,9 @@ class Observation(Schema):
     # The original text is sufficient for replays. A count attests the row
     # structure and placement at capture time without retaining any more text.
     aligned_fields: int = Field(default=0, ge=0, le=8, exclude_if=lambda count: not count)
+    grid_shapes: list[GridShape] = Field(
+        default_factory=list, max_length=4, exclude_if=lambda shapes: not shapes
+    )
     width: int = 1100
     height: int = 720
     scroll_y: int = 0

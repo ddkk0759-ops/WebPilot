@@ -13,6 +13,56 @@
     "temperature": 0
   },
   "results": {
+    "aligned-development.jsonl": {
+      "sha256": "39310e1df3de0f6b4acd01d8fca47fac7e0b8c473ceb3defdc051267fbcfd18e",
+      "source": "619e2c9c6f7359edcc0e892a9c1f199d2e0e50479e02ca17c9bd152c3f985cbe",
+      "scores": {
+        "live": {
+          "questions": 24,
+          "first_model_correct": 24,
+          "first_model_wrong": 0,
+          "first_model_no_answer": 0,
+          "failed_with_extra": 0,
+          "first_model_click": 0,
+          "clicks": 0,
+          "recovered_own_wrong": 0,
+          "success": 24,
+          "both_on_page": 12,
+          "false_accept": 0,
+          "false_reject": 0,
+          "unverified": 0,
+          "failed": 0,
+          "timeout": 0,
+          "requests": 24,
+          "input": 18050,
+          "output": 540,
+          "images": 0,
+          "estimated_trials": 0
+        },
+        "neighbor": {
+          "questions": 24,
+          "first_model_correct": 24,
+          "first_model_wrong": 0,
+          "first_model_no_answer": 0,
+          "failed_with_extra": 0,
+          "first_model_click": 0,
+          "clicks": 0,
+          "recovered_own_wrong": 0,
+          "success": 24,
+          "both_on_page": 12,
+          "false_accept": 0,
+          "false_reject": 0,
+          "unverified": 0,
+          "failed": 0,
+          "timeout": 0,
+          "requests": 24,
+          "input": 38804,
+          "output": 540,
+          "images": 24,
+          "estimated_trials": 0
+        }
+      }
+    },
     "baseline-development.jsonl": {
       "sha256": "4ae8612f51bb762a511f178516ceaacf25f65f22effe0ef8ed5d64f4165ada68",
       "source": "b2319b38853c336b1a54dd1fb0df24f39b2d095fa41802c828fdf5d9d74e56b2",

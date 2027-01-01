@@ -14,6 +14,7 @@ from webpilot.agent.memory import TraceMemory
 from webpilot.agent.pricing import pricing_hint
 from webpilot.agent.recovery import FIELD_EXAMPLE, needs_field_image, visible_field
 from webpilot.agent.rows import match_row
+from webpilot.agent.tables import row_hint
 from webpilot.browser.vision import requested_color, selected_color
 from webpilot.lab.writes import COUPON_LABELS, lab_path
 from webpilot.models import Element, Observation
@@ -421,6 +422,11 @@ def make_context(
         "当前进度 " + evidence if evidence else "",
     ]
     prompt = "\n".join(s for s in sections if s)
+    if obs.grid_shapes and body and body == _text(obs):
+        # Keep the entire original page and never include a clipped row.
+        extra = row_hint(goal, obs)
+        if extra and len(prompt) + len(extra) + 1 <= max_chars:
+            prompt += "\n" + extra
     if memory.facts.goal == goal and (field := visible_field(goal, obs)) and body == _text(obs):
         # Never truncate a quoted field or replace the page to make room for a hint.
         extra = field.reminder()
