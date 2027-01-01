@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="交换两行时间，看看 WebPilot 如何检查回答是否来自正确的行和列。可在浏览器中直接操作。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FjD+O7UGlV0uAGKp3S4McLusvMMikDJsvpnQ1VShgdY='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMyNzU5ZWMiLz4KICA8cGF0aCBkPSJNNiAxNy43IDI5IDYuOWwtOC45IDIzLjItMy45LTkuNi03LjktMS42TDYgMTcuN1oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTYuMyAyMC41IDkuNi0xMC4yLTEyLjEgOS42WiIgZmlsbD0iIzI3NTllYyIvPgogIDxwYXRoIGQ9Im0xMi41IDIzLTMuOSA0LjRtMS4xLTUuNi0yIDIuMSIgc3Ryb2tlPSIjYThkZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
+  <title>西门的末班车是几点？ · WebPilot 交互实验</title>
+  <style>* { box-sizing: border-box; }
+:root {
+  --ink: #15213a; --muted: #526481; --edge: #dbe3f0; --blue: #214fdb; --accent: #e9efff;
+  --green: #096951; --orange: #995008; --slate: #465b83;
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink); background: #f5f7fb; font-variant-numeric: tabular-nums;
+}
+body, p, h1, h2, h3, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.35; }
+a { color: var(--blue); text-decoration: none; font-weight: 600; text-underline-offset: .23em; }
+a:hover { text-decoration: underline; }
+button, summary { cursor: pointer; font: inherit; color: inherit; }
+button { border: 0; background: transparent; padding: 0; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #356aff; outline-offset: 3px; }
+.wrap { width: min(1056px, 92%); margin: auto; }
+header, footer, .brand, .sheet-head, .legend, .legend span, .line, .switches, .choices, li { display: flex; align-items: center; }
+header { min-height: 76px; border-bottom: 1px solid var(--edge); gap: 18px; }
+.brand { font-size: 23px; font-weight: 740; letter-spacing: -.05em; color: var(--ink); gap: 9px; }
+.brand:hover { text-decoration: none; }
+.edition { color: var(--muted); font-weight: 550; font-size: 14px; border-left: 1px solid #c4cfe2; padding-left: 18px; }
+.tour { margin-left: auto; font-size: 14px; }
+.tour span { font-size: 18px; }
+.intro { margin: 37px 0 25px; }
+h1 { font-size: clamp(28px, 3.3vw, 42px); letter-spacing: -.045em; }
+.intro p, .records p, details p { margin-top: 10px; color: var(--muted); text-wrap: pretty; }
+.intro p { font-size: 17px; }
+.switches { gap: 4px; padding: 4px; width: fit-content; border-radius: 13px; background: #e7ecf6; }
+.switches button {
+  min-height: 39px; color: #435878; font-size: 14px; padding: 0 22px; font-weight: 590; border-radius: 10px;
+}
+.switches button:hover { color: var(--blue); }
+.switches button[aria-pressed=true] {
+  color: var(--blue); background: white; box-shadow: 0 1px 4px #28396220;
+}
+.exercise {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: stretch; margin: 20px 0 36px;
+}
+.exercise section { background: white; border: 1px solid var(--edge); border-radius: 20px; box-shadow: 0 5px 19px #18376205; }
+.sheet { overflow: hidden; }
+.sheet-head { background: #192d52; color: white; padding: 18px 26px; gap: 11px; }
+.bus { width: 35px; display: grid; place-items: center; color: #fff; }
+.bus svg { width: 32px; stroke-linejoin: round; stroke-linecap: round; }
+h2 { font-size: 21px; font-weight: 680; letter-spacing: -.02em; }
+.sheet-head h2 { font-size: 20px; }
+.sheet-head span { color: #d4e0fa; margin-left: auto; font-size: 13px; }
+table {
+  width: calc(100% - 48px); margin: 18px 24px 0; border-spacing: 5px; table-layout: fixed;
+  scroll-margin: 16px; text-align: center;
+}
+th, td { padding: 10px 6px; border-radius: 9px; }
+thead th { font-size: 14px; color: var(--muted); font-weight: 560; padding-block: 4px; }
+tbody th, td { background: #f3f6fb; height: 54px; }
+tbody th { font-size: 18px; font-weight: 620; }
+td { font-size: 21px; font-weight: 640; }
+td.sought { color: #143cae; background: var(--accent); box-shadow: inset 0 0 0 2px #3462e7; }
+td.selected { outline: 2px dashed #b45d0c; outline-offset: -3px; background: #fff5e7; color: #8c4308; }
+td.sought.selected {
+  color: #123da6; background: var(--accent); outline-offset: -6px; box-shadow: inset 0 0 0 2px #2754d7;
+}
+.legend { gap: 22px; justify-content: center; font-size: 13px; margin: 14px auto 18px; color: var(--muted); }
+.legend span { gap: 6px; }
+.legend i { border: 2px solid #3462e7; background: var(--accent); width: 16px; height: 14px; border-radius: 4px; }
+.legend span + span i { border: 2px dashed #b45d0c; background: #fff5e7; }
+#change { border-top: 1px solid #e6ebf4; margin: 0 28px; padding: 16px 1px 20px; color: #435675; font-size: 14px; }
+.review { padding: 25px 27px; }
+.review h2 { font-size: 18px; }
+.choices { gap: 11px; padding: 15px 0 13px; }
+.choices button {
+  flex: 1; font-weight: 620; font-size: 18px; border-radius: 10px; padding: 11px 4px; min-height: 44px;
+  background: white; border: 1px solid #cbd6e7;
+}
+.choices button:hover { border-color: var(--blue); }
+.choices button[aria-pressed=true] { color: white; background: var(--blue); border-color: var(--blue); }
+.line { justify-content: space-between; margin-top: 11px; font-size: 15px; color: #364967; }
+.line strong { font-size: 14px; font-weight: 650; padding: 3px 12px; border-radius: 7px; }
+.ok, .yes { color: var(--green); background: #e4f6ef; }
+.no { color: var(--orange); background: #fff1df; }
+.unknown, .maybe { color: var(--slate); background: #edf1fa; }
+#verdict { padding: 16px 18px; border-radius: 12px; margin-top: 19px; }
+#verdict h3 { font-size: 18px; font-weight: 670; }
+#verdict p { font-size: 14px; margin-top: 5px; text-wrap: pretty; line-height: 1.7; }
+#refocus { padding-top: 6px; color: var(--blue); text-decoration: underline; }
+.records { padding-top: 28px; border-top: 1px solid var(--edge); }
+ul { list-style: none; display: flex; gap: 1.5em 3em; padding: 19px 0; flex-wrap: wrap; }
+li { font-size: 15px; color: #415372; gap: 9px; }
+.symbol { width: 26px; height: 26px; font-weight: 700; display: grid; place-items: center; border-radius: 50%; }
+li b { font-size: 24px; color: var(--ink); }
+details { margin-bottom: 22px; }
+details p { max-width: 830px; line-height: 1.8; }
+summary { font-size: 14px; font-weight: 580; padding-block: 7px; color: var(--blue); }
+code { background: #e8eef8; border-radius: 6px; padding: 2px 4px; overflow-wrap: anywhere; }
+footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 13px; flex-wrap: wrap; justify-content: space-between; }
+@media (max-width: 850px) {
+  .exercise { gap: 14px; grid-template-columns: 1.05fr 1fr; }
+  table { width: calc(100% - 22px); margin-inline: 11px; }
+  .sheet-head { padding-inline: 16px; }
+  #change { margin-inline: 16px; }
+  .review { padding: 20px 18px; }
+  .switches button { padding-inline: 15px; }
+  ul { gap: 8px 20px; }
+}
+@media (max-width: 710px) {
+  .wrap { max-width: 555px; }
+  header { min-height: 61px; gap: 12px; }
+  .brand { font-size: 20px; gap: 7px; }
+  .brand img { width: 28px; height: 28px; }
+  .edition { font-size: 12px; padding-left: 12px; }
+  .tour { font-size: 13px; }
+  .intro { margin: 23px 0 17px; }
+  h1 { font-size: clamp(24px, 7vw, 32px); }
+  .intro p { font-size: 14px; margin-top: 6px; }
+  .exercise { grid-template-columns: minmax(0,1fr); margin: 13px 0 24px; }
+  .exercise section { border-radius: 15px; }
+  .switches { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1px; width: 100%; }
+  .switches button { padding: 0; min-height: 38px; font-size: clamp(12px,3.25vw,14px); }
+  .sheet-head { padding-block: 12px; gap: 8px; }
+  .bus, .bus svg { width: 24px; }
+  table { margin-top: 8px; }
+  td { font-size: 19px; }
+  th, td { padding-block: 6px; }
+  thead th { font-size: 13px; padding-block: 2px; }
+  tbody th, td { height: 44px; }
+  tbody th { font-size: 16px; }
+  .legend { margin: 8px auto 12px; }
+  #change { padding-block: 11px 14px; font-size: 13px; }
+  .review { padding: 15px 16px; }
+  .review h2, .sheet-head h2 { font-size: 17px; }
+  .choices { gap: 8px; padding-block: 10px 5px; }
+  .choices button { padding-block: 7px; font-size: 17px; }
+  .line { font-size: 14px; margin-top: 7px; }
+  .line strong { font-size: 13px; }
+  #verdict { padding: 13px 14px; margin-top: 12px; }
+  #verdict h3 { font-size: 16px; }
+  #verdict p { margin-top: 4px; font-size: 13px; }
+  .records { padding-top: 20px; }
+  .records h2 { font-size: 19px; }
+  .records p, details p { font-size: 14px; }
+  ul { display: grid; gap: 9px; padding-block: 14px; }
+  li b { font-size: 20px; }
+}
+@media (max-width: 380px) {
+  .edition { display: none; }
+  .switches button { font-size: 12px; }
+  .choices button { font-size: 16px; }
+}
+@media (min-width: 711px) and (max-height: 570px) {
+  header { min-height: 43px; }
+  .brand { font-size: 18px; }
+  .brand img { width: 25px; height: 25px; }
+  .intro { margin: 9px 0; }
+  h1 { font-size: 23px; }
+  .intro p { font-size: 13px; margin-top: 3px; }
+  .switches button { min-height: 31px; }
+  .exercise { margin-top: 10px; }
+  .sheet-head { padding-block: 8px; }
+  .bus, .bus svg { width: 23px; }
+  .sheet-head h2 { font-size: 17px; }
+  table { margin-top: 6px; border-spacing: 4px; }
+  thead th { padding-block: 1px; }
+  tbody th, td { height: 38px; padding-block: 4px; font-size: 17px; }
+  .review { padding: 12px 16px; }
+  .review h2 { font-size: 16px; }
+  .choices { padding: 8px 0 1px; }
+  .choices button { min-height: 35px; padding: 4px; font-size: 16px; }
+  .line { margin-top: 5px; font-size: 14px; }
+  #verdict { padding: 10px 12px; margin-top: 9px; }
+  #verdict h3 { font-size: 16px; }
+  #verdict p { font-size: 13px; margin-top: 2px; }
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMyNzU5ZWMiLz4KICA8cGF0aCBkPSJNNiAxNy43IDI5IDYuOWwtOC45IDIzLjItMy45LTkuNi03LjktMS42TDYgMTcuN1oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTYuMyAyMC41IDkuNi0xMC4yLTEyLjEgOS42WiIgZmlsbD0iIzI3NTllYyIvPgogIDxwYXRoIGQ9Im0xMi41IDIzLTMuOSA0LjRtMS4xLTUuNi0yIDIuMSIgc3Ryb2tlPSIjYThkZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" width="32" height="32"> WebPilot</a>
+      <span class="edition">V6　/　字段核验</span>
+      <a class="tour" href="index.html"><span aria-hidden="true">←</span> 返回导览</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>西门的末班车是几点？</h1>
+        <p>先看 21:40 属于哪一站，再点「交换时间」，看看核验结果怎么变。</p>
+      </div>
+      <noscript>请在启用 JavaScript 的浏览器里打开这个交互实验。</noscript>
+      <div class="switches" role="group" aria-label="改变时刻表">
+        <button type="button" data-scene="original" aria-pressed="true">原始表格</button>
+        <button type="button" data-scene="swap">交换时间</button>
+        <button type="button" data-scene="columns">调整列序</button>
+        <button type="button" data-scene="repeat">同名站点</button>
+        <button type="button" data-scene="update">临时改点</button>
+      </div>
+      <div class="exercise">
+        <section class="sheet" aria-labelledby="board-title">
+          <div class="sheet-head">
+            <div class="bus" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="3" width="22" height="23" rx="5"/>
+                <path d="M5 10h22M5 18h22M12 6.5h8M9 26v3M23 26v3"/>
+                <circle cx="10" cy="22" r="1.4" fill="currentColor" stroke="none"/>
+                <circle cx="22" cy="22" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h2 id="board-title">栖野环线</h2>
+            <span>模拟时刻表</span>
+          </div>
+          <table aria-label="栖野环线模拟时刻表"><thead></thead><tbody></tbody></table>
+          <div class="legend">
+            <span><i></i>要查的字段</span>
+            <span><i></i>选中的时间</span>
+          </div>
+          <p id="change"></p>
+        </section>
+        <section class="review" aria-labelledby="review-title">
+          <h2 id="review-title">选一个时间作答</h2>
+          <div class="choices" role="group" aria-label="候选回答"></div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="line"><span>在表内查找文字</span><strong id="text-result"></strong></div>
+            <div class="line"><span>核对站点和列名</span><strong id="field-result"></strong></div>
+            <div id="verdict">
+              <h3></h3>
+              <p></p>
+              <button id="refocus" type="button" hidden>定位表格再核对</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="records" aria-labelledby="record-title">
+        <h2 id="record-title">72 个预设回答的核验结果</h2>
+        <p>16 个错误回答里，12 个能在页面上找到。核对行列后，程序识别出了全部 16 个错误。</p>
+        <ul>
+          <li><span class="symbol yes" aria-hidden="true">✓</span><b>20</b> 正确，通过</li>
+          <li><span class="symbol no" aria-hidden="true">×</span><b>16</b> 错误，拒绝</li>
+          <li><span class="symbol maybe" aria-hidden="true">?</span><b>36</b> 证据不足，未核验</li>
+        </ul>
+      </section>
+      <details>
+        <summary>程序如何核对？</summary>
+        <p>这里使用 WebPilot 的网页采集脚本。浏览器读取表头、行名和目标值，再读一次。只有两次都能找到唯一、可见且一致的记录，才比较候选回答。完整智能体还会核对文档和标签页有没有切换。</p>
+        <p>这个例子对应命令行中的 <code>--verify-field 末班车 --where '站点=西门'</code>。在真实任务里，核验失败的重试提示不会附上正确时间。</p>
+        <p>上面的统计来自四类虚构页面，每类 18 个固定条件。题目用于开发与复查，不能推断模型在其他网站上的答题准确率。</p>
+      </details>
+    </main>
+    <footer>
+      <span>数据为虚构，核对在浏览器内完成，不调用模型。</span>
+      <a href="reliability.html#pages?study=timetable">看模型读时刻表的记录 <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+  <script>// This page runs the actual field reader, with no model or network calls.
+(() => {
+  "use strict";
+  const collect = /* Only rendered text and actionable DOM nodes leave the page. No HTML serialization. */
+({ assignRefs, maxElements, maxProbes = 0, maxLabels = 0, readField, query }) => {
+  const clean = (s, max = 160) => String(s || "").replace(/\s+/g, " ").trim().slice(0, max);
+  const interactive = [
+    "a[href]", "button", "input:not([type=hidden])", "textarea", "select", "summary",
+    "[contenteditable=true]", "[tabindex]:not([tabindex='-1'])", "[onclick]",
+    "[role=button]", "[role=link]", "[role=checkbox]", "[role=radio]", "[role=switch]",
+    "[role=tab]", "[role=option]", "[role=menuitem]", "[role=textbox]", "[role=combobox]",
+    "[role=searchbox]", "[role=slider]", "[role=spinbutton]",
+    "[aria-haspopup]:not([aria-haspopup=false])", "[onmouseenter]", "[onmouseover]"
+  ].join(",");
+  const sensitive = 'input[type=password], input[type=file], input[autocomplete^=cc-], input[autocomplete*=password], input[autocomplete=one-time-code], [data-private]';
+  const popup = node => node.matches("[aria-haspopup]:not([aria-haspopup=false]),[onmouseenter],[onmouseover]");
+  const roleOf = node => {
+    if (node.hasAttribute("role")) return node.getAttribute("role");
+    if (node.matches("button,summary,input[type=submit],input[type=button],input[type=reset]")) return "button";
+    if (node.matches("a[href]")) return "link";
+    if (node.matches("select")) return "combobox";
+    if (node.matches("input[type=checkbox]")) return "checkbox";
+    if (node.matches("input[type=radio]")) return "radio";
+    if (node.matches("input[type=search]")) return "searchbox";
+    if (node.matches("input[type=number]")) return "spinbutton";
+    if (node.matches("textarea,input,[contenteditable=true]")) return "textbox";
+    if (popup(node) && !node.matches("[onclick]")) return "hover";
+    return "button";
+  };
+  const scope = document.querySelector("dialog[open], [role=dialog][aria-modal=true]") || document.body;
+  const visible = node => node.getClientRects().length && !node.closest("[hidden],[inert]") &&
+    node.checkVisibility({opacityProperty: true, visibilityProperty: true});
+  const seq = globalThis.__webpilotSeq;
+  const last = Number.isSafeInteger(seq) && seq > 0 && seq < 1e10 ? seq : 0;
+  let counter = last;
+  const elements = [];
+  const probes = [];
+  const groups = new Map();
+  const labels = new Map();
+  const seen = new Set();
+  // A cloned data attribute does not establish that a replacement is the same node.
+  const refs = globalThis.__webpilotRefs instanceof WeakMap ? globalThis.__webpilotRefs : new WeakMap();
+  if (assignRefs) globalThis.__webpilotRefs = refs;
+  const reference = (node, publish = true) => {
+    if (!assignRefs) return "";
+    let ref = refs.get(node);
+    if (!ref || seen.has(ref)) {
+      do { ref = String(++counter); } while (seen.has(ref));
+      refs.set(node, ref);
+    }
+    if (publish && node.getAttribute("data-webpilot-id") !== ref) node.setAttribute("data-webpilot-id", ref);
+    seen.add(ref);
+    return ref;
+  };
+  const boxOf = r => ({x: Math.round(r.x), y: Math.round(r.y),
+    width: Math.round(r.width), height: Math.round(r.height)});
+  const clips = new WeakMap();
+  const insideClips = (parent, rect) => {
+    let {left, top, right, bottom} = rect;
+    for (let p = parent; p && p !== document.body; p = p.parentElement) {
+      if (!clips.has(p)) {
+        const css = getComputedStyle(p);
+        clips.set(p, css.overflowX === "visible" && css.overflowY === "visible" ? null : {
+          box: p.getBoundingClientRect(), x: css.overflowX !== "visible", y: css.overflowY !== "visible"
+        });
+      }
+      const c = clips.get(p);
+      if (!c) continue;
+      if (c.x) { left = Math.max(left, c.box.left); right = Math.min(right, c.box.right); }
+      if (c.y) { top = Math.max(top, c.box.top); bottom = Math.min(bottom, c.box.bottom); }
+      if (right <= left || bottom <= top) return null;
+    }
+    return {left, top, right, bottom};
+  };
+  const clipped = (parent, rect) => !insideClips(parent, rect);
+  const areas = new Map();
+  const privatePage = Boolean(document.querySelector(sensitive));
+  // Only an explicit external check requests this sample. It stays outside the
+  // planner's observation and is taken before assigning any control references.
+  const field = readField && !privatePage ? readField(query, scope, visible, insideClips) : null;
+  if (assignRefs && !privatePage) {
+    const containers = scope.querySelectorAll("section,main,article,aside,ul,ol,table,tbody,nav,div,[role=list],[role=region]");
+    const roots = scope === document.body ? [] : [scope];
+    for (const node of roots.concat(Array.from(containers).slice(0, 1200))) {
+      if (areas.size >= 8) break;
+      if (node.clientHeight < 48 || node.clientWidth < 48 ||
+          node.scrollHeight <= node.clientHeight + 4 || !visible(node) ||
+          !["auto", "scroll"].includes(getComputedStyle(node).overflowY) ||
+          node.matches("a[href],button,input,textarea,select,[contenteditable=true],[onclick],[role=button]")) continue;
+      const r = node.getBoundingClientRect();
+      if (r.right <= 0 || r.bottom <= 0 || r.top >= innerHeight || r.left >= innerWidth ||
+          clipped(node.parentElement, r)) continue;
+      const label = node.querySelector(":scope > h1,:scope > h2,:scope > h3,:scope > legend");
+      const name = clean(node.getAttribute("aria-label") || (label && visible(label) && label.innerText) ||
+          node.title || "滚动区域", 80);
+      areas.set(node, {role: "scrollarea", ref: reference(node), name, href: "", box: boxOf(r),
+        scroll: {top: Math.max(0, Math.round(node.scrollTop)), viewport: node.clientHeight,
+          limit: node.scrollHeight - node.clientHeight}});
+    }
+  }
+  // Keep ids in document order, but on very large lists spend the element
+  // budget on rows near this viewport. The tail must be reachable by scrolling.
+  let candidates = [...scope.querySelectorAll(interactive)].filter(node => !areas.has(node));
+  const available = maxElements - areas.size;
+  const overflow = candidates.length > available;
+  if (overflow) {
+    candidates = candidates.flatMap((node, order) => {
+      if (!visible(node) || node.tagName === "OPTION") return [];
+      const {left, right, top, bottom, width, height} = node.getBoundingClientRect();
+      if (width < 1 || height < 1) return [];
+      const distance = Math.max(0, top - innerHeight + 1, 1 - bottom)
+        + Math.max(0, left - innerWidth + 1, 1 - right);
+      return [{node, order, distance}];
+    }).sort((a, b) => a.distance - b.distance).slice(0, available)
+      .sort((a, b) => a.order - b.order).map(item => item.node);
+  }
+  // Never promote a cursor style by itself. Only inspect labelled, visible,
+  // non-semantic nodes, never the child of a standard control or hidden form.
+  const inspect = new Set(), byText = new Set();
+  if (maxProbes && !privatePage) {
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_ELEMENT);
+    let remaining = 1600;
+    while (remaining-- && inspect.size < maxProbes + byText.size && walker.nextNode()) {
+      const node = walker.currentNode;
+      if (areas.has(node) || node.matches("script,style,option,svg *,template,br,hr") ||
+          node.closest("label,[aria-disabled=true],[aria-hidden=true]")) continue;
+      // A focusable scrolling region is not a button or a field. Its visible
+      // descendants may register their own click handlers.
+      let owner = node.closest(interactive);
+      while (owner && areas.has(owner)) owner = owner.parentElement?.closest(interactive);
+      if (owner) continue;
+      const css = getComputedStyle(node);
+      if (css.pointerEvents === "none") continue;
+      const plain = css.cursor !== "pointer" && typeof node.onclick !== "function";
+      if (plain && (byText.size >= maxLabels || node.childElementCount ||
+          !node.matches("span,a,div,li,strong,b,em"))) continue;
+      if (!visible(node) || node.querySelector(interactive)) continue;
+      const label = clean(node.innerText || node.alt || node.title);
+      if (!label || (plain && (label.length < 2 || label.length > 60))) continue;
+      const r = insideClips(node.parentElement, node.getBoundingClientRect());
+      if (!r) continue;
+      const left = Math.max(0, r.left), top = Math.max(0, r.top);
+      const right = Math.min(innerWidth, r.right), bottom = Math.min(innerHeight, r.bottom);
+      if (right - left < 1 || bottom - top < 1) continue;
+      const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+      if (!hit || !node.contains(hit)) continue;
+      inspect.add(node);
+      if (plain) byText.add(node);
+    }
+  }
+  for (const node of [...candidates, ...inspect]) {
+    if (elements.length >= available && !inspect.has(node)) continue;
+    if (!visible(node) || node.tagName === "OPTION") continue;
+    const box = node.getBoundingClientRect();
+    if (box.width < 1 || box.height < 1) continue;
+    const hidden = Boolean(node.closest(sensitive));
+    const role = inspect.has(node) ? "button" : roleOf(node);
+    const label = node.labels?.[0];
+    const labelText = label ? [...label.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent).join(" ") : "";
+    const text = clean(hidden ? "" : node.innerText || node.alt || (role === "button" ? node.value : ""));
+    const name = clean(labelText || (role === "combobox" ? "" : text) || node.placeholder || node.title);
+    const parent = node.closest("tr, article, li, dl > div, [role=row], [role=listitem], fieldset, [role=group]");
+    const near = clean((role === "link" && parent?.innerText) || parent?.querySelector("h1,h2,h3,h4,legend,th")?.innerText || parent?.innerText || "", 110);
+    const ref = reference(node, !byText.has(node));
+    let checked = null;
+    if (node.matches("input[type=checkbox],input[type=radio]")) checked = node.checked;
+    else if (node.hasAttribute("aria-pressed")) checked = node.getAttribute("aria-pressed") === "true";
+    else if (node.hasAttribute("aria-checked")) checked = node.getAttribute("aria-checked") === "true";
+    const options = node.options ? Array.from(node.options).slice(0, 50).map(o => clean(o.label, 80)) : [];
+    const value = hidden ? "" : node.options ? node.selectedOptions?.[0]?.label : node.value;
+    const control = {
+      role, ref, name, text, context: near, sensitive: hidden, options, popup: popup(node),
+      value: clean(value), href: clean(node.href, 600),
+      disabled: node.matches(":disabled,[aria-disabled=true]"), checked,
+      box: boxOf(box), visible: !clipped(node.parentElement, box)
+    };
+    if (byText.has(node)) control.textOnly = true;
+    (inspect.has(node) ? probes : elements).push(control);
+    if (parent && name && !hidden && ["button", "link", "hover"].includes(role)) {
+      groups.set(control, parent);
+      labels.set(name, (labels.get(name) || 0) + 1);
+    }
+  }
+  // A shared card heading can be identical across branches, editions, or variants.
+  // Use the rendered row for repeated labels, without serializing arbitrary markup.
+  const rows = [], uncertain = new Set(probes);
+  const excerpt = group => {
+    // Only copy short, fully visible rows. A label can be visible while a status
+    // elsewhere in the row is transparent, clipped, covered, or private.
+    const definition = group.matches("dl > div") &&
+      group.querySelectorAll(":scope > dt").length === 1 &&
+      group.querySelector(":scope > dd");
+    if (!(definition || group.matches("article,li,tr,[role=row],[role=listitem]")) ||
+        group.querySelector("input,textarea,select,[contenteditable=true]")) return "";
+    const walker = document.createTreeWalker(group, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const parts = [];
+    let remaining = 32;
+    while (walker.nextNode()) {
+      if (!remaining--) return "";
+      const node = walker.currentNode, parent = node.parentElement;
+      if (!node.data.trim() || !parent || parent.matches("script,style,noscript,template") ||
+          parent.closest('[aria-hidden="true"]') || !visible(parent)) continue;
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (!r.width || !r.height || r.left < 0 || r.top < 0 ||
+          r.right > innerWidth || r.bottom > innerHeight) continue;
+      const area = insideClips(parent, r);
+      if (!area || area.right - area.left < r.width - 1 || area.bottom - area.top < r.height - 1) continue;
+      const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      if (hit !== parent && !parent.contains(hit)) continue;
+      parts.push(clean(node.data, 180));
+    }
+    return clean(parts.join(" "), 180);
+  };
+  let samples = 0;
+  for (const [el, group] of groups) {
+    if (labels.get(el.name) <= 1) continue;
+    el.context = clean(group.innerText, 145) || el.context;
+    if (maxLabels && uncertain.has(el) && el.visible && el.text === el.name &&
+        el.name.length <= 60 && samples < 12) {
+      samples++;
+      const row = excerpt(group);
+      if (row && row !== el.name && row.includes(el.name)) {
+        rows.push({ref:el.ref, name:el.name, row});
+      }
+    }
+  }
+  elements.push(...areas.values());
+  if (counter !== last) globalThis.__webpilotSeq = counter;
+  let text = (scope.innerText || "").replace(/[ \t]+/g, " ").replace(/\n+/g, "\n").trim();
+  // innerText and the accessibility tree can agree on the *wrong* pairing,
+  // e.g. two separate columns of labels and values or a translated value.
+  // Only attest a complete, short sequence of physical rows. No cell data
+  // beyond the existing visible text is returned to the application.
+  const alignedFields = () => {
+    if (!maxLabels || privatePage || overflow || scope !== document.body ||
+        elements.length > 1 || text.length > 600 || scrollY || areas.size) return 0;
+    const headings = scope.querySelectorAll("h1,h2,h3,h4,h5,h6");
+    const groups = scope.querySelectorAll("ul,ol,table,dl");
+    if (headings.length !== 1 || groups.length !== 1) return 0;
+    const group = groups[0], table = group.matches("table"), terms = group.matches("dl");
+    const records = [...group.querySelectorAll(table ? "tr" : terms ? ":scope > div" : ":scope > li")];
+    if (!records.length || records.length > 8) return 0;
+    const range = document.createRange();
+    const leaf = node => {
+      if (!node || !visible(node) || node.closest('[aria-hidden="true"]')) return null;
+      const parts = [...node.childNodes].filter(child => child.nodeType === 1 ||
+        (child.nodeType === 3 && child.data.trim()));
+      if (parts.length !== 1 || parts[0].nodeType !== 3) return null;
+      const words = clean(parts[0].data);
+      if (!words || words !== clean(node.innerText)) return null;
+      range.selectNodeContents(parts[0]);
+      const rects = range.getClientRects();
+      if (rects.length !== 1) return null;
+      const r = rects[0], area = insideClips(node, r);
+      if (!area || r.width < 1 || r.height < 1 || r.left < 0 || r.top < 0 ||
+          r.right > innerWidth || r.bottom > innerHeight ||
+          area.right - area.left < r.width - 1 || area.bottom - area.top < r.height - 1) return null;
+      const style = getComputedStyle(node);
+      if (/^rgba\(.+,\s*0\)$/.test(style.webkitTextFillColor) ||
+          (style.webkitTextSecurity && style.webkitTextSecurity !== "none")) return null;
+      for (const fraction of [0.1, 0.5, 0.9]) {
+        const hit = document.elementFromPoint(r.left + r.width * fraction, r.top + r.height / 2);
+        if (hit !== node) return null;
+      }
+      return {words, r};
+    };
+    const heading = leaf(headings[0]);
+    if (!heading) return 0;
+    const expected = [heading.words];
+    let previousBottom = heading.r.bottom;
+    for (const row of records) {
+      if (!visible(row) || row.children.length !== 2) return 0;
+      const [label, value] = row.children;
+      if (terms && (!label.matches("dt") || !value.matches("dd"))) return 0;
+      if (table && (!label.matches("th") || !value.matches("td") ||
+          [label, value].some(c => c.rowSpan !== 1 || c.colSpan !== 1))) return 0;
+      const a = leaf(label), b = leaf(value);
+      if (!a || !b) return 0;
+      const overlap = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      const bottom = Math.max(a.r.bottom, b.r.bottom), top = Math.min(a.r.top, b.r.top);
+      const line = row.getBoundingClientRect();
+      if (overlap < Math.min(a.r.height, b.r.height) * 0.6 || a.r.right > b.r.left + 1 ||
+          top < previousBottom - 1 || top < line.top - 1 || bottom > line.bottom + 1) return 0;
+      previousBottom = bottom;
+      if (table) expected.push(a.words + " " + b.words);
+      else expected.push(a.words, b.words);
+    }
+    if (elements.length) {
+      if (elements[0].role !== "link") return 0;
+      expected.push(elements[0].name);
+    }
+    return expected.join("\n") === text ? records.length : 0;
+  };
+  const aligned = alignedFields();
+  if (overflow || (text.length > 2400 && (scrollY > 0 || areas.size))) {
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const focus = [];
+    let length = 0;
+    while (walker.nextNode() && length < 4500) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      if (!parent || !node.data.trim() || parent.matches("script,style,noscript,option,textarea")
+          || parent.closest(sensitive)) continue;
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (r.width && r.height && r.left < innerWidth && r.right > 0 && r.top < innerHeight &&
+          r.bottom > 0 && visible(parent) && !clipped(parent, r)) {
+        const line = clean(node.data, 450);
+        focus.push(line);
+        length += line.length;
+      }
+    }
+    if (focus.length) text = focus.join("\n") + "\n" + text;
+  }
+  return {
+    elements, probes, rows, text: text.slice(0, 24000), truncated: text.length > 24000 || overflow,
+    title: clean(document.title), url: location.href, key: String(performance.timeOrigin),
+    scroll: Math.round(scrollY), height: innerHeight, width: innerWidth, full: document.documentElement.scrollHeight,
+    canvas: [...scope.querySelectorAll("canvas")].some(visible),
+    private: privatePage, modal: scope !== document.body, aligned, field
+  };
+}
+;
+  const readField = /* Run synchronously in the same browser task as collect.js. Never serialize a whole grid. */
+({name, where}, scope, visible, insideClips) => {
+  if (scope !== document.body || document.querySelector('[aria-busy="true"]')) return {status: "busy"};
+  const tables = scope.querySelectorAll("table");
+  const lists = where ? [] : scope.querySelectorAll("dl");
+  if (tables.length + lists.length > 24 || scope.querySelectorAll("tr,dt").length > 256 ||
+      scope.querySelectorAll("td,th,dd").length > 1024) return {status: "limit"};
+
+  const rendered = node => node && visible(node) && !node.closest('[aria-hidden="true"],del,s');
+  const alpha = color => {
+    const match = color.match(/^rgba\(.+,\s*([\d.]+)\)$|\/\s*([\d.]+)\)$/);
+    return Number(match?.[1] ?? match?.[2] ?? 1);
+  };
+  const readableInk = parent => {
+    const style = getComputedStyle(parent);
+    const ink = style.webkitTextFillColor || style.color;
+    let opacity = alpha(ink), background = null;
+    for (let node = parent; node; node = node.parentElement) {
+      const css = getComputedStyle(node);
+      opacity *= Number(css.opacity);
+      if (opacity < 0.1 || css.textDecorationLine.includes("line-through")) return false;
+      if (!background && alpha(css.backgroundColor)) background = css.backgroundColor;
+    }
+    return ink !== (background || "rgb(255, 255, 255)");
+  };
+  const text = node => node.innerText.replace(/\s+/g, " ").trim();
+  const box = node => node.getBoundingClientRect();
+  const sameRow = (a, b) => Math.abs(box(a).top - box(b).top) <= 1 &&
+    Math.abs(box(a).bottom - box(b).bottom) <= 1;
+  const sameColumn = (a, b) => Math.abs(box(a).left - box(b).left) <= 1 &&
+    Math.abs(box(a).right - box(b).right) <= 1 && box(a).bottom <= box(b).top + 1;
+  const plain = node => {
+    if (!rendered(node) || node.querySelector("input,textarea,select,button,[contenteditable],img,svg,canvas") ||
+        node.querySelectorAll("*").length > 32) return false;
+    // innerText can include occluded text or omit a visible CSS prefix/suffix.
+    for (const part of [node, ...node.querySelectorAll("*")]) {
+      if (!rendered(part)) return false;
+      for (const pseudo of ["::before", "::after"]) {
+        if (!["none", "normal"].includes(getComputedStyle(part, pseudo).content)) return false;
+      }
+    }
+    const cell = box(node);
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    let count = 0, fragments = 0;
+    while (walker.nextNode()) {
+      if (++count > 64) return false;
+      const child = walker.currentNode;
+      if (!child.data.trim()) continue;
+      const parent = child.parentElement;
+      if (!readableInk(parent)) return false;
+      range.selectNodeContents(child);
+      for (const r of range.getClientRects()) {
+        if (++fragments > 64 || !r.width || !r.height || r.left < 0 || r.top < 0 ||
+            r.right > innerWidth || r.bottom > innerHeight || r.left < cell.left - 1 ||
+            r.right > cell.right + 1 || r.top < cell.top - 1 || r.bottom > cell.bottom + 1)
+          return false;
+        const area = insideClips(parent, r);
+        if (!area || area.right - area.left < r.width - 1 || area.bottom - area.top < r.height - 1)
+          return false;
+        for (const fraction of [0.1, 0.5, 0.9]) {
+          if (document.elementFromPoint(r.left + r.width * fraction, r.top + r.height / 2) !== parent)
+            return false;
+        }
+      }
+    }
+    return fragments > 0;
+  };
+
+  const matches = [];
+  const unsupported = {status: "unsupported"};
+  const obscured = {status: "obscured"};
+  // Scan even off-screen records for competing keys. Only the chosen record and its
+  // labels must fit in the current viewport. Never guess across merged headers.
+  for (const [index, table] of tables.entries()) {
+    if (!rendered(table)) continue;
+    const rows = [...table.rows];
+    if (![...table.querySelectorAll("th")].some(cell => text(cell) === name)) continue;
+    if (table.querySelector("table,dl,[headers],[rowspan],[colspan]") ||
+        table.closest("dl") || !rows.length) return unsupported;
+    if (!where) {
+      for (const row of rows) {
+        const [term, value] = row.cells;
+        if (!rendered(row) || !term || text(term) !== name) continue;
+        if (row.cells.length !== 2 || !term.matches("th") || !value.matches("td") ||
+            !["", "row"].includes(term.scope)) return unsupported;
+        matches.push({source: "pair", block: index + 1, row: row.rowIndex + 1,
+          column: 2, term, value});
+      }
+      continue;
+    }
+    const headers = [...rows[0].cells];
+    const labels = headers.map(text);
+    if (!labels.includes(name) || !labels.includes(where.column)) return unsupported;
+    if (labels.filter(s => s === name).length !== 1 ||
+        labels.filter(s => s === where.column).length !== 1) return {status: "ambiguous"};
+    if (headers.some(cell => !cell.matches("th") || !["", "col"].includes(cell.scope)))
+      return unsupported;
+    const key = labels.indexOf(where.column), field = labels.indexOf(name);
+    for (const row of rows.slice(1)) {
+      if (!rendered(row)) continue;
+      if (row.cells.length !== headers.length || row.parentElement.matches("thead,tfoot"))
+        return unsupported;
+      const term = row.cells[key], value = row.cells[field];
+      if (text(term) !== where.value) continue;
+      if ((term.matches("th") && !["", "row"].includes(term.scope)) || !value.matches("td"))
+        return unsupported;
+      matches.push({source: "table", block: index + 1, row: row.rowIndex + 1,
+        column: field + 1, term, value, keyColumn: key + 1, keyHeader: headers[key],
+        fieldHeader: headers[field]});
+    }
+  }
+
+  for (const [index, list] of lists.entries()) {
+    if (!rendered(list)) continue;
+    for (const [n, term] of list.querySelectorAll("dt").entries()) {
+      if (text(term) !== name) continue;
+      const value = term.nextElementSibling, group = term.parentElement;
+      if (list.closest("table") || list.querySelector("dl,table") ||
+          !(group === list || (group.matches("div") && group.parentElement === list)) ||
+          term.previousElementSibling?.matches("dt") || !value?.matches("dd") ||
+          value.nextElementSibling?.matches("dd")) return unsupported;
+      matches.push({source: "definition", block: index + 1, row: n + 1, column: 2, term, value});
+    }
+  }
+  if (matches.length !== 1) return {status: matches.length ? "ambiguous" : "missing"};
+  const {source, block, row, column, term, value, keyColumn, keyHeader, fieldHeader} = matches[0];
+  if (!plain(term) || !plain(value)) return obscured;
+  if (source === "definition") {
+    const a = box(term), b = box(value);
+    const horizontal = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    const vertical = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    const beside = horizontal <= 1 && vertical >= Math.min(a.height, b.height) / 2;
+    const below = horizontal > 1 && b.top >= a.bottom - 1 && b.top - a.bottom <= a.height;
+    if (!beside && !below) return obscured;
+    for (const other of term.closest("dl").querySelectorAll("dt,dd")) {
+      if (term === other || value === other || !rendered(other)) continue;
+      const r = box(other);
+      if ([a, b].some(c => Math.min(c.right, r.right) - Math.max(c.left, r.left) > 1 &&
+          Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top) > 1)) return obscured;
+    }
+  } else if (!sameRow(term, value)) return obscured;
+  if (where && (!plain(keyHeader) || !plain(fieldHeader) ||
+      !sameColumn(keyHeader, term) || !sameColumn(fieldHeader, value))) return obscured;
+  const result = text(value);
+  if (!result || result.length > 1000) return unsupported;
+  return {status: "found", source, block, row, column, keyColumn, value: result};
+}
+;
+  const schedule = {"subject":"bus","key":"站点","entity":"西门","other":"南门","field":"末班车","sibling":"首班车","value":"22:10","neighbor":"21:40","alternate":"06:35"};
+  const {entity, other, key, field, alternate, sibling, value, neighbor} = schedule;
+  const query = {name: field, where: {column: key, value: entity}};
+  const get = selector => document.querySelector(selector);
+  const board = get("table");
+  const moves = Array.from(document.querySelectorAll("[data-scene]"));
+  const scene = () => moves.find(b => b.dataset.scene === location.hash.slice(1))?.dataset.scene || "original";
+  let proposal = neighbor;
+  const choices = [neighbor, value, "23:30"].map(time => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = time;
+    button.onclick = () => {
+      proposal = time;
+      show(true);
+    };
+    get(".choices").append(button);
+    return button;
+  });
+  const scenes = {
+    original: "蓝框标出了西门这一行的末班车时间。",
+    swap: "两个站的末班车时间互换，表里出现的时间没有变。",
+    columns: "站点移到了第二列，西门移到了最后一行。列名仍然有效。",
+    repeat: "表里有两个西门，单凭站名找不到唯一的一行。",
+    update: "第一次读到 " + value + "，复核时西门的末班车改成了 " + neighbor + "。"
+  };
+  function showTable(state, after) {
+    const swap = state === "swap", columns = state === "columns";
+    const labels = columns ? [field, key, sibling] : [key, sibling, field];
+    const west = swap || (state === "update" && after) ? neighbor : value;
+    const rows = [
+      {[key]: entity, [field]: west, [sibling]: alternate},
+      {[key]: state === "repeat" ? entity : other, [field]: swap ? value : neighbor, [sibling]: alternate}
+    ];
+    if (columns) rows.reverse();
+    const head = document.createElement("tr");
+    for (const label of labels) {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = label;
+      head.append(th);
+    }
+    board.tHead.replaceChildren(head);
+    board.tBodies[0].replaceChildren(...rows.map(row => {
+      const tr = document.createElement("tr");
+      for (const label of labels) {
+        const cell = document.createElement(label === key ? "th" : "td");
+        if (label === key) cell.scope = "row";
+        cell.textContent = row[label];
+        cell.classList.toggle("sought", row[key] === entity && label === field);
+        cell.classList.toggle("selected", row[label] === proposal);
+        tr.append(cell);
+      }
+      return tr;
+    }));
+  }
+  const sample = () => typeof Element.prototype.checkVisibility === "function"
+    ? collect({assignRefs: false, maxElements: 0, query, readField}).field
+    : {status: "incompatible"};
+  function verdict(kind, title, why, reposition = false) {
+    const outcome = get("#field-result");
+    outcome.textContent = {ok: "通过", no: "拒绝", unknown: "未核验"}[kind];
+    outcome.className = kind;
+    get("#verdict").className = kind;
+    get("#verdict h3").textContent = title;
+    get("#verdict p").textContent = why;
+    get("#refocus").hidden = !reposition;
+  }
+  function show(center = false) {
+    const state = scene();
+    for (const button of moves) button.setAttribute("aria-pressed", String(button.dataset.scene === state));
+    for (const button of choices) button.setAttribute("aria-pressed", String(button.textContent === proposal));
+    get("#change").textContent = scenes[state];
+    showTable(state, false);
+    const rect = board.getBoundingClientRect();
+    if (center && (rect.top < 0 || rect.bottom > innerHeight)) board.scrollIntoView({block: "center"});
+    const initial = sample();
+    if (state === "update") showTable(state, true);
+    const fresh = sample();
+    const hit = board.innerText.includes(proposal);
+    const quick = get("#text-result");
+    quick.textContent = hit ? "找到" : "未找到";
+    quick.className = hit ? "ok" : "no";
+    if (fresh.status === "incompatible") {
+      verdict("unknown", "浏览器不支持可见性检查", "请用新版浏览器打开，或继续阅读下方的实验记录。");
+    } else if (fresh.status === "ambiguous") {
+      verdict("unknown", "两个站点都叫西门", "需要更多条件来区分这两行。即使碰巧选对一个时间，也不能确认。");
+    } else if (initial.status !== "found" || fresh.status !== "found") {
+      verdict("unknown", "暂时看不清这张表", "请让表头、站名和两个时间完整显示后再试。", true);
+    } else if (JSON.stringify(initial) !== JSON.stringify(fresh)) {
+      verdict("unknown", "两次读到的时间不同", "同一格从 " + initial.value + " 变为 " + fresh.value + "。这次先不确认回答。");
+    } else if (fresh.value === proposal) {
+      verdict("ok", "西门末班车是 " + proposal, "两次都读到同一个值。位置是含表头的第 " + fresh.row + " 行、第 " + fresh.column + " 列。");
+    } else if (hit) {
+      verdict("no", proposal + " 属于南门", "西门的末班车是 " + fresh.value + "。");
+    } else {
+      verdict("no", "没有 " + proposal + " 这趟车", "西门这一行的末班车是 " + fresh.value + "，与选中的时间不一致。");
+    }
+  }
+  for (const button of moves) {
+    button.onclick = () => {
+      if (button.dataset.scene === scene()) show(true);
+      else location.hash = button.dataset.scene;
+    };
+  }
+  get("#refocus").onclick = () => show(true);
+  addEventListener("hashchange", () => show(true));
+  let next;
+  addEventListener("resize", () => {
+    cancelAnimationFrame(next);
+    next = requestAnimationFrame(() => show());
+  });
+  // Small landscape windows can initially show only the question and controls.
+  // Recheck once the table enters view, without moving the visitor's scroll position.
+  addEventListener("scroll", () => {
+    if (get("#refocus").hidden) return;
+    const rect = board.getBoundingClientRect();
+    if (rect.top >= 0 && rect.bottom <= innerHeight) show();
+  }, {passive: true});
+  show();
+})();
+</script>
+</body>
+</html>
