@@ -54,3 +54,12 @@ async def test_only_real_decisions_are_charged_and_recovery_is_visible(browser, 
     assert "expected" not in last and "neighbor" not in last
     assert all(p["temperature"] == 0 for p in payloads)
     assert scoring.Trial.model_validate_json(row.model_dump_json()) == row
+
+    inputs = importlib.import_module("grid_inputs")
+    system, rebuilt = await inputs.capture(browser, q, start, ModelConfig())
+    first = row.moves[int(start == "neighbor")]
+    assert (rebuilt.id, rebuilt.start) == (row.id, start)
+    assert system == payloads[0]["messages"][0]["content"]
+    assert study.digest(rebuilt.context) == first.context
+    assert bool(rebuilt.image) == bool(first.image) == (start == "neighbor")
+    assert "data:image" not in rebuilt.model_dump_json()

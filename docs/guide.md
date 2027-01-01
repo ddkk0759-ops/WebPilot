@@ -7,6 +7,7 @@
 | 在自己的电脑上试一次 | [已配置的 Mac](#已配置的-mac) · [新环境](#新环境) · [运行一个任务](#运行一个任务) |
 | 把 WebPilot 接到程序里 | [模型配置](#模型配置) · [Python 调用](#python-调用) · [外部站点](#外部站点) |
 | 检查任务记录 | [运行记录与离线回放](#运行记录与离线回放) · [看演示和故障回放](#先看演示) |
+| 逐题核对模型输入和回答 | [模型对照](https://ddkk0759-ops.github.io/WebPilot/grid.html) · [题单和规则](../reports/grid-v6/protocol.md) · [复算记录](../reports/grid-v6/README.md) |
 | 复现实验 | [对照实验](#对照实验) · [单独运行 BrowserGym 任务](#单独运行-browsergym-任务) · [质量检查](#质量检查) |
 | 查一项改动的依据 | [表格核验](#读到了时间读对站了吗--v6) · [提交确认](#提交前先核对--v5) · [可靠性实验](#可靠性实验--v4) |
 
@@ -248,6 +249,8 @@ uv sync --locked --extra gym
 ```bash
 .venv/bin/python scripts/check_evidence.py
 .venv/bin/python scripts/check_reliability.py
+.venv/bin/python scripts/grid_results.py
+.venv/bin/pytest -q tests/unit/test_grid_results.py tests/integration/test_grid_demo.py
 .venv/bin/python scripts/target_study.py --check reports/targets
 .venv/bin/python scripts/library_study.py --check reports/library
 .venv/bin/python scripts/library_study.py --from-results --check reports/library-choice
@@ -271,11 +274,17 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 
 执行 `.venv/bin/python scripts/build_field_demo.py --out my-field.html` 可从题目、归档记录和当前浏览器采集脚本重新生成字段核验演示。把输出放在导览同一目录即可使用返回链接。
 
+执行 `.venv/bin/python scripts/build_grid_demo.py --out my-grid.html` 可以从两版留出记录重建模型对照页。构建器会检查题组、浏览器、执行代码、上下文和图像摘要。两种演示均可在断网时单独查看。两个页面互相跳转时需要保持文件名为 `field.html` 和 `grid.html`。
+
 网页版的可靠性实验和任务回放只加载当前画面用到的截图。同一张图在多组实验里出现时，浏览器可以复用 `frames/` 下的同一份文件。回放和评测报告用浏览器的 import map 复用脚本。点左上角 WebPilot 可返回导览。旧浏览器或断网环境可以使用[离线演示包](https://ddkk0759-ops.github.io/WebPilot/WebPilot-demo.zip)。
 
 [实验页测试](../tests/unit/test_hosted_report.py)和[回放测试](../tests/unit/test_hosted_replay.py)把截图和脚本逐项还原，与离线原件比较。[浏览器测试](../tests/integration/test_showcase.py)还会逐步点击，检查实际显示的截图。按本地 gzip 级别 6 估算，分别打开 17 份回放，压缩后的 HTML 与各自第一步原图合计从 6.02 MB 降至 1.82 MB。这里未计请求头、缓存和后续翻页，实际耗时取决于网络。
 
 ## 读到了时间，读对站了吗？ · V6
+
+在[模型对照](https://ddkk0759-ops.github.io/WebPilot/grid.html)选择一张表，点右侧的另一个名称。问题和答案应一起改变。展开「原表」检查两个值对应的行列，再看「模型第一次决策时看到了什么」，比较两版的上下文。改为「先给一次错答」，可以看到第一次模型请求之前，核验器已经拒绝了脚本给出的另一个值。
+
+原版把点击作为通用动作示例。新版在纯表格页改用读表提示，并在信息足够时按表头整理整行。原始页面仍在，评分用的字段条件不传给模型。[开发记录和留出记录](../reports/grid-v6/README.md)分开计算，前者用于选择版本，后者用于观察换题后的结果。
 
 **[亲手交换两站的末班车时间](https://ddkk0759-ops.github.io/WebPilot/field.html)**。先选 21:40，再点「交换时间」。两次都能在表里找到这个时间，只有第二次属于西门。试试「同名站点」，看看程序何时不该确认。整个演示在浏览器内运行，不调用模型。
 

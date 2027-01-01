@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="从同一张表提两个问题，逐步对照 WebPilot 在真实本机模型调用中做出的决定。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '%%HASH%%'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="%%MARK%%">
+  <title>换一行，模型还能读对吗？ · WebPilot 模型对照</title>
+  <style>%%CSS%%</style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="项目导航">
+      <a class="brand" href="index.html"><img src="%%MARK%%" width="30" height="30" alt=""> WebPilot</a>
+      <span class="crumb">V6 · 模型对照</span>
+      <a href="field.html">读表实验</a>
+      <a href="index.html">返回导览</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">换一行，模型还能读对吗？</h1>
+        <p>12 张新表，每张问两次。对照同一个本机模型改动前后的决策记录。</p>
+      </div>
+      <div class="switch" role="group" aria-label="实验起点">
+        <button data-start="live" type="button" aria-pressed="true">直接提问</button>
+        <button data-start="neighbor" type="button" aria-pressed="false">先给一次错答</button>
+      </div>
+    </section>
+    <noscript>在启用 JavaScript 的浏览器里打开即可离线查看。</noscript>
+    <section aria-label="本组全部留出题的结果">
+      <p class="explain" id="explain"></p>
+      <dl class="metrics" id="metrics"></dl>
+    </section>
+
+    <article aria-label="逐题对照">
+      <div class="tools">
+        <label class="visually-hidden" for="sheet">选择一张表</label>
+        <select id="sheet"></select>
+        <div class="steps">
+          <button type="button" id="previous" aria-label="上一张表">←</button>
+          <button type="button" id="next" aria-label="下一张表">→</button>
+        </div>
+        <span class="choose">同表换行</span>
+        <div class="switch" role="group" aria-label="同表换行">
+          <button type="button" data-side="0"></button>
+          <button type="button" data-side="1"></button>
+        </div>
+      </div>
+      <div class="question">
+        <div>
+          <h2 id="goal"></h2>
+          <p class="locator" id="location"></p>
+        </div>
+        <div class="answer"><span>标准答案</span><strong id="answer"></strong></div>
+      </div>
+      <p id="injected" hidden></p>
+      <div id="traces"></div>
+      <details id="original">
+        <summary>展开原表，核对两行的值</summary>
+        <p class="legend">蓝色为本题所问的值，虚线标出配对行的值。高亮仅用于讲解。</p>
+        <div id="tables"></div>
+      </details>
+      <details id="inputs">
+        <summary>模型第一次决策时看到了什么？</summary>
+        <p class="legend">两版收到的问题相同。下方是紧跟问题的文字，底色标出另一版里没有的行。第一轮附带截图时，只标明有图。</p>
+        <div class="pair" id="contexts"></div>
+        <details id="systems">
+          <summary>查看两版固定的系统提示</summary>
+          <div class="pair" id="instructions"></div>
+        </details>
+        <p class="legend">用当时的代码在离线浏览器里重新生成第一轮输入。上下文和所附截图已逐条比对原始记录中的 SHA-256。系统提示来自对应版本的源码，原始记录没有单独保存它的摘要。</p>
+      </details>
+    </article>
+    <p id="update" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    <details id="method">
+      <summary>怎样计分？这次改了什么？</summary>
+      <p>两版都用 Qwen3-VL-4B、同一批合成页面与最多三次模型决策。留出组更换了主题、问法、列顺序和表格分组。每个版本在两种起点下各跑一遍。这里只展示已经保存的真实调用记录，不会在线推理。</p>
+      <p>原版在静态页面也给出点击示例。新版检查操作控件、正文和无障碍树，再决定是否切换成读表提示。若行列结构和问题能唯一对应，还会按表头整理整行，提醒模型如何填写回答。其他列的干扰项仍在，程序不会把标准答案交给模型。</p>
+      <p>两个版本均由模型提出回答，浏览器重新读取目标行和列。评分程序还会独立对照出题时的标准答案。</p>
+      <p>首步答对要求模型第一次决策直接提供正确的格内原文。最终答对还要求程序核验通过。只折叠空白，保留大小写、标点和单位。点击不存在的控件会消耗一次模型决策，但没有真的点到网页。单页两题都通过才算整页通过。</p>
+      <p id="more-metrics"></p>
+      <p>所有页面都由同一个生成器制作，涉及四个主题。表格都能装进一个视口，未考察跨页检索、复杂表头和真实网站变化。两种起点的结果应分开解释。</p>
+    </details>
+  </main>
+  <footer class="wrap"><span>WebPilot · 本机推理记录，支持离线查看</span><a href="field.html">试一试交换时间 →</a></footer>
+  <script id="records" type="application/json">%%DATA%%</script>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>

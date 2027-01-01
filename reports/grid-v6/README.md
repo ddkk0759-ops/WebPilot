@@ -1,6 +1,6 @@
 # 为什么读表时会点击不存在的按钮？
 
-[先看问题从哪里来](../../output/research-2026/table-reading.md) · [实验前固定的规则](protocol.md) · [题目生成器](../../scripts/grid_cases.py) · [归档摘要与校验值](results.json)
+[逐题对照](https://ddkk0759-ops.github.io/WebPilot/grid.html) · [先看问题从哪里来](../../output/research-2026/table-reading.md) · [实验前固定的规则](protocol.md) · [题目生成器](../../scripts/grid_cases.py) · [归档摘要与校验值](results.json)
 
 “查一下陶瓷馆的雨伞柜，只回答表格里的原文。” 这道题的页面没有按钮。原版模型先后提出点击 8、2、2 号，三次都被拦截。改用读表提示后，模型开始回答，却连续三次提交同一行水杯柜的编号 `Y-155`。正确的雨伞柜是 `K-140`。换个工具示例可以改变行为，仍需核对模型选的行和列。
 
@@ -42,6 +42,41 @@
 
 按[预定规则](protocol.md)，选用这一版与原版开展留出对照。留出推理开始前固定执行代码摘要为 `619e2c9c6f7359edcc0e892a9c1f199d2e0e50479e02ca17c9bd152c3f985cbe`。原版和新版使用同一组 24 题，每题各有两种起点，保留每道题的全部决策。只换提示的中间版本仅用于开发分析。
 
+## 留出组
+
+[打开逐题对照](https://ddkk0759-ops.github.io/WebPilot/grid.html) · [固定实现的提交](https://github.com/ddkk0759-ops/WebPilot/commit/8bdab65)
+
+更换成社团教室、巡展作品、温室灌溉和观测计数。问题措辞、列顺序、分组与 HTML 标记都变了。原版和新版分别在同一批 12 张表上作答，每版 24 次直接提问、24 次在指定错行之后继续。原版先跑，新版后跑，服务端可能有缓存，因此这里只比较结果和用量。
+
+**直接提问**
+
+| 版本与原始数据 | 首次答对 | 最终通过 | 同页两题均过 | 点击提议 | 模型调用 | 截图 | 总 Token |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [原版](baseline-holdout.jsonl) | 0/24 | 0/24 | 0/12 | 71 | 72 | 24 | 80,886 |
+| [新版](updated-holdout.jsonl) | 24/24 | 24/24 | 12/12 | 0 | 24 | 0 | 18,978 |
+
+同一批 24 题全部由未通过变为通过，没有退步或超时。两版调用都返回了用量，总 Token 从 80,886 降到 18,978，减少 76.5%。新版第一轮全部直接作答，无需发送截图。
+
+**先给一次错答**
+
+| 版本与原始数据 | 首次答对 | 最终通过 | 同页两题均过 | 点击提议 | 模型调用 | 截图 | 总 Token |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [原版](baseline-holdout.jsonl) | 0/24 | 0/24 | 0/12 | 72 | 72 | 48 | 102,950 |
+| [新版](updated-holdout.jsonl) | 22/24 | 24/24 | 12/12 | 0 | 26 | 24 | 41,446 |
+
+这一组也是 24 题全部由未通过变为通过，没有退步或超时。总 Token 减少 59.7%。新版第一轮带图，22 题在模型第一次决策就纠正了脚本给出的错误。剩下两题恰好来自同一张表。
+
+| 题目与回放 | 脚本先提交的错值 | 模型第一次回答 | 再核对后的回答 |
+| --- | ---: | ---: | ---: |
+| [松岭上段，六月上旬](https://ddkk0759-ops.github.io/WebPilot/grid.html#neighbor/holdout-3-0-0) | 138 | 162 | 156 |
+| [松岭下段，六月上旬](https://ddkk0759-ops.github.io/WebPilot/grid.html#neighbor/holdout-3-0-1) | 156 | 144 | 138 |
+
+这两次模型回答都正好等于同一行「五月上旬」的值。核验反馈只说明字段不符，模型再次决策时给出了正确的「六月上旬」。这两次恢复发生在脚本已给错答的条件下，直接提问时两题都一次通过。
+
+直接提问时，原版的 72 次决策中，61 次找不到编号控件，10 次被重复动作检查拦住，1 次格式不符。没有一次提交有效回答。指定错行后，原版的 72 次真实决策也都提出了点击。这个对照能说明模型在本组题上存在工具选择问题，无法据此判断它如果开始作答会有多准。
+
+两组题使用同一生成器和相似的数据类型，页面是自制的，开发者事先知道模板。每个版本每种起点只运行一遍。样本之间共享页面，不能当作独立网站或多次重复试验。两版同时改变了固定提示、行列表示和格式提醒，比较的是整套改动。
+
 ## 复查方式
 
 从仓库根目录运行，详细安装见[快速开始](../../README.md#快速开始)。
@@ -72,6 +107,30 @@ PYTHONPATH=.cache/grid-baseline/src .venv/bin/python scripts/grid_study.py \
 ```
 
 若进程在两题之间中断，将 `--out` 改成 `--resume` 并指定同一文件。先核对浏览器版本、执行代码、脚本、题目和已记录的完整前缀。请求的基址通过本机端口选择，用户仍需确保服务实际加载的是同一份权重。损坏或截断的末行不会被自动删除。不要用重跑结果覆盖归档。
+
+### 对照记录里的输入
+
+[原版首轮输入](baseline-inputs.json)和[新版首轮输入](updated-inputs.json)由离线浏览器重建。运行器在真正发出第一条模型请求前截取项目构造的内容，随即退出。模拟请求不会连接模型，原先记录的回答不变。在指定错行组里，它先执行脚本给出的固定动作，再提取模型第一次决策前的输入。
+
+每条记录把用户目标与上下文分开。上下文逐条核对原始 `moves` 里的文字摘要，有图时还比对 JPEG 的 SHA-256，归档不保留图片正文。问题和 HTML 由题目清单校验。系统提示来自两版固定代码，实验时没有单独存它的摘要，因此展示脚本另外固定了这两个字符串的校验值。
+
+```bash
+# 对已有材料做校验，无需 Git 历史、浏览器或模型
+.venv/bin/python scripts/grid_inputs.py reports/grid-v6/baseline-holdout.jsonl --check reports/grid-v6/baseline-inputs.json
+.venv/bin/python scripts/grid_inputs.py reports/grid-v6/updated-holdout.jsonl --check reports/grid-v6/updated-inputs.json
+.venv/bin/python scripts/build_grid_demo.py --out my-grid.html
+
+# 从 Git 历史隔离出当时的原版与新版执行代码，保留当前工作区不变
+mkdir -p .cache/grid-original .cache/grid-updated
+git archive 73674cb src/webpilot | tar -xf - -C .cache/grid-original
+git archive 8bdab65 src/webpilot | tar -xf - -C .cache/grid-updated
+
+# 需要相同的 Chromium、平台与字体，任一图片或上下文不符都会停止写出
+PYTHONPATH=.cache/grid-updated/src .venv/bin/python scripts/grid_inputs.py \
+  reports/grid-v6/updated-holdout.jsonl --out my-inputs.json
+```
+
+如果只下载过源码 ZIP，请先使用已有文件核验。重新从不同提交载入代码需要包含这些提交的 Git 克隆。要重跑留出组模型调用，在前面的命令中改用 `--split holdout`、相应的 `PYTHONPATH` 和新文件名。所有版本都从相同的脚本目录读题。
 
 ## 怎么读原始数据
 

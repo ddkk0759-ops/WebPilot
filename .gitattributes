@@ -27,6 +27,7 @@ docs/demos/*.html linguist-generated
 docs/examples/*.html linguist-generated
 docs/brief.html linguist-generated
 docs/field.html linguist-generated
+docs/grid.html linguist-generated
 docs/gallery.html linguist-generated
 docs/index.html linguist-generated
 docs/receipts.html linguist-generated

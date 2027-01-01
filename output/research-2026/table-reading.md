@@ -15,6 +15,14 @@
 | 别人的错误很容易纠正，自己却频繁重犯 | ICML 2026 的 [GUI-RobustEval](https://proceedings.mlr.press/v306/bu26b.html) 用 1,216 个可执行样例考察从错误中恢复。[VeriGUI](https://aclanthology.org/2026.acl-long.1335/) 在安卓操作中研究如何验证动作结果并纠错。 | 保留从空历史自然启动的完整数据。另起一轮先提供配对行的错值。注入不向模型发请求，在两组中给模型同样的决策预算。 |
 | 最终状态看起来正确，却有误判或多余尝试 | [ICML 2026 的可靠性研究](https://proceedings.mlr.press/v306/rabanser26a.html) 把一致性、鲁棒性、可预测性和安全性分开。[Anthropic 的评测文章](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) 区分记录与环境中的实际结果。[Browserbase](https://www.browserbase.com/blog/building-verifiers-for-computer-use-agents) 也强调单独评估核验器。 | 运行时按页面行列复核，归档另由题目原始坐标计算答案。即使运行状态显示成功，若与标准值不同也单列为误接受。 |
 
+## 从点击错误到行列错误
+
+在同样的 24 道开发题中，切换提示消除了 70 次无效点击提议，最终通过 19 题，首步直接答对 6 题。继续检查具体轨迹，同一行的水杯柜编号被误作雨伞柜编号，另有两次诊断发现模型把名称写进只接受数字或空值的目标栏。
+
+据此在[上下文构造](../../src/webpilot/agent/context.py)中加入一个可跳过的步骤。先从布局得到行列数，再对照无障碍树中的单元格和每一行可见文字。只有用户问题明确匹配一行和一列，且原文与附加行都能完整保留时才补充整行键值，并说明回答时目标栏应留空。每行仍有多个相近的候选值。两种改动一起进入下一版，无法从这次对照中拆分各自收益。
+
+最终选版记录在[留出推理前的提交](https://github.com/ddkk0759-ops/WebPilot/commit/8bdab65)。[模型实验档案](../../reports/grid-v6/README.md)保留开发题成绩、换题后的结果和复算方法。[逐题演示](https://ddkk0759-ops.github.io/WebPilot/grid.html)可切换两种起点，并对照首轮输入中的实际差异。
+
 ## 该在多大范围内改提示
 
 [Cursor 的工程总结](https://cursor.com/blog/continually-improving-agent-harness) 把工具错误分类，结合任务质量、消耗和调用次数来评估改动。[Browser Use 的实践](https://browser-use.com/posts/bitter-lesson-browser-agents) 则指出，预先规定的页面表示不一定覆盖后来遇到的网站。两者对这里的启发是给策略设计清楚的退出条件。

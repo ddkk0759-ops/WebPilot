@@ -5,6 +5,7 @@
 <p align="center">用中文给出目标，观察智能体如何操作 Chromium、处理意外、核对结果。</p>
 <p align="center">
   <a href="https://ddkk0759-ops.github.io/WebPilot/"><b>80 秒在线导览</b></a>　·　
+  <a href="https://ddkk0759-ops.github.io/WebPilot/grid.html"><b>逐题看模型改进</b></a>　·　
   <a href="https://ddkk0759-ops.github.io/WebPilot/field.html"><b>动手做读表实验</b></a>　·　
   <a href="https://ddkk0759-ops.github.io/WebPilot/WebPilot.pdf">一页简介</a>　·　
   <a href="https://ddkk0759-ops.github.io/WebPilot/WebPilot-demo.zip">离线演示包</a>
@@ -24,7 +25,7 @@ WebPilot 用 **Python、Playwright 和 FastAPI** 实现异步执行与回放。�
 
 | 问题 | 现场看什么 | 证据和范围 |
 | --- | --- | --- |
-| 没有按钮，模型为什么还想点？ | [看原始决策和失误](reports/grid-v6/README.md)。把点击示例换成读表提示，再用同一批页面比较。 | 本机 Qwen3-VL-4B 直接作答的 24 道开发题，点击提议从 70 次降至 0 次，最终通过从 0 题增至 19 题，其中只有 6 题首次就答对。 |
+| 没有按钮，模型为什么还想点？ | [在同一张表上换个问题](https://ddkk0759-ops.github.io/WebPilot/grid.html)，对照原始页面、整理后的行列和每步回答。也可以[看一次错答与重试](https://ddkk0759-ops.github.io/WebPilot/grid.html#neighbor/holdout-3-0-0)。 | [24 道留出题](reports/grid-v6/README.md)直接提问时，本机 Qwen3-VL-4B 通过数从 0 增至 24，调用从 72 次降至 24 次，总 Token 减少 76.5%。题目来自 12 张自制静态表，原版的 72 次决策中有 71 次尝试点击。 |
 | 表里有这个时间，就答对了吗？ | [交换西门和南门的末班时间](https://ddkk0759-ops.github.io/WebPilot/field.html)。找得到“21:40”，还要核对站名和列名。 | [72 个预设回答](reports/field-v6/README.md)中，16 个错误值有 12 个出现在正文里。按行列核验时，20 个正确值通过，16 个错误值被拒，36 个证据不足的案例保留为未核验。这里没有调用模型。 |
 | 点击超时后，能再点一次吗？ | [对照两条都回答 818 元的轨迹](https://ddkk0759-ops.github.io/WebPilot/reliability.html#writes?case=backpack&condition=after&seed=2129&round=1)。一侧数量经历 0 → 2 → 4 → 2，另一侧只加了一次。 | [27 对模拟提交已生效却超时的模型实验](docs/reliability.md)中，严格通过从 24 次增至 27 次。三处差异来自同一任务和种子的重复实验。 |
 | 已经有了回执，还要再问模型吗？ | [看第 4 步怎样核对物流状态](https://ddkk0759-ops.github.io/WebPilot/examples/status-v5.html)。最后一步由程序从重复读到的一致回执整理答案。 | [本地 Qwen3-VL-4B 的 24 对模拟商城任务](docs/comparisons/receipts.md)中，两组都通过 24 项。开启回执整理后总调用数从 153 降到 132，总 Token 减少 13.6%。此选项默认关闭。 |
@@ -65,6 +66,7 @@ uv sync --locked
 ## 对照实验
 
 - **看实现**　从[执行循环](src/webpilot/agent/loop.py)进入[浏览器会话](src/webpilot/browser/session.py)和[结果核验](src/webpilot/lab/verify.py)，或看[从研究到实现](output/research-2026/implementation.md)。
+- **看同一模型的变化**　运行 `.venv/bin/python scripts/grid_results.py`，从 240 条记录重新计算开发组和留出组的成绩。用[首轮输入校验](reports/grid-v6/README.md#对照记录里的输入)检查回放文字与原始摘要是否相符，无需下载模型。
 - **看读表核验**　运行 `.venv/bin/python scripts/field_study.py`，用离线 Chromium 逐条重放预设回答。[按字段核对外部回答](docs/api.md#按字段核对外部回答)介绍了 `--verify-field` 和 `--where`。
 - **看模型开销**　[比较开关两组的 24 对记录](https://ddkk0759-ops.github.io/WebPilot/receipts.html#reports/receipt-v5-on/pair/receipt-v5-off.auto/receipt-v5-on.auto)，或按[批量对照指南](docs/guide.md#批量对照)重跑。
 
