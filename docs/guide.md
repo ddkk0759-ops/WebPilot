@@ -235,9 +235,24 @@ uv sync --locked --extra gym
 .venv/bin/webpilot gym --case click-checkboxes --seed 42 --replay my-gym.html
 .venv/bin/webpilot gym --case enter-text --seed 42 --json
 .venv/bin/webpilot gym --case read-table-2 --seed 42 --replay my-form.html
+.venv/bin/webpilot gym --case click-collapsible-2-nodelay --seed 42 --replay my-panels.html
 ```
 
 默认使用规则策略。在模型服务就绪后，加 `--policy model` 即可让模型规划。命令行单次 `gym` 不写入工作台历史，仅在传入 `--replay` 时保存本次离线页面。在网页中发起的任务与商城共用记录、导出和回放功能。BrowserGym 管理其内部动作限时，`--timeout` 限制整次运行。
+
+#### 在折叠区里找链接
+
+在工作台选择「BrowserGym → 展开区域找链接」，使用「本地规则」「智能切换」和种子 42。此例不需要模型。任务是点击名为 `dignissim` 的链接。运行后，在「决策详情」依次选择三个步骤。
+
+| 操作前看到什么 | 接下来做什么 |
+| --- | --- |
+| 三个标题全部收起 | 点第一个标题 |
+| 第一区域已展开，链接里没有目标词 | 点第二个标题 |
+| 第二区域中出现目标词 | 点击编号 6 的链接，在核验依据中查看奖励 |
+
+「页面控件」可以查看各标题的状态和位置。换成「跨选项卡找链接」，同一个种子下第一栏默认展开，规则只需两步。还能选择「数字选项卡找链接」和「有动画的折叠区」。单独使用可访问性树或纯视觉模式时，没有这一项基于网页结构的进度提示。完整安装可选择 14 个任务。如果只有原来的 10 项可用，工作台会说明扩展资源的检查结果。请使用与当前项目配套的网页文件。
+
+[阅读模型实验设计与开发记录](../reports/panels-v11/selection.md) · [为什么已点击和已查看不同](../output/research-2026/panel-navigation.md)
 
 #### 读表后填写两个输入框
 
@@ -273,7 +288,7 @@ uv sync --locked --extra gym
 - `fusion` 在每一步都传入结构、可访问语义和截图。
 - `vision` 只向模型提供带编号的截图和必要的任务上下文，执行器仍以控件引用完成动作。仅模型策略可用。
 
-查看[实验报告](experiments.md)了解逐任务成绩、失败案例、费用口径与复现方法。历史报告使用 8 项 MiniWoB++ 任务。当前套件增加两项读表填表任务，共 10 项。它们只覆盖 MiniWoB++ 的一个子集。
+查看[实验报告](experiments.md)了解逐任务成绩、失败案例、费用口径与复现方法。历史报告使用 8 项 MiniWoB++ 任务。命令行默认对照增加两项读表填表任务，共 10 项。另有四项区域导航任务，可用 `--cases` 指定。它们只覆盖 MiniWoB++ 的一个子集。
 
 另有一组[跨页记忆实验](../reports/memory/README.md)，用 12 条真实浏览器轨迹比较五种历史保留方式。运行 `.venv/bin/python scripts/memory_study.py --check reports/memory`，可以逐步重建当时的决策输入，并检查优惠码或净重是否仍在文本中。加 `--tokenize` 会用配套的本机 Qwen3-VL 词表重新计数。
 

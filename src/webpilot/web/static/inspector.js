@@ -36,12 +36,24 @@ function formBefore(obs) {
   }).join("　/　");
   return row("操作前表单", state);
 }
+function panelBefore(obs) {
+  if (!obs.url.startsWith("miniwob://") || !obs.channels.includes("dom")) return "";
+  const headings = obs.elements.filter(el => el.role === "tab" && typeof el.panel_active === "boolean");
+  if (!headings.length) return "";
+  const active = headings.find(el => el.panel_active);
+  if (!active) return row("操作前区域", "全部收起");
+  const links = obs.elements.filter(el => el.role === "link" && el.visible && !el.sensitive)
+    .map(el => `#${el.id} ${el.name}`);
+  return row("操作前区域", `#${active.id} ${active.name} 已展开`) +
+    row("可见链接", links.join("　/　") || "未识别到链接");
+}
 function decision(step) {
   const {observation, decision, outcome} = step;
   return `<div class="facts">
     ${row("页面", observation.title || observation.url)}
     ${row("感知", observation.rationale)}
     ${formBefore(observation)}
+    ${panelBefore(observation)}
     ${decision ? row("意图", decision.intent) : ""}
     ${decision?.receipt_answer ? row("回答来源", "本机根据页面回执整理。本步未调用模型，答案仍需独立核验。") : ""}
     ${row("操作", actionLabel(step), blocked(step))}
@@ -91,7 +103,8 @@ function elements(step, focus) {
   return `<div class="element-list">${step.observation.elements.map(el => `
     <button class="element" type="button" data-element="${el.id}" aria-pressed="${el.id === focus}"
       ${!(el.visible && el.box && step.frame) ? 'disabled title="控件在视口外或没有截图"' : ""}>
-      <code>#${el.id}</code><span class="role">${el.scroll ? "滚动区域" : h(el.role)}</span>
+      <code>#${el.id}</code><span class="role">${el.scroll ? "滚动区域" :
+        typeof el.panel_active === "boolean" ? (el.panel_active ? "已展开" : "已收起") : h(el.role)}</span>
       <span>${h(el.name || el.text || "无名称")}${el.visual_color ? " · 截图主色约为" + h(el.visual_color) : ""}${el.listener ? " · 已确认点击监听" : ""}${el.popup ? " · 可展开" : ""}${el.scroll ? " · " + number(el.scroll.top) + "/" + number(el.scroll.limit) : ""}${el.disabled ? "（禁用）" : ""}${el.visible ? "" : "（视口外）"}</span>
       ${el.visible && el.box && step.frame ? icon("cursor", 15) : ""}</button>`).join("")}</div>`;
 }

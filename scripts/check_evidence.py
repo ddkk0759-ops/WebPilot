@@ -114,6 +114,7 @@ def index(archive: dict[str, Report], proofs: list[dict[str, Any]], files: list[
         "",
         "| 想复核的问题 | 记录与评测方法 |",
         "| --- | --- |",
+        "| V11 · 标题已点过，真的看到了链接吗？ | [24 对新案例的模型结果](panels-v11/README.md) · [预登记方案](panels-v11/protocol.md) · [研究笔记](../output/research-2026/panel-navigation.md) |",
         "| V10 · 已知筛选条件时，还要调用模型吗？ | [432 次本机查询与 96 次补问](table-v10/README.md) · [可下载的班车表](../examples/shuttle.csv) |",
         "| V9 · 工种不同，为什么会抄到相邻行？ | [24 张表的模型对照](multikey-v9/README.md) · [研究笔记](../output/research-2026/conditional-lookup.md) |",
         "| V8 · 提交前表单变了怎么办？ | [三版对照和原始事件](changes-v8/README.md) · [单步与后续计分](changes-v8/protocol.md) · [研究笔记](../output/research-2026/form-changes.md) |",

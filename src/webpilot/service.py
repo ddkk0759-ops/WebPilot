@@ -18,7 +18,14 @@ from pydantic import Field
 from webpilot.browser.session import chromium
 from webpilot.config import Settings
 from webpilot.eval.gym import check_gym, run_gym
-from webpilot.eval.miniwob import CATALOG_SHA256, TASKS, fixture_digest
+from webpilot.eval.miniwob import (
+    BENCH_TASKS,
+    CATALOG_SHA256,
+    PANEL_TASKS,
+    PANELS_SHA256,
+    TASKS,
+    fixture_digest,
+)
 from webpilot.lab.intent import mentions_order, parse_goal, prepare_request
 from webpilot.models import (
     Metrics,
@@ -52,12 +59,14 @@ class GymInfo(Schema):
     available: bool
     reason: str = ""
     bundled_setup: bool = False
+    panel_notice: str = Field(default="", exclude_if=lambda value: not value)
 
 
 def gym_info() -> GymInfo:
     """The web UI only opens the project's fixed offline fixture set."""
     try:
-        if fixture_digest(check_gym(TASKS), TASKS) != CATALOG_SHA256:
+        root = check_gym(TASKS)
+        if fixture_digest(root, TASKS) != CATALOG_SHA256:
             return GymInfo(
                 available=False,
                 reason="本地页面与配套版本不同。自定义 MiniWoB++ 环境请使用命令行。",
@@ -78,7 +87,17 @@ def gym_info() -> GymInfo:
         return GymInfo(available=False, reason=str(exc))
     except OSError:
         return GymInfo(available=False, reason="无法读取本机 MiniWoB++ 环境")
-    return GymInfo(available=True)
+    # Preserve the ten-task catalog on a partial install. A larger manifest
+    # also checks the UI library, its overrides and the accordion icons.
+    try:
+        if fixture_digest(root, PANEL_TASKS) == PANELS_SHA256:
+            return GymInfo(tasks=BENCH_TASKS, available=True)
+    except (OSError, ValueError):
+        pass
+    return GymInfo(
+        available=True,
+        panel_notice="四项区域导航所需的网页或资源未通过版本检查。其余任务可正常使用。",
+    )
 
 
 def gym_task(request: RunRequest) -> str | None:
@@ -86,7 +105,7 @@ def gym_task(request: RunRequest) -> str | None:
     if not scenario.startswith(GYM_PREFIX):
         return None
     name = scenario.removeprefix(GYM_PREFIX)
-    if name not in TASKS:
+    if name not in BENCH_TASKS:
         raise ValueError("不支持的 MiniWoB++ 任务编号")
     return name
 
@@ -295,6 +314,8 @@ class Manager:
             info = gym_info()
             if not info.available:
                 raise ValueError(info.reason)
+            if gym not in info.tasks:
+                raise ValueError(info.panel_notice or "该 MiniWoB++ 任务暂不可用")
             request = request.model_copy(update={"goal": "miniwob." + gym})
         else:
             try:
@@ -370,6 +391,15 @@ class Manager:
                 self.journal.transition(job.uid, Status.RUNNING)
                 self.notify(job.uid)
                 if task:
+                    # A queued job can outlive an install or a fixture refresh.
+                    info = gym_info()
+                    if not info.available or task not in info.tasks:
+                        self.journal.abort(
+                            job.uid,
+                            "gym_unavailable",
+                            info.reason or info.panel_notice or "MiniWoB++ 的本机环境已变化",
+                        )
+                        return
                     result = await self._gym_episode(job, task)
                 else:
                     browser = await self._get_browser()

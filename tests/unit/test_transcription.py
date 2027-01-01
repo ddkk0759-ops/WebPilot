@@ -1,10 +1,10 @@
 """The planner can inspect rendered pairs and the current form, never a verifier."""
 
-from types import SimpleNamespace
-
 import pytest
 
+from webpilot.agent.context import Turn
 from webpilot.agent.forms import form_status, submission_issue
+from webpilot.agent.memory import TraceMemory
 from webpilot.agent.transcription import transcription
 from webpilot.eval.miniwob import (
     CORE_TASKS,
@@ -120,7 +120,7 @@ def test_require_explicit_copy_and_submit_intent(goal):
 
 
 async def test_local_planner_observes_before_each_action_and_stops_on_missing_key():
-    turn = SimpleNamespace(goal=GOAL, obs=view(), memory=SimpleNamespace(plan=[]))
+    turn = Turn(GOAL, view(), TraceMemory(goal=GOAL), 8, 8000, "")
     planner = MiniwobPlanner()
     assert (await planner.decide(turn)).action == Action(tool="fill", target=2, value="Hall 12")
     turn.obs.elements[0].value = "Hall 12"

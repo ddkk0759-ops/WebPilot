@@ -1,5 +1,7 @@
 # WebPilot 研究笔记 · 2026 年的浏览器智能体还有哪些难题
 
+[V11 区域导航研究](panel-navigation.md)追踪一次点击之后实际看见了什么。结合 ACL、EMNLP、ICML 2026 论文，以及 Chrome 和 Browserbase 团队的工程文章，分析反复切换区域与工具选错的问题。[24 对新案例的模型结果](../../reports/panels-v11/README.md)
+
 2026 年 12 月 30 日　｜　[复现脚本](probes.py)　·　[实测记录](observations.json)　·　[项目原始评测](../../docs/experiments.md)　·　[读表实验](table-reading.md)　·　[何时需要澄清](clarification.md)　·　[从读表到填表](form-filling.md)　·　[点击前，表单变了](form-changes.md)　·　[多条件读表](conditional-lookup.md)
 
 > 这是改动前的 V3 调研记录。[后续实现与复测](implementation.md)补充了三篇 ICML 论文（含一篇立场论文）、两篇 EMNLP 主会论文、一篇 EMNLP Findings 论文和 Temporal 的工程文章。可直接打开 [交互实验页](../../docs/reliability.html)，逐条核对实际操作。

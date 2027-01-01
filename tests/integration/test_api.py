@@ -348,12 +348,17 @@ async def test_gym_web_boundary_never_accepts_custom_goals_or_local_pages(client
     assert (await client.post("/api/runs", json=base)).status_code == 422
 
     def catalog(root, cases):
+        if cases == service.PANEL_TASKS:
+            raise ValueError("custom folder with older files")
         assert cases == TASKS and "read-table-2" in cases
         return service.CATALOG_SHA256
 
     monkeypatch.setattr(service, "fixture_digest", catalog)
-    assert (await client.get("/api/gym")).json()["available"]
+    subset = (await client.get("/api/gym")).json()
+    assert subset["available"] and subset["tasks"] == list(TASKS)
+    assert "区域导航" in subset["panel_notice"] and "custom folder" not in str(subset)
     for extra in [
+        {"scenario": "miniwob-click-tab-2"},
         {"scenario": "miniwob-unsupported"},
         {"scenario": "miniwob-"},
         {"goal": "Click another control"},
@@ -367,6 +372,29 @@ async def test_gym_web_boundary_never_accepts_custom_goals_or_local_pages(client
     ]:
         assert (await client.post("/api/runs", json=base | extra)).status_code == 422
     assert (await client.get("/api/runs")).json() == []
+
+
+async def test_gym_rechecks_panel_assets_when_a_queued_task_starts(client, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from webpilot import service
+
+    snapshots = iter(
+        [
+            service.GymInfo(available=True, tasks=service.BENCH_TASKS),
+            service.GymInfo(available=True, tasks=service.TASKS, panel_notice="新版资源已变化"),
+        ]
+    )
+    run = AsyncMock()
+    monkeypatch.setattr(service, "gym_info", lambda: next(snapshots))
+    monkeypatch.setattr(service, "run_gym", run)
+    job = await client.post("/api/runs", json={"scenario": "miniwob-click-tab-2"})
+    assert job.status_code == 202
+    path = "/api/runs/" + job.json()["id"]
+    final = await until(client, path, lambda view: view["result"] is not None)
+    assert final["result"]["error_code"] == "gym_unavailable"
+    assert "新版资源已变化" in final["result"]["reason"]
+    run.assert_not_awaited()
 
 
 @pytest.mark.parametrize("failure", ["cancel", "timeout", "worker"])

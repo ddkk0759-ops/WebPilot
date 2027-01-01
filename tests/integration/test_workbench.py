@@ -663,7 +663,7 @@ async def test_gym_workbench_uses_environment_goal_reward_and_full_viewport(page
     _, manager = workbench
     await page.locator("#goal").fill("保留在商城的草稿")
     await page.locator(".env-switch [href='#gym']").click()
-    await expect(page.locator("#gym-task option")).to_have_count(10)
+    await expect(page.locator("#gym-task option")).to_have_count(len(gym_info().tasks))
     await expect(page.locator("#goal")).to_have_count(0)
     await expect(page.locator("#launch")).to_be_enabled()
     await expect(page.locator(".gym-caption")).to_contain_text("Select")
@@ -704,6 +704,54 @@ async def test_gym_workbench_uses_environment_goal_reward_and_full_viewport(page
     await expect(page.locator("#gym-seed")).to_contain_text("27")
     await page.locator(".env-switch [href='#studio']").click()
     await expect(page.locator("#goal")).to_have_value("保留在商城的草稿")
+
+
+@pytest.mark.gym
+async def test_panel_workbench_shows_real_pre_click_links_and_restores_the_record(page, workbench):
+    import os
+
+    from webpilot.eval.miniwob import BENCH_TASKS, PANEL_TASKS
+    from webpilot.service import gym_info
+
+    if gym_info().tasks != BENCH_TASKS and os.getenv("WEBPILOT_REQUIRE_GYM") != "1":
+        pytest.skip("requires the panel fixtures")
+    _, manager = workbench
+    await page.locator(".env-switch [href='#gym']").click()
+    await expect(page.locator("#gym-task option")).to_have_count(14)
+    for case in PANEL_TASKS:
+        await page.locator("#gym-task").select_option("miniwob-" + case)
+        await expect(page.locator(".gym-caption")).to_contain_text("find and click")
+        await expect(page.locator("#url")).to_have_text("miniwob://" + case)
+        await expect(page.locator(".gym-source img")).to_have_js_property("naturalWidth", 500)
+    await page.locator("#gym-task").select_option("miniwob-click-collapsible-2-nodelay")
+    await expect(page.locator("#gym-purpose")).to_contain_text("全部收起")
+    await page.locator("#launch").click()
+    await expect(page.locator("#status")).to_contain_text("验证通过", timeout=60000)
+    view, steps = manager.journal.archive(page.url.rsplit("/", 1)[1])
+    assert view.result.check.evidence[-1] == "reward=1"
+    assert [sum(bool(e.panel_active) for e in step.observation.elements) for step in steps] == [
+        0,
+        1,
+        1,
+    ]
+    await page.reload()
+    await page.locator("[data-pane=decision]").click()
+    items = page.locator("#trace .trace-step")
+    await expect(items).to_have_count(3)
+    for i, title in enumerate(["全部收起", "Section #1 已展开", "Section #2 已展开"]):
+        await items.nth(i).click()
+        before = page.locator("#inspect .fact").filter(has_text="操作前区域")
+        await expect(before).to_contain_text(title)
+        links = page.locator("#inspect .fact").filter(has_text="可见链接")
+        if i == 0:
+            await expect(links).to_have_count(0)
+        elif i == 1:
+            await expect(links).not_to_contain_text("dignissim")
+        else:
+            await expect(links).to_contain_text("#6 dignissim")
+    await page.locator("[data-pane=elements]").click()
+    await expect(page.locator("[data-element='2']")).to_contain_text("已展开")
+    await expect(page.locator("[data-element='1']")).to_contain_text("已收起")
 
 
 @pytest.mark.gym

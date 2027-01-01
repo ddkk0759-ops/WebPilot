@@ -9,7 +9,7 @@ from webpilot.agent.loop import Events
 from webpilot.browser.session import chromium
 from webpilot.config import Settings
 from webpilot.eval.gym import run_gym
-from webpilot.eval.miniwob import TASKS
+from webpilot.eval.miniwob import BENCH_TASKS
 from webpilot.models import Metrics, RunRequest, Status, Step
 from webpilot.runtime import run
 
@@ -62,7 +62,7 @@ async def lab_samples() -> None:
 async def gym_samples() -> None:
     ROOT.mkdir(parents=True, exist_ok=True)
     pages = {}
-    for task in TASKS:
+    for task in BENCH_TASKS:
         capture = Preview(task)
         result = await run_gym(task, seed=42, settings=Settings(), record=True, events=capture)
         if not capture.image or result.status != Status.SUCCEEDED:

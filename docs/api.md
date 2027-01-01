@@ -63,7 +63,7 @@ curl -fsS http://127.0.0.1:8765/api/submissions -H "Idempotency-Key: $key"
 | GET | `/api/model` | 推理服务状态，远端只返回配置状态，详见下文 |
 | GET | `/api/scenarios` | 商城预置任务编号、目标、难点与难度 |
 | POST | `/api/lab/preview` | 解析一条商城目标并列出可识别的约束与操作，不启动任务 |
-| GET | `/api/gym` | 可选的 MiniWoB++ 任务名列表 `tasks`、安装状态 `available`、未就绪原因 `reason` 和是否提示配套安装命令 `bundled_setup` |
+| GET | `/api/gym` | 可选的 MiniWoB++ 任务名列表 `tasks`、安装状态 `available`、未就绪原因 `reason`、是否提示配套安装命令 `bundled_setup` 和可选的扩展资源提示 `panel_notice` |
 | POST | `/api/runs` | 接收下文的 `RunRequest`，加入队列 |
 | GET | `/api/submissions` | 通过 `Idempotency-Key` 请求头查找同一次启动，仅返回 `id` |
 | GET | `/api/runs` | 近期任务，支持 `q`、`status`、`needs_review`、`awaiting_approval`、`offset`、`limit`。单页默认 40 条，最多 100 条 |
@@ -163,6 +163,10 @@ curl -sS http://127.0.0.1:8765/api/lab/preview \
 ### 用网页 API 启动 BrowserGym
 
 环境就绪后，将 `miniwob-` 加在 `GET /api/gym` 返回的任意任务名前作为 `scenario`。网页接口校验本机的配套页面及脚本。使用自定义本机网页目录时可改用 `webpilot gym`。模型策略的配置和并发约束与商城任务一致。
+
+完整安装提供 14 个任务。若仅有四项区域导航的资源校验失败，`tasks` 保留原有 10 项，`panel_notice` 说明原因。直接提交当时不可用的任务返回 422。排队结束时会再次校验，届时环境已不满足条件的任务以 `gym_unavailable` 结束。
+
+区域导航可试 `{"scenario":"miniwob-click-collapsible-2-nodelay","seed":42,"mode":"auto","policy":"local"}`。对已确认关联的区域标题，`observation.elements[].panel_active` 表示观察时是否展开。字段缺失时状态未知。标题和链接都使用 `click`，按本步控件编号操作。区域或链接在执行前变化时，可在记录中看到 `not_sent`。
 
 读表填表使用 `miniwob-read-table` 和 `miniwob-read-table-2`。两者都要实际填写并提交，由环境返回终止奖励。可用 `{"scenario":"miniwob-read-table-2","seed":42,"mode":"auto","policy":"local"}` 试跑。部分页面上的 `observation.form_rows` 表示这次观察中确认的可见双列表格行数，未确认时省略。若输入框的名称是由同排标签推断的，`observation.elements[].context` 会注明。请按当步编号区分控件。
 

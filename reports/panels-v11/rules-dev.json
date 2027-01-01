@@ -1,0 +1,1105 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "experiment": {
+      "suite": "miniwob",
+      "policy": "local",
+      "modes": [
+        "auto"
+      ],
+      "seeds": [
+        42,
+        73,
+        101,
+        217,
+        314,
+        619
+      ],
+      "cases": [
+        "click-tab-2",
+        "click-collapsible-2-nodelay"
+      ],
+      "budget": {
+        "steps": 8,
+        "seconds": 180.0,
+        "tokens": 80000,
+        "replans": 4,
+        "action_ms": 2500,
+        "context_chars": 6200
+      }
+    },
+    "runtime": {
+      "python": "3.11.18",
+      "os": "Darwin 25.6.0",
+      "machine": "arm64",
+      "playwright": "1.66.1",
+      "chromium": "managed by BrowserGym",
+      "webpilot": "0.1.0",
+      "browsergym": "0.13.3",
+      "miniwob": "7fd85d71a4b60325c6585396ec4f48377d049838",
+      "miniwob_sha256": "a921c05fb4421bafe69d5e692d32cce950b8ddbca40d0df2f51a408109ea13f2",
+      "browsergym_miniwob": "0.13.3"
+    },
+    "fingerprint": "deea92ed4ad3629b32429cd3e13af70c23c4b4673c001044383d89778525b81f"
+  },
+  "finished_at": "2027-01-01T22:44:21.762663Z",
+  "summaries": [
+    {
+      "mode": "auto",
+      "total": 12,
+      "passed": 10,
+      "success_rate": 0.833333,
+      "mean_steps": 2.0,
+      "mean_actions": 1.833,
+      "success_steps": 2.1,
+      "mean_ms": 4491.42,
+      "p50_ms": 4441,
+      "p95_ms": 6283,
+      "replans": 0,
+      "loops": 0,
+      "relocations": 0,
+      "compressions": 0,
+      "vision_steps": 0,
+      "steps": 24,
+      "model_calls": 0,
+      "images": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "mean_tokens": 0.0,
+      "estimated": false,
+      "total_cost_usd": 0.0,
+      "mean_cost_usd": 0.0,
+      "failures": {
+        "stopped": 2
+      }
+    }
+  ],
+  "trials": [
+    {
+      "seed": 42,
+      "case": "click-tab-2",
+      "mode": "auto",
+      "result": {
+        "id": "97637bdc6f874abd88159100060c8545",
+        "status": "succeeded",
+        "goal": "Switch between the tabs to find and click on the link \"dignissim\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-tab-2",
+            "seed=42",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 844,
+          "elapsed_ms": 6283,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Tab #2",
+          "tool": "click",
+          "element": "Tab #2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 957,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 951,
+          "tokens": 0
+        },
+        {
+          "index": 2,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click dignissim",
+          "tool": "click",
+          "element": "dignissim",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 926,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 925,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "case": "click-collapsible-2-nodelay",
+      "mode": "auto",
+      "result": {
+        "id": "2fbcc3dbda724e46af4c6642d7c28609",
+        "status": "succeeded",
+        "goal": "Expand the sections below, to find and click on the link \"dignissim\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-collapsible-2-nodelay",
+            "seed=42",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1297,
+          "elapsed_ms": 5766,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #1",
+          "tool": "click",
+          "element": "Section #1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 923,
+          "observe_ms": 4,
+          "plan_ms": 0,
+          "execute_ms": 918,
+          "tokens": 0
+        },
+        {
+          "index": 2,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #2",
+          "tool": "click",
+          "element": "Section #2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 925,
+          "observe_ms": 1,
+          "plan_ms": 1,
+          "execute_ms": 923,
+          "tokens": 0
+        },
+        {
+          "index": 3,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click dignissim",
+          "tool": "click",
+          "element": "dignissim",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 936,
+          "observe_ms": 2,
+          "plan_ms": 0,
+          "execute_ms": 934,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 73,
+      "case": "click-tab-2",
+      "mode": "auto",
+      "result": {
+        "id": "5c560fd2a7f04ff39da5f5b1a14dd75a",
+        "status": "succeeded",
+        "goal": "Switch between the tabs to find and click on the link \"tortor\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-tab-2",
+            "seed=73",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 361,
+          "elapsed_ms": 5546,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click tortor",
+          "tool": "click",
+          "element": "tortor",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 999,
+          "observe_ms": 4,
+          "plan_ms": 0,
+          "execute_ms": 992,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 73,
+      "case": "click-collapsible-2-nodelay",
+      "mode": "auto",
+      "result": {
+        "id": "1939eb96ce32482b8941aae94c42ce94",
+        "status": "succeeded",
+        "goal": "Expand the sections below, to find and click on the link \"tortor\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-collapsible-2-nodelay",
+            "seed=73",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 705,
+          "elapsed_ms": 4302,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #1",
+          "tool": "click",
+          "element": "Section #1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 837,
+          "observe_ms": 2,
+          "plan_ms": 0,
+          "execute_ms": 834,
+          "tokens": 0
+        },
+        {
+          "index": 2,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click tortor",
+          "tool": "click",
+          "element": "tortor",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 811,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 810,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "case": "click-tab-2",
+      "mode": "auto",
+      "result": {
+        "id": "7697825d61bb4b30af7628f3affc703f",
+        "status": "succeeded",
+        "goal": "Switch between the tabs to find and click on the link \"id.\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-tab-2",
+            "seed=101",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 377,
+          "elapsed_ms": 3258,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click id.",
+          "tool": "click",
+          "element": "id.",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 877,
+          "observe_ms": 2,
+          "plan_ms": 0,
+          "execute_ms": 872,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "case": "click-collapsible-2-nodelay",
+      "mode": "auto",
+      "result": {
+        "id": "8e69ca5697914d2b981241f8d5fc2dd5",
+        "status": "succeeded",
+        "goal": "Expand the sections below, to find and click on the link \"id.\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-collapsible-2-nodelay",
+            "seed=101",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 721,
+          "elapsed_ms": 4921,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #1",
+          "tool": "click",
+          "element": "Section #1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 895,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 892,
+          "tokens": 0
+        },
+        {
+          "index": 2,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click id.",
+          "tool": "click",
+          "element": "id.",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 840,
+          "observe_ms": 2,
+          "plan_ms": 0,
+          "execute_ms": 838,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 217,
+      "case": "click-tab-2",
+      "mode": "auto",
+      "result": {
+        "id": "b70ff6d3cf7440f4b8b4be4babf93398",
+        "status": "failed",
+        "goal": "Switch between the tabs to find and click on the link \"amet,\".",
+        "answer": "",
+        "reason": "规则无法解析该任务或缺少所需控件",
+        "check": null,
+        "metrics": {
+          "steps": 1,
+          "actions": 0,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 268,
+          "elapsed_ms": 2660,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": "stopped",
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "未找到可靠的目标",
+          "tool": "stop",
+          "element": "",
+          "value": "规则无法解析该任务或缺少所需控件",
+          "outcome": "stopped",
+          "detail": "规则无法解析该任务或缺少所需控件",
+          "adapted": "",
+          "elapsed_ms": 3,
+          "observe_ms": 1,
+          "plan_ms": 1,
+          "execute_ms": 0,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 217,
+      "case": "click-collapsible-2-nodelay",
+      "mode": "auto",
+      "result": {
+        "id": "9eccbfab55a545f589a8ce4cb5872e95",
+        "status": "failed",
+        "goal": "Expand the sections below, to find and click on the link \"amet,\".",
+        "answer": "",
+        "reason": "规则无法解析该任务或缺少所需控件",
+        "check": null,
+        "metrics": {
+          "steps": 2,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 612,
+          "elapsed_ms": 3106,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": "stopped",
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #1",
+          "tool": "click",
+          "element": "Section #1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 853,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 850,
+          "tokens": 0
+        },
+        {
+          "index": 2,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "未找到可靠的目标",
+          "tool": "stop",
+          "element": "",
+          "value": "规则无法解析该任务或缺少所需控件",
+          "outcome": "stopped",
+          "detail": "规则无法解析该任务或缺少所需控件",
+          "adapted": "",
+          "elapsed_ms": 1,
+          "observe_ms": 0,
+          "plan_ms": 0,
+          "execute_ms": 0,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 314,
+      "case": "click-tab-2",
+      "mode": "auto",
+      "result": {
+        "id": "4e0087f216ed466f992067b5c2dfebe5",
+        "status": "succeeded",
+        "goal": "Switch between the tabs to find and click on the link \"nunc,\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-tab-2",
+            "seed=314",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 350,
+          "elapsed_ms": 2860,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click nunc,",
+          "tool": "click",
+          "element": "nunc,",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 789,
+          "observe_ms": 2,
+          "plan_ms": 0,
+          "execute_ms": 786,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 314,
+      "case": "click-collapsible-2-nodelay",
+      "mode": "auto",
+      "result": {
+        "id": "1dd5c7f752a14114a2f9c7af73967970",
+        "status": "succeeded",
+        "goal": "Expand the sections below, to find and click on the link \"nunc,\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-collapsible-2-nodelay",
+            "seed=314",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 694,
+          "elapsed_ms": 4441,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #1",
+          "tool": "click",
+          "element": "Section #1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 837,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 835,
+          "tokens": 0
+        },
+        {
+          "index": 2,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click nunc,",
+          "tool": "click",
+          "element": "nunc,",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 772,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 771,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 619,
+      "case": "click-tab-2",
+      "mode": "auto",
+      "result": {
+        "id": "6de59da0e3664d5786485b85a75f9b24",
+        "status": "succeeded",
+        "goal": "Switch between the tabs to find and click on the link \"placerat.\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-tab-2",
+            "seed=619",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1390,
+          "elapsed_ms": 4971,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Tab #2",
+          "tool": "click",
+          "element": "Tab #2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 917,
+          "observe_ms": 2,
+          "plan_ms": 0,
+          "execute_ms": 914,
+          "tokens": 0
+        },
+        {
+          "index": 2,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Tab #3",
+          "tool": "click",
+          "element": "Tab #3",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 806,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 805,
+          "tokens": 0
+        },
+        {
+          "index": 3,
+          "title": "Click Tab Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click placerat.",
+          "tool": "click",
+          "element": "placerat.",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 796,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 794,
+          "tokens": 0
+        }
+      ]
+    },
+    {
+      "seed": 619,
+      "case": "click-collapsible-2-nodelay",
+      "mode": "auto",
+      "result": {
+        "id": "37c25324b87f45bf870ab7e3f4f92ad1",
+        "status": "succeeded",
+        "goal": "Expand the sections below, to find and click on the link \"placerat.\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-collapsible-2-nodelay",
+            "seed=619",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 4,
+          "actions": 4,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1964,
+          "elapsed_ms": 5783,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #1",
+          "tool": "click",
+          "element": "Section #1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 924,
+          "observe_ms": 2,
+          "plan_ms": 0,
+          "execute_ms": 922,
+          "tokens": 0
+        },
+        {
+          "index": 2,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #2",
+          "tool": "click",
+          "element": "Section #2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 777,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 775,
+          "tokens": 0
+        },
+        {
+          "index": 3,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click Section #3",
+          "tool": "click",
+          "element": "Section #3",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 798,
+          "observe_ms": 1,
+          "plan_ms": 0,
+          "execute_ms": 796,
+          "tokens": 0
+        },
+        {
+          "index": 4,
+          "title": "Click Collapsible Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "click placerat.",
+          "tool": "click",
+          "element": "placerat.",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 935,
+          "observe_ms": 2,
+          "plan_ms": 0,
+          "execute_ms": 933,
+          "tokens": 0
+        }
+      ]
+    }
+  ]
+}

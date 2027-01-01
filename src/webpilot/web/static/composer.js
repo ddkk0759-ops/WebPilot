@@ -166,6 +166,8 @@ const labels = {
   "click-button-sequence": "按顺序点击", "click-link": "辨认文字链接",
   "enter-text": "填写文本", "choose-list": "下拉选择", "click-checkboxes": "勾选多项并提交",
   "read-table": "读表填写一项", "read-table-2": "读表填写两项",
+  "click-tab-2": "跨选项卡找链接", "click-tab-2-hard": "数字选项卡找链接",
+  "click-collapsible-2-nodelay": "展开区域找链接", "click-collapsible-2": "有动画的折叠区",
 };
 function environmentFields(gym, draft) {
   return `<div class="goal-block gym-task">
@@ -177,6 +179,7 @@ function environmentFields(gym, draft) {
         ${h(labels[key])}　·　${h(key)}</option>`).join("")}
     </select>${icon("down", 15)}</div>
     <p id="gym-note" class="muted">${gym.tasks.length} 个任务 · 英文指令由环境按种子生成</p>
+    ${gym.panel_notice ? `<div class="notice">${h(gym.panel_notice)}</div>` : ""}
     ${gym.available ? "" : `<div class="notice"><p>${h(gym.reason)}</p>
       ${gym.bundled_setup ? `<div class="line"><code>./scripts/setup.sh</code>
         <button id="copy-gym-setup" type="button" class="text-button">${icon("copy",14)}复制命令</button>
@@ -193,6 +196,9 @@ export function composer(app, signal, gym = null) {
   const scenarios = app.scenarios;
   const draft = gym ? (app.gymDraft ??= draftFrom({scenario:"miniwob-click-checkboxes"}))
     : (app.draft ??= draftFrom({goal: scenarios[0].goal}));
+  if (gym && !gym.tasks.some(key => "miniwob-" + key === draft.scenario)) {
+    draft.scenario = "miniwob-" + gym.tasks[0];
+  }
   const active = () => scenarios.find(item => item.goal === draft.goal.trim());
   const main = $("#main");
   const featured = ["backpack", "color", "coupon", "booking"];
@@ -255,6 +261,10 @@ export function composer(app, signal, gym = null) {
       $("#gym-purpose").textContent = ({
         "read-table": "在左侧表格找出英文指令点名的值，填进文本框后提交。环境核对答案并给分。",
         "read-table-2": "按两个输入框旁的标签分别查表。可用本地规则和智能切换逐步看填写、回读和提交。环境核对两项后给分。",
+        "click-tab-2": "检查当前选项卡里带下划线的链接。找不到目标时，点另一个标题，直到链接名称与指令完全相同。",
+        "click-tab-2-hard": "标题是数字，选项卡数量也会变化。切换后先看展开状态，再点与指令完全匹配的链接。",
+        "click-collapsible-2-nodelay": "初始区域全部收起。依次点开标题查找链接，再次点同一标题会把内容收起。",
+        "click-collapsible-2": "标题展开时有过渡动画。回放时在「决策详情」里查看每次操作前展开的区域和链接。",
       })[key] || "每次启动独立的 Chromium。完成任务后，只有环境返回正奖励才算通过。";
       paintFrame({
         url: "miniwob://" + key, label: "示例预览", src: "/static/previews/" + draft.scenario + ".jpg",
