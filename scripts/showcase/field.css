@@ -80,6 +80,17 @@ td.sought.selected {
 #verdict h3 { font-size: 18px; font-weight: 670; }
 #verdict p { font-size: 14px; margin-top: 5px; text-wrap: pretty; line-height: 1.7; }
 #refocus { padding-top: 6px; color: var(--blue); text-decoration: underline; }
+#clarify:not([hidden]) {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 24px 18px;
+  border-top: 1px solid var(--edge); padding-top: 14px; font-size: 14px;
+}
+.directions { display: flex; flex: 1; gap: 4px; background: #eaf0fa; border-radius: 11px; padding: 4px; }
+.directions button {
+  flex: 1; white-space: nowrap; min-width: 48px; min-height: 38px;
+  color: #3c5476; border-radius: 8px; font-size: 14px; font-weight: 580;
+}
+.directions button:hover { background: #f7faff; }
+.directions button[aria-pressed=true] { color: white; background: #244fd3; }
 .records { padding-top: 28px; border-top: 1px solid var(--edge); }
 ul { list-style: none; display: flex; gap: 1.5em 3em; padding: 19px 0; flex-wrap: wrap; }
 li { font-size: 15px; color: #415372; gap: 9px; }
@@ -91,6 +102,8 @@ summary { font-size: 14px; font-weight: 580; padding-block: 7px; color: var(--bl
 code { background: #e8eef8; border-radius: 6px; padding: 2px 4px; overflow-wrap: anywhere; }
 footer { padding: 19px 0 25px; gap: 10px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 13px; flex-wrap: wrap; justify-content: space-between; }
 @media (max-width: 850px) {
+  #clarify:not([hidden]) { gap: 6px; margin: 0 14px 14px; font-size: 13px; }
+  .directions button { font-size: 13px; }
   .exercise { gap: 14px; grid-template-columns: 1.05fr 1fr; }
   table { width: calc(100% - 22px); margin-inline: 11px; }
   .sheet-head { padding-inline: 16px; }

@@ -4,6 +4,7 @@
 | --- | --- |
 | V6 · 没有控件时，模型能找对行列吗？ | [同页换行的真实模型对照](grid-v6/README.md) · [预先固定的计分规则](grid-v6/protocol.md) · [逐题演示](https://ddkk0759-ops.github.io/WebPilot/grid.html) |
 | V6 · 页面上出现了答案，为什么仍会答错？ | [按行列核验的 72 个固定回答](field-v6/README.md) · [亲手交换两行](https://ddkk0759-ops.github.io/WebPilot/field.html) |
+| V6 · 两个条件同时满足了吗？ | [多条件核验的 112 个案例](matching-v6/README.md) · [补充乘车方向](https://ddkk0759-ops.github.io/WebPilot/field.html#repeat) |
 | V5 · 计划、用量和新页面 | [回执整理](../docs/comparisons/receipts.md) · [句尾和缺失条件](fragments-v5/README.md) · [地点迁移](transfer-v5/README.md) · [单项原文](lookup-v5/README.md) |
 | V4 · 任务中途出了意外 | [写入、权限、记忆与成本](../docs/reliability.md) · [交互实验](https://ddkk0759-ops.github.io/WebPilot/reliability.html) |
 

@@ -11,6 +11,8 @@ from pathlib import Path
 from field_cases import EXAMPLES, cases
 from field_report import embedded_evidence
 from field_study import FIXTURES, RECORDS, fixture_hash, summarize
+from matching_cases import manifest
+from matching_study import DATA, MANIFEST, score
 
 from webpilot.web.reliability import script_hash
 
@@ -20,6 +22,16 @@ ENGINE = ROOT / "src" / "webpilot"
 
 
 def build() -> str:
+    multi = json.loads((DATA / "after.json").read_text(encoding="utf-8"))
+    numbers = score(multi["rows"])
+    if (
+        multi["manifest"] != MANIFEST
+        or manifest() != MANIFEST
+        or numbers != multi["scores"]
+        or numbers["total"] != numbers["exact"]
+    ):
+        raise ValueError("多条件核验与归档不一致")
+    matrix = numbers["by_expected"]
     report = json.loads(RECORDS.read_text(encoding="utf-8"))
     batch = cases()
     scores = summarize(report["rows"])
@@ -56,6 +68,11 @@ def build() -> str:
         "CSS": (SOURCE / "field.css").read_text("utf-8"),
         "SCRIPT": source,
         "COUNT": str(len(batch)),
+        "MULTI_COUNT": str(numbers["total"]),
+        "MULTI_ACCEPT": str(matrix["accept"]["accept"]),
+        "MULTI_REJECT": str(matrix["reject"]["reject"]),
+        "MULTI_CLARIFY": str(matrix["clarify"]["clarify"]),
+        "MULTI_UNKNOWN": str(matrix["unknown"]["unknown"]),
         "PASSED": str(scores["accept"]["total"]),
         "WRONG": str(scores["reject"]["total"]),
         "UNSURE": str(scores["abstain"]["total"]),

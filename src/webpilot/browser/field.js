@@ -1,5 +1,5 @@
 /* Run synchronously in the same browser task as collect.js. Never serialize a whole grid. */
-({name, where, layoutOnly}, scope, visible, insideClips) => {
+({name, where, layoutOnly, clarifiers = []}, scope, visible, insideClips) => {
   if (scope !== document.body || document.querySelector('[aria-busy="true"]')) return {status: "busy"};
   const tables = scope.querySelectorAll("table");
   const lists = where ? [] : scope.querySelectorAll("dl");
@@ -100,6 +100,10 @@
   }
   // Scan even off-screen records for competing keys. Only the chosen record and its
   // labels must fit in the current viewport. Never guess across merged headers.
+  const filters = !where ? [] : Array.isArray(where) ? where : [where];
+  const columns = [name, ...filters.map(item => item.column)];
+  if ((where && !filters.length) || filters.length > 4 ||
+      new Set(columns).size !== columns.length) return unsupported;
   for (const [index, table] of tables.entries()) {
     if (!rendered(table)) continue;
     const rows = [...table.rows];
@@ -119,23 +123,23 @@
     }
     const headers = [...rows[0].cells];
     const labels = headers.map(text);
-    if (!labels.includes(name) || !labels.includes(where.column)) return unsupported;
-    if (labels.filter(s => s === name).length !== 1 ||
-        labels.filter(s => s === where.column).length !== 1) return {status: "ambiguous"};
+    if (columns.some(label => !labels.includes(label))) return unsupported;
+    if (columns.some(label => labels.indexOf(label) !== labels.lastIndexOf(label)))
+      return {status: "ambiguous"};
     if (headers.some(cell => !cell.matches("th") || !["", "col"].includes(cell.scope)))
       return unsupported;
-    const key = labels.indexOf(where.column), field = labels.indexOf(name);
+    const keys = filters.map(item => labels.indexOf(item.column)), field = labels.indexOf(name);
     for (const row of rows.slice(1)) {
       if (!rendered(row)) continue;
       if (row.cells.length !== headers.length || row.parentElement.matches("thead,tfoot"))
         return unsupported;
-      const term = row.cells[key], value = row.cells[field];
-      if (text(term) !== where.value) continue;
-      if ((term.matches("th") && !["", "row"].includes(term.scope)) || !value.matches("td"))
+      const terms = keys.map(key => row.cells[key]), value = row.cells[field];
+      if (!terms.every((term, i) => text(term) === filters[i].value)) continue;
+      if (terms.some(term => term.matches("th") && !["", "row"].includes(term.scope)) ||
+          !value.matches("td"))
         return unsupported;
       matches.push({source: "table", block: index + 1, row: row.rowIndex + 1,
-        column: field + 1, term, value, keyColumn: key + 1, keyHeader: headers[key],
-        fieldHeader: headers[field]});
+        column: field + 1, term: terms[0], value, keys, terms, headers, labels, cells: row.cells});
     }
   }
 
@@ -151,9 +155,40 @@
       matches.push({source: "definition", block: index + 1, row: n + 1, column: 2, term, value});
     }
   }
-  if (matches.length !== 1) return {status: matches.length ? "ambiguous" : "missing"};
-  const {source, block, row, column, term, value, keyColumn, keyHeader, fieldHeader} = matches[0];
-  if (!plain(term) || !plain(value)) return obscured;
+  if (!matches.length) return {status: "missing"};
+  const aligned = match => {
+    const {keys, terms, headers, value, column} = match;
+    const heading = headers[column - 1];
+    return plain(value) && plain(heading) && sameColumn(heading, value) &&
+      terms.every((cell, i) => plain(cell) && plain(headers[keys[i]]) &&
+        sameColumn(headers[keys[i]], cell) && sameRow(cell, value));
+  };
+  if (matches.length > 1) {
+    const ambiguous = {status: "ambiguous"};
+    const first = matches[0];
+    // A suggestion is never a match. Return one vetted column label, never
+    // the set of candidate values, answer cells, or arbitrary page strings.
+    if (!where || filters.length === 4 || !clarifiers.length || matches.length > 8 ||
+        first.headers.length > 12 || !matches.every(m => m.block === first.block && aligned(m)))
+      return ambiguous;
+    const choices = [];
+    for (const [at, label] of first.labels.entries()) {
+      if (!clarifiers.includes(label) || columns.includes(label) ||
+          first.labels.lastIndexOf(label) !== at || first.labels.indexOf(label) !== at)
+        continue;
+      const header = first.headers[at];
+      const cells = matches.map(m => m.cells[at]);
+      if (!plain(header) || cells.some((cell, i) => !plain(cell) ||
+          !sameColumn(header, cell) || !sameRow(matches[i].value, cell))) continue;
+      const terms = cells.map(text);
+      if (terms.some(s => !s || s.length > 60) || new Set(terms).size !== terms.length)
+        continue;
+      choices.push({name: label, block: first.block, column: at + 1, matches: matches.length});
+    }
+    return choices.length === 1 ? {...ambiguous, suggest: choices[0]} : ambiguous;
+  }
+  const {source, block, row, column, term, value, keys} = matches[0];
+  if (where ? !aligned(matches[0]) : !plain(term) || !plain(value)) return obscured;
   if (source === "definition") {
     const a = box(term), b = box(value);
     const horizontal = Math.min(a.right, b.right) - Math.max(a.left, b.left);
@@ -167,10 +202,10 @@
       if ([a, b].some(c => Math.min(c.right, r.right) - Math.max(c.left, r.left) > 1 &&
           Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top) > 1)) return obscured;
     }
-  } else if (!sameRow(term, value)) return obscured;
-  if (where && (!plain(keyHeader) || !plain(fieldHeader) ||
-      !sameColumn(keyHeader, term) || !sameColumn(fieldHeader, value))) return obscured;
+  } else if (!where && !sameRow(term, value)) return obscured;
   const result = text(value);
   if (!result || result.length > 1000) return unsupported;
-  return {status: "found", source, block, row, column, keyColumn, value: result};
+  const location = !keys ? {} : keys.length === 1
+    ? {keyColumn: keys[0] + 1} : {keyColumns: keys.map(k => k + 1)};
+  return {status: "found", source, block, row, column, ...location, value: result};
 }

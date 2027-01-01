@@ -20,7 +20,7 @@
     <main>
       <div class="intro">
         <h1>西门的末班车是几点？</h1>
-        <p>先看 21:40 属于哪一站，再点「交换时间」，看看核验结果怎么变。</p>
+        <p id="intro-tip">先看 21:40 属于哪一站，再点「交换时间」，看看核验结果怎么变。</p>
       </div>
       <noscript>请在启用 JavaScript 的浏览器里打开这个交互实验。</noscript>
       <div class="switches" role="group" aria-label="改变时刻表">
@@ -50,13 +50,21 @@
             <span><i></i>选中的时间</span>
           </div>
           <p id="change"></p>
+          <div id="clarify" hidden>
+            <strong>补充方向</strong>
+            <div class="directions" role="group" aria-label="西门的乘车方向">
+              <button type="button" data-direction="" aria-pressed="true">不指定</button>
+              <button type="button" data-direction="去程" aria-pressed="false">去程</button>
+              <button type="button" data-direction="返程" aria-pressed="false">返程</button>
+            </div>
+          </div>
         </section>
         <section class="review" aria-labelledby="review-title">
           <h2 id="review-title">选一个时间作答</h2>
           <div class="choices" role="group" aria-label="候选回答"></div>
           <div aria-live="polite" aria-atomic="true">
             <div class="line"><span>在表内查找文字</span><strong id="text-result"></strong></div>
-            <div class="line"><span>核对站点和列名</span><strong id="field-result"></strong></div>
+            <div class="line"><span id="check-name">核对站点和列名</span><strong id="field-result"></strong></div>
             <div id="verdict">
               <h3></h3>
               <p></p>
@@ -65,7 +73,7 @@
           </div>
         </section>
       </div>
-      <section class="records" aria-labelledby="record-title">
+      <section class="records" id="single-report" aria-labelledby="record-title">
         <h2 id="record-title">%%COUNT%% 个预设回答的核验结果</h2>
         <p>%%WRONG%% 个错误回答里，%%HITS%% 个能在页面上找到。核对行列后，程序识别出了全部 %%WRONG%% 个错误。</p>
         <ul>
@@ -74,11 +82,22 @@
           <li><span class="symbol maybe" aria-hidden="true">?</span><b>%%UNSURE%%</b> 证据不足，未核验</li>
         </ul>
       </section>
+      <section class="records" id="multi-report" aria-labelledby="multiple-title" hidden>
+        <h2 id="multiple-title">%%MULTI_COUNT%% 个条件匹配案例</h2>
+        <p>从班车、图书、排课和库存表里查一项。多行满足条件时，程序先保留为未核验，找得到唯一的区分列才提示补充。</p>
+        <ul>
+          <li><span class="symbol yes" aria-hidden="true">✓</span><b>%%MULTI_ACCEPT%%</b> 核验通过</li>
+          <li><span class="symbol no" aria-hidden="true">×</span><b>%%MULTI_REJECT%%</b> 拒绝错答</li>
+          <li><span class="symbol maybe" aria-hidden="true">?</span><b>%%MULTI_CLARIFY%%</b> 待补条件</li>
+          <li><span class="symbol maybe" aria-hidden="true">–</span><b>%%MULTI_UNKNOWN%%</b> 其他未核验</li>
+        </ul>
+      </section>
       <details>
         <summary>程序如何核对？</summary>
         <p>这里使用 WebPilot 的网页采集脚本。浏览器读取表头、行名和目标值，再读一次。只有两次都能找到唯一、可见且一致的记录，才比较候选回答。完整智能体还会核对文档和标签页有没有切换。</p>
-        <p>这个例子对应命令行中的 <code>--verify-field 末班车 --where '站点=西门'</code>。在真实任务里，核验失败的重试提示不会附上正确时间。</p>
-        <p>上面的统计来自四类虚构页面，每类 18 个固定条件。题目用于开发与复查，不能推断模型在其他网站上的答题准确率。</p>
+        <p>本次核验对应 <code id="options">--verify-field 末班车 --where '站点=西门'</code>。在真实任务里，核验失败的重试提示不会附上正确时间。</p>
+        <p>选「同名站点」。两个西门没法靠站名区分，程序可以提示再看「方向」。你补充方向后，站点和方向都得在同一行匹配。实际命令行会停在未核验状态，补齐条件后可以重新运行。</p>
+        <p>上面的统计来自虚构页面和预设回答。题目用于开发与复查，不能推断模型在其他网站上的答题准确率。</p>
       </details>
     </main>
     <footer>

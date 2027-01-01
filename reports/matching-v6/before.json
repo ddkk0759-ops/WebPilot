@@ -1,0 +1,1694 @@
+{
+  "manifest": "bb677579ea7cfe62826ae2b03577db673a76d4b143f5de1e618231454791705d",
+  "browser": "161.0.8219.4",
+  "engine": "619e2c9c6f7359edcc0e892a9c1f199d2e0e50479e02ca17c9bd152c3f985cbe",
+  "cli": "4b8818c2fb35c1b0cb3fabfcb2e87236218f8f1b5c4ec075e40221ebcf23d6eb",
+  "scores": {
+    "total": 112,
+    "conditions_changed": 96,
+    "false_accept": 16,
+    "exact": 8,
+    "by_expected": {
+      "accept": {
+        "accept": 16,
+        "unknown": 24
+      },
+      "clarify": {
+        "unknown": 16
+      },
+      "reject": {
+        "unknown": 16
+      },
+      "unknown": {
+        "accept": 16,
+        "unknown": 24
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "bus-0-single",
+      "conditions": [
+        [
+          "站点",
+          "北门"
+        ]
+      ],
+      "proposal": "20:35",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "bus-0-ask",
+      "conditions": [
+        [
+          "站点",
+          "西门"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-complete",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-alternative",
+      "conditions": [
+        [
+          "方向",
+          "返程"
+        ]
+      ],
+      "proposal": "21:40",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-reverse",
+      "conditions": [
+        [
+          "站点",
+          "西门"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-same-first",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "21:40",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-same-second",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "21:05",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-conflict",
+      "conditions": [
+        [
+          "方向",
+          "环线"
+        ]
+      ],
+      "proposal": "20:35",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "bus-0-absent",
+      "conditions": [
+        [
+          "站点",
+          "北门"
+        ]
+      ],
+      "proposal": "20:35",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "bus-0-ask-extra",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-complete-extra",
+      "conditions": [
+        [
+          "日期",
+          "周六"
+        ]
+      ],
+      "proposal": "23:00",
+      "passed": true,
+      "independent": true,
+      "position": [
+        7,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "bus-0-still-ambiguous",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-changing",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-0-misaligned",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-single",
+      "conditions": [
+        [
+          "站点",
+          "北门"
+        ]
+      ],
+      "proposal": "20:35",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "bus-1-ask",
+      "conditions": [
+        [
+          "站点",
+          "西门"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-complete",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-alternative",
+      "conditions": [
+        [
+          "方向",
+          "返程"
+        ]
+      ],
+      "proposal": "21:40",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-reverse",
+      "conditions": [
+        [
+          "站点",
+          "西门"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-same-first",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "21:40",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-same-second",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "21:05",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-conflict",
+      "conditions": [
+        [
+          "方向",
+          "环线"
+        ]
+      ],
+      "proposal": "20:35",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "bus-1-absent",
+      "conditions": [
+        [
+          "站点",
+          "北门"
+        ]
+      ],
+      "proposal": "20:35",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "bus-1-ask-extra",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-complete-extra",
+      "conditions": [
+        [
+          "日期",
+          "周六"
+        ]
+      ],
+      "proposal": "23:00",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "bus-1-still-ambiguous",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-changing",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "bus-1-misaligned",
+      "conditions": [
+        [
+          "方向",
+          "去程"
+        ]
+      ],
+      "proposal": "22:10",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-single",
+      "conditions": [
+        [
+          "书名",
+          "星港"
+        ]
+      ],
+      "proposal": "Y-336",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "books-0-ask",
+      "conditions": [
+        [
+          "书名",
+          "心湖"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-complete",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-alternative",
+      "conditions": [
+        [
+          "分馆",
+          "北馆"
+        ]
+      ],
+      "proposal": "X-017",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-reverse",
+      "conditions": [
+        [
+          "书名",
+          "心湖"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-same-first",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-017",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-same-second",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "M-156",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-conflict",
+      "conditions": [
+        [
+          "分馆",
+          "西馆"
+        ]
+      ],
+      "proposal": "Y-336",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "books-0-absent",
+      "conditions": [
+        [
+          "书名",
+          "星港"
+        ]
+      ],
+      "proposal": "Y-336",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "books-0-ask-extra",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-complete-extra",
+      "conditions": [
+        [
+          "版本",
+          "修订版"
+        ]
+      ],
+      "proposal": "X-077",
+      "passed": true,
+      "independent": true,
+      "position": [
+        7,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "books-0-still-ambiguous",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-changing",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-0-misaligned",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-single",
+      "conditions": [
+        [
+          "书名",
+          "星港"
+        ]
+      ],
+      "proposal": "Y-336",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "books-1-ask",
+      "conditions": [
+        [
+          "书名",
+          "心湖"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-complete",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-alternative",
+      "conditions": [
+        [
+          "分馆",
+          "北馆"
+        ]
+      ],
+      "proposal": "X-017",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-reverse",
+      "conditions": [
+        [
+          "书名",
+          "心湖"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-same-first",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-017",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-same-second",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "M-156",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-conflict",
+      "conditions": [
+        [
+          "分馆",
+          "西馆"
+        ]
+      ],
+      "proposal": "Y-336",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "books-1-absent",
+      "conditions": [
+        [
+          "书名",
+          "星港"
+        ]
+      ],
+      "proposal": "Y-336",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "books-1-ask-extra",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-complete-extra",
+      "conditions": [
+        [
+          "版本",
+          "修订版"
+        ]
+      ],
+      "proposal": "X-077",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "books-1-still-ambiguous",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-changing",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "books-1-misaligned",
+      "conditions": [
+        [
+          "分馆",
+          "南馆"
+        ]
+      ],
+      "proposal": "X-071",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-single",
+      "conditions": [
+        [
+          "校区",
+          "林溪"
+        ]
+      ],
+      "proposal": "B 222",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "classes-0-ask",
+      "conditions": [
+        [
+          "校区",
+          "清溪"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-complete",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-alternative",
+      "conditions": [
+        [
+          "班次",
+          "晚班"
+        ]
+      ],
+      "proposal": "A 302",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-reverse",
+      "conditions": [
+        [
+          "校区",
+          "清溪"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-same-first",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 302",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-same-second",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "B 303",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-conflict",
+      "conditions": [
+        [
+          "班次",
+          "午班"
+        ]
+      ],
+      "proposal": "B 222",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "classes-0-absent",
+      "conditions": [
+        [
+          "校区",
+          "林溪"
+        ]
+      ],
+      "proposal": "B 222",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "classes-0-ask-extra",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-complete-extra",
+      "conditions": [
+        [
+          "学期",
+          "秋季"
+        ]
+      ],
+      "proposal": "B 332",
+      "passed": true,
+      "independent": true,
+      "position": [
+        7,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "classes-0-still-ambiguous",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-changing",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-0-misaligned",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-single",
+      "conditions": [
+        [
+          "校区",
+          "林溪"
+        ]
+      ],
+      "proposal": "B 222",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "classes-1-ask",
+      "conditions": [
+        [
+          "校区",
+          "清溪"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-complete",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-alternative",
+      "conditions": [
+        [
+          "班次",
+          "晚班"
+        ]
+      ],
+      "proposal": "A 302",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-reverse",
+      "conditions": [
+        [
+          "校区",
+          "清溪"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-same-first",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 302",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-same-second",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "B 303",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-conflict",
+      "conditions": [
+        [
+          "班次",
+          "午班"
+        ]
+      ],
+      "proposal": "B 222",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "classes-1-absent",
+      "conditions": [
+        [
+          "校区",
+          "林溪"
+        ]
+      ],
+      "proposal": "B 222",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "classes-1-ask-extra",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-complete-extra",
+      "conditions": [
+        [
+          "学期",
+          "秋季"
+        ]
+      ],
+      "proposal": "B 332",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "classes-1-still-ambiguous",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-changing",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "classes-1-misaligned",
+      "conditions": [
+        [
+          "班次",
+          "早班"
+        ]
+      ],
+      "proposal": "A 203",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-single",
+      "conditions": [
+        [
+          "门店",
+          "城西"
+        ]
+      ],
+      "proposal": "170",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "stock-0-ask",
+      "conditions": [
+        [
+          "门店",
+          "城南"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-complete",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-alternative",
+      "conditions": [
+        [
+          "渠道",
+          "网店"
+        ]
+      ],
+      "proposal": "167",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-reverse",
+      "conditions": [
+        [
+          "门店",
+          "城南"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-same-first",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "167",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-same-second",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "131",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-conflict",
+      "conditions": [
+        [
+          "渠道",
+          "团购"
+        ]
+      ],
+      "proposal": "170",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "stock-0-absent",
+      "conditions": [
+        [
+          "门店",
+          "城西"
+        ]
+      ],
+      "proposal": "170",
+      "passed": true,
+      "independent": true,
+      "position": [
+        6,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "stock-0-ask-extra",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-complete-extra",
+      "conditions": [
+        [
+          "规格",
+          "小号"
+        ]
+      ],
+      "proposal": "175",
+      "passed": true,
+      "independent": true,
+      "position": [
+        7,
+        4
+      ],
+      "clarification": null
+    },
+    {
+      "id": "stock-0-still-ambiguous",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-changing",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-0-misaligned",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-single",
+      "conditions": [
+        [
+          "门店",
+          "城西"
+        ]
+      ],
+      "proposal": "170",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "stock-1-ask",
+      "conditions": [
+        [
+          "门店",
+          "城南"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-complete",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-alternative",
+      "conditions": [
+        [
+          "渠道",
+          "网店"
+        ]
+      ],
+      "proposal": "167",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-reverse",
+      "conditions": [
+        [
+          "门店",
+          "城南"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-same-first",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "167",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-same-second",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "131",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-conflict",
+      "conditions": [
+        [
+          "渠道",
+          "团购"
+        ]
+      ],
+      "proposal": "170",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "stock-1-absent",
+      "conditions": [
+        [
+          "门店",
+          "城西"
+        ]
+      ],
+      "proposal": "170",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "stock-1-ask-extra",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-complete-extra",
+      "conditions": [
+        [
+          "规格",
+          "小号"
+        ]
+      ],
+      "proposal": "175",
+      "passed": true,
+      "independent": true,
+      "position": [
+        2,
+        1
+      ],
+      "clarification": null
+    },
+    {
+      "id": "stock-1-still-ambiguous",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-changing",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    },
+    {
+      "id": "stock-1-misaligned",
+      "conditions": [
+        [
+          "渠道",
+          "线下"
+        ]
+      ],
+      "proposal": "176",
+      "passed": false,
+      "independent": false,
+      "position": null,
+      "clarification": null
+    }
+  ]
+}

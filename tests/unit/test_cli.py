@@ -286,3 +286,60 @@ def test_bad_field_options_rejected_before_opening_the_browser(invoke, capsys, a
     )
     assert detail in capsys.readouterr().err
     assert not Path(".webpilot").exists()
+
+
+def test_clarification_is_printed_as_a_suggestion_and_keeps_exit_code_two(
+    invoke, capsys, monkeypatch
+):
+    from webpilot.models import FieldClarification
+
+    async def simulate(request, **kwargs):
+        assert [c.column for c in request.verify_field.conditions] == ["站点", "方向"]
+        assert not request.record and not kwargs["run_id"]
+        assert "日期" not in request.goal and "末班车" in request.goal
+        note = "存在多个匹配的字段或行，无法确定唯一答案"
+        return RunResult(
+            id="needs-date",
+            goal=request.goal,
+            status=Status.UNVERIFIED,
+            reason=note,
+            answer="21:40",
+            metrics=Metrics(),
+            check=Check(
+                passed=False,
+                independent=False,
+                detail=note,
+                field_clarification=FieldClarification(name="日期", column=3, block=1, matches=2),
+            ),
+        )
+
+    monkeypatch.setattr(cli, "run", simulate)
+    args = (
+        "run",
+        "--goal",
+        "西门返程末班车",
+        "--policy",
+        "model",
+        "--start-url",
+        "https://reading.example/table?tag=must-not-export",
+        "--verify-field",
+        "末班车",
+        "--where",
+        "站点=西门",
+        "--where",
+        "方向=返程",
+    )
+    assert invoke(*args) == 2
+    output = capsys.readouterr().out
+    assert "找到 2 行" in output and "--where '日期=所需的值'" in output
+    assert "must-not-export" not in output
+    assert invoke(*args, "--json") == 2
+    info = json.loads(capsys.readouterr().out)
+    assert info["status"] == "unverified"
+    assert info["check"]["field_clarification"] == {
+        "name": "日期",
+        "column": 3,
+        "block": 1,
+        "matches": 2,
+    }
+    assert "field_evidence" not in info["check"] and not Path(".webpilot").exists()

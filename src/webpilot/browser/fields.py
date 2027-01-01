@@ -5,7 +5,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from webpilot.models import Check, FieldEvidence, FieldQuery, Observation
+from pydantic import ValidationError
+
+from webpilot.models import (
+    CLARIFY_COLUMNS,
+    Check,
+    FieldClarification,
+    FieldEvidence,
+    FieldQuery,
+    Observation,
+)
 
 UNAVAILABLE = {
     "busy": "页面仍在更新或有对话框，无法确认目标字段",
@@ -27,6 +36,12 @@ class FieldProbe:
     observation: Observation | None = None
     sample: dict[str, Any] | None = None
 
+    def parameters(self) -> dict[str, Any]:
+        args = self.query.model_dump(mode="json")
+        if 1 <= len(self.query.conditions) < 4:
+            args["clarifiers"] = sorted(CLARIFY_COLUMNS)
+        return args
+
     def check(self, obs: Observation, fresh: FieldProbe, answer: str) -> Check:
         # Never include the observed answer (or another cell) in replan feedback.
         if self.observation is not obs or not self.sample or not fresh.observation:
@@ -39,6 +54,19 @@ class FieldProbe:
         ):
             return unsure("观察与复核时的字段、位置或页面已变化")
         data = self.sample
+        if data["status"] == "ambiguous" and data.get("suggest"):
+            try:
+                prompt = FieldClarification.model_validate(data["suggest"])
+            except ValidationError:
+                return unsure(UNAVAILABLE["ambiguous"])
+            if not prompt.applies_to(self.query):
+                return unsure(UNAVAILABLE["ambiguous"])
+            return Check(
+                passed=False,
+                independent=False,
+                detail=UNAVAILABLE["ambiguous"],
+                field_clarification=prompt,
+            )
         if data["status"] != "found":
             return unsure(UNAVAILABLE[data["status"]])
         if " ".join(answer.split()) != data["value"]:

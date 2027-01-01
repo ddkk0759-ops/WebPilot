@@ -416,7 +416,7 @@ async def read_observation(
     raw = await page.evaluate(
         _COLLECT_FIELD if field or match_goal else COLLECT,
         {
-            "query": field.query.model_dump() if field else None,
+            "query": field.parameters() if field else None,
             "assignRefs": mode != Mode.AX,
             "maxElements": MAX_ELEMENTS,
             "maxProbes": MAX_PROBES * 4

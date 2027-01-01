@@ -67,7 +67,7 @@ uv sync --locked
 
 - **看实现**　从[执行循环](src/webpilot/agent/loop.py)进入[浏览器会话](src/webpilot/browser/session.py)和[结果核验](src/webpilot/lab/verify.py)，或看[从研究到实现](output/research-2026/implementation.md)。
 - **看同一模型的变化**　运行 `.venv/bin/python scripts/grid_results.py`，从 240 条记录重新计算开发组和留出组的成绩。用[首轮输入校验](reports/grid-v6/README.md#对照记录里的输入)检查回放文字与原始摘要是否相符，无需下载模型。
-- **看读表核验**　运行 `.venv/bin/python scripts/field_study.py`，用离线 Chromium 逐条重放预设回答。[按字段核对外部回答](docs/api.md#按字段核对外部回答)介绍了 `--verify-field` 和 `--where`。
+- **看读表核验**　[两个西门都有末班车](https://ddkk0759-ops.github.io/WebPilot/field.html#repeat)，试着补充方向。查阅[多条件核验的 112 个案例](reports/matching-v6/README.md)和[命令行写法](docs/api.md#按多个条件核对同一行)。运行 `.venv/bin/python scripts/matching_study.py` 可用离线 Chromium 重放预设回答。
 - **看模型开销**　[比较开关两组的 24 对记录](https://ddkk0759-ops.github.io/WebPilot/receipts.html#reports/receipt-v5-on/pair/receipt-v5-off.auto/receipt-v5-on.auto)，或按[批量对照指南](docs/guide.md#批量对照)重跑。
 
 ## 质量检查

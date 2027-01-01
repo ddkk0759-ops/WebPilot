@@ -82,6 +82,10 @@ def _validate(view: RunView, steps: list[Step]) -> None:
     ):
         raise ValueError("任务编号、目标或最终状态不一致")
     for check in [result.check, *(step.check for step in steps)]:
+        if check and (hint := check.field_clarification):
+            query = view.request.verify_field
+            if not query or not hint.applies_to(query) or result.engine != "playwright":
+                raise ValueError("补充条件提示与原任务不一致")
         if check and (proof := check.field_evidence):
             query = view.request.verify_field
             if (

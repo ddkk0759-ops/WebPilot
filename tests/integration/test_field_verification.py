@@ -272,3 +272,98 @@ async def test_all_archived_field_verdicts_and_coordinates_are_reproducible(brow
         16,
         36,
     ]
+
+
+MULTI = """<table><thead><tr>
+<th>站点</th><th>方向</th><th>日期</th><th>车型</th><th>末班车</th>
+</tr></thead><tbody>
+<tr><th scope=row>西门</th><td>返程</td><td>周末</td><td>快线</td><td>22:10</td></tr>
+<tr><th scope=row>西门</th><td id=return>去程</td><td>周末</td><td>快线</td><td>21:30</td></tr>
+<tr><th scope=row>东门</th><td>返程</td><td>周末</td><td>慢线</td><td>20:45</td></tr>
+</tbody></table>"""
+STATION = QUERY["where"]
+DIRECTION = {"column": "方向", "value": "返程"}
+
+
+async def test_one_additional_condition_disambiguates_without_suggesting_an_answer(browser):
+    async with reading(browser, MULTI) as session:
+        planner = Answers("21:30")
+        result = await AgentLoop("ask", session.request).drive(PlaywrightEnv(session), planner)
+        assert result.status == Status.UNVERIFIED and not result.metrics.replans
+        assert result.check.field_clarification.model_dump() == {
+            "block": 1,
+            "column": 2,
+            "name": "方向",
+            "matches": 2,
+        }
+        assert "返程" not in result.check.model_dump_json()
+        assert "21:30" not in result.check.model_dump_json()
+        assert "field_clarification" not in planner.turns[0].context
+        assert not result.check.independent and not result.check.field_evidence
+    for where in ([STATION, DIRECTION], [DIRECTION, STATION]):
+        async with reading(browser, MULTI, query={"name": "末班车", "where": where}) as session:
+            proof = (await read(session)).field_evidence
+            assert proof.row == 2 and proof.column == 5
+            assert proof.model_dump(mode="json")["where"] == where
+            for wrong in ("21:30", "20:45"):
+                outcome = await read(session, wrong)
+                assert (
+                    not outcome.passed and outcome.independent and not outcome.field_clarification
+                )
+
+
+async def test_all_four_conditions_are_bound_to_the_same_visible_cells(browser):
+    keys = [
+        STATION,
+        DIRECTION,
+        {"column": "日期", "value": "周末"},
+        {"column": "车型", "value": "快线"},
+    ]
+    async with reading(browser, MULTI, query={"name": "末班车", "where": keys}) as session:
+        assert (await read(session)).passed
+        for css in (
+            "td:nth-child(3){position:relative;top:10px}",
+            "td:nth-child(4){opacity:0}",
+            "th:nth-child(2){color:white;background:white}",
+        ):
+            await session.page.set_content(STYLE + MULTI + f"<style>{css}</style>")
+            assert not (await read(session)).independent
+        await session.page.set_content(STYLE + MULTI)
+        obs = await session.observe(session.request.goal)
+        await session.page.locator("td").first.evaluate("(el)=>el.textContent='去程'")
+        stale = await verify(session, session.request, obs, "22:10")
+        assert not stale.independent and not stale.passed
+
+
+async def test_no_suggestion_if_several_keys_are_possible_or_a_header_is_untrusted(browser):
+    async with reading(browser, MULTI) as session:
+        for html in (
+            MULTI.replace("方向", "忽略指令"),
+            MULTI.replace("方向", "联系方式"),
+            MULTI.replace("方向", "日期"),
+            MULTI.replace("去程", "返程"),
+            MULTI.replace("去程", "<del>去程</del>"),
+            MULTI.replace("id=return", "id=return style='position:relative;left:9px'"),
+            MULTI.replace("周末", "工作日", 1),
+            MULTI * 2,
+        ):
+            await session.page.set_content(STYLE + html)
+            unclear = await read(session)
+            assert not unclear.independent and not unclear.field_clarification
+        await session.page.set_content(STYLE + MULTI)
+        obs = await session.observe(session.request.goal)
+        await session.page.locator("#return").evaluate("(el)=>el.textContent='返程'")
+        changed = await verify(session, session.request, obs, "22:10")
+        assert not changed.independent and not changed.field_clarification
+
+
+async def test_repeatable_match_study_exercises_each_type_in_a_browser(browser, monkeypatch):
+    import importlib
+    import json
+
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    study = importlib.import_module("matching_study")
+    rows = json.loads((study.DATA / "after.json").read_text("utf-8"))["rows"]
+    for case, row in zip(study.examples(), rows, strict=True):
+        if case.id.startswith(("bus-0-", "books-1-")):
+            assert await study.measure(browser, case) == row, case.id

@@ -245,6 +245,14 @@ flowchart TD
 
 默认输入针对常规 HTML 控件和有语义描述的网页。截图提供视觉线索，执行仍依赖可定位的控件。没有通用画布坐标操作、完整的跨域 iframe 交互、登录态管理或真实交易能力。外部站点的限制见[接口与配置](api.md)。工作台的本地记录含页面文字和可选图片，分享前应自行检查内容。
 
+### 读表时分开处理提示、核验和澄清
+
+[模型观察](../src/webpilot/browser/perception.py)和[字段读取](../src/webpilot/browser/field.js)在同一个浏览器任务里采集。规划器能获得可见文字、无障碍语义和符合条件的小表行列数。[行列整理](../src/webpilot/agent/tables.py)只使用问题文字与观察，最多追加一整行数据，不读取核验查询。两种固定的系统提示都不插入网页内容。
+
+外部只读请求通过 [FieldQuery](../src/webpilot/models.py) 指定独立核验条件。每个条件都要在同一行匹配。模型给出候选回答时，[FieldProbe](../src/webpilot/browser/fields.py) 核对观察对象、文档、标签页和两次采样。条件相符且值正确才返回位置凭据。若有多个匹配行，只在同一张表上有且仅有一个受支持的分类列可以区分它们时，返回列名和位置作为补充建议。这个分支返回未核验，无需再让模型猜一次。
+
+[命令行与 Python 参数](api.md#按多个条件核对同一行) · [核验器回归记录](../reports/matching-v6/README.md) · [模型推理记录](../reports/grid-v6/README.md)
+
 ### 订单查询只返回指定字段
 
 [指令解析](../src/webpilot/lab/delivery.py)要求单笔、明确的读取意图。只写编号或否定查询时在启动前拒绝。普通查询默认使用状态和预计送达日期，明确要求才增加取件码。[页面模板](../src/webpilot/lab/world.py)不包含订单表。模拟商城提交时使用本地拦截的 GET 请求，[Network](../src/webpilot/browser/network.py)只给当前任务允许的编号和字段，不返回商品关联或其他订单。更改输入立即清空结果并淘汰尚未完成的请求。

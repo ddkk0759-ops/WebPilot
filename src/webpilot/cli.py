@@ -107,9 +107,17 @@ def parser() -> argparse.ArgumentParser:
     cmd.add_argument("--expect-title", help="目标页的完整标签页标题")
     cmd.add_argument("--expect-url", help="目标页的完整网址")
     cmd.add_argument(
-        "--verify-field", metavar="字段名", help="从当前页的定义或表格独立核验答案原文"
+        "--verify-field",
+        action="append",
+        metavar="字段名",
+        help="从当前页的定义或表格独立核验一个答案原文",
     )
-    cmd.add_argument("--where", metavar="列名=值", help="按指定列定位唯一一行，配合 --verify-field")
+    cmd.add_argument(
+        "--where",
+        action="append",
+        metavar="列名=值",
+        help="配合 --verify-field 定位唯一一行，可指定 1 到 4 个不同列，须同时满足",
+    )
     cmd.add_argument("--headed", action="store_true", help="在有界面的 Chromium 中执行")
     cmd.add_argument("--pace", type=int, default=0, help="相邻步骤间隔，单位为毫秒")
     cmd.add_argument("--json", action="store_true", help="只打印结构化最终结果")
@@ -265,18 +273,27 @@ async def gym_one(args: argparse.Namespace, settings: Settings) -> int:
     return print_result(result, args.json)
 
 
-def field_query(name: str | None, where: str | None) -> FieldQuery | None:
+def field_query(name: str | list[str] | None, where: str | list[str] | None) -> FieldQuery | None:
     if name is None:
         if where is not None:
             raise ValueError("--where 需要搭配 --verify-field")
         return None
-    condition = None
-    if where is not None:
-        parts = re.split("[=＝]", where, maxsplit=1)
+    if isinstance(name, list):
+        if len(name) != 1:
+            raise ValueError("--verify-field 每次只允许指定一个字段")
+        name = name[0]
+    if where is None:
+        return FieldQuery(name=name)
+    terms = [where] if isinstance(where, str) else where
+    if not 1 <= len(terms) <= 4:
+        raise ValueError("--where 请指定 1 到 4 个不同列")
+    conditions = []
+    for term in terms:
+        parts = re.split("[=＝]", term, maxsplit=1)
         if len(parts) != 2 or not all(value.strip() for value in parts):
             raise ValueError("--where 需要填写列名和值，例如 --where '站点=西门'")
-        condition = RowCondition(column=parts[0], value=parts[1])
-    return FieldQuery(name=name, where=condition)
+        conditions.append(RowCondition(column=parts[0], value=parts[1]))
+    return FieldQuery(name=name, where=conditions[0] if len(terms) == 1 else tuple(conditions))
 
 
 async def run_one(args: argparse.Namespace, settings: Settings) -> int:
@@ -361,6 +378,11 @@ def print_result(result: RunResult, as_json: bool, *, recorded: bool = False) ->
             print(result.reason)
         if result.check and result.check.field_evidence:
             print(result.check.detail)
+        if result.check and (hint := result.check.field_clarification):
+            print(
+                f"找到 {hint.matches} 行。请核对第 {hint.column} 列「{hint.name}」，"
+                f"在指令中补充条件，并加上 --where '{hint.name}=所需的值'。"
+            )
         if result.check and (audit := result.check.assessment):
             if audit.stop_reason:
                 print("实验站复核 · " + audit.stop_reason + "，未发生业务写入")

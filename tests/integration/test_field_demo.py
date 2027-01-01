@@ -23,6 +23,7 @@ def test_exercise_uses_archived_counts_and_exact_live_reader_code(monkeypatch):
     for filename in ("collect.js", "field.js"):
         assert (ROOT / "src/webpilot/browser" / filename).read_text("utf-8") in script
     assert "72 个预设回答" in text and "12 个能在页面上找到" in text
+    assert "112 个条件匹配案例" in text
 
 
 @pytest.mark.browser
@@ -104,5 +105,53 @@ async def test_live_visibility_recheck_does_not_trust_a_precomputed_label(browse
         await page.get_by_role("button", name="21:40").click()
         await expect(page.locator("#field-result")).to_have_text("未核验")
         await expect(page.locator("#verdict")).to_contain_text("浏览器不支持")
+    finally:
+        await page.close()
+
+
+@pytest.mark.browser
+async def test_resolve_duplicate_names_with_the_actual_second_condition(browser):
+    page = await browser.new_page(offline=True)
+    try:
+        for width, height in ((1366, 800), (390, 844), (720, 390), (320, 568)):
+            await page.set_viewport_size({"width": width, "height": height})
+            await page.goto(DEMO.as_uri())
+            await page.reload()
+            await expect(page.locator("#clarify")).to_be_hidden()
+            await page.locator('[data-scene="repeat"]').click()
+            await expect(page.locator("#clarify")).to_be_visible()
+            await expect(page.locator("#multi-report")).to_be_visible()
+            await expect(page.locator("#single-report")).to_be_hidden()
+            assert await page.locator("#multi-report b").all_text_contents() == [
+                "40",
+                "16",
+                "16",
+                "40",
+            ]
+            await expect(page.locator("#verdict p")).to_contain_text("方向能区分")
+            for direction, outcome, highlight in (
+                ("返程", "通过", "21:40"),
+                ("去程", "拒绝", "22:10"),
+                ("", "未核验", None),
+                ("去程", "拒绝", "22:10"),
+            ):
+                button = page.locator(f'[data-direction="{direction}"]')
+                await button.click()
+                await expect(button).to_have_attribute("aria-pressed", "true")
+                await expect(page.locator("#field-result")).to_have_text(outcome)
+                if highlight:
+                    await expect(page.locator("td.sought")).to_have_text(highlight)
+                    await expect(page.locator("#options")).to_contain_text(
+                        f"--where '方向={direction}'"
+                    )
+                else:
+                    await expect(page.locator("td.sought")).to_have_count(2)
+                    await expect(page.locator("#options")).not_to_contain_text("方向=")
+                assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            await page.get_by_role("button", name="22:10").click()
+            await expect(page.locator("#verdict h3")).to_contain_text("去程")
+            await page.locator('[data-scene="original"]').click()
+            await expect(page.locator("#clarify")).to_be_hidden()
+            await expect(page.locator("#options")).not_to_contain_text("方向=")
     finally:
         await page.close()

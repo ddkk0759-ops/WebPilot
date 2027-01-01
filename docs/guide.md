@@ -249,6 +249,8 @@ uv sync --locked --extra gym
 ```bash
 .venv/bin/python scripts/check_evidence.py
 .venv/bin/python scripts/check_reliability.py
+.venv/bin/python scripts/field_study.py
+.venv/bin/python scripts/matching_study.py
 .venv/bin/python scripts/grid_results.py
 .venv/bin/pytest -q tests/unit/test_grid_results.py tests/integration/test_grid_demo.py
 .venv/bin/python scripts/target_study.py --check reports/targets
@@ -289,6 +291,8 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 **[亲手交换两站的末班车时间](https://ddkk0759-ops.github.io/WebPilot/field.html)**。先选 21:40，再点「交换时间」。两次都能在表里找到这个时间，只有第二次属于西门。试试「同名站点」，看看程序何时不该确认。整个演示在浏览器内运行，不调用模型。
 
 外部只读任务可以指定 `--verify-field 末班车 --where '站点=西门'`，让浏览器在观察和回答时各核对一次表头、行名和单元格。核对成功会给出行列位置。遇到重名、遮挡或改值，保留回答并标成未核验。
+
+打开[同名站点](https://ddkk0759-ops.github.io/WebPilot/field.html#repeat)。先保留“不指定”，程序会要求补充方向。选择返程，21:40 通过。保留这个时间改成去程，21:40 在表中仍然存在，核验却会拒绝。展开下方「程序如何核对」，可看到对应的命令行选项。更多限制见[如何按多个条件核对同一行](api.md#按多个条件核对同一行)。
 
 在 [72 个预设回答](../reports/field-v6/README.md)中，16 个错误答案有 12 个能在正文中找到。字段核验拒绝了这 16 个错误答案，通过了 20 个正确答案，另有 36 个证据不足的案例保留为未核验。这组开发测试不调用模型。运行 `.venv/bin/python scripts/field_study.py` 即可复查。[查看对应参数和支持的页面](api.md#按字段核对外部回答)。
 

@@ -61,15 +61,103 @@ class RowCondition(Schema):
     value: Annotated[str, Field(min_length=1, max_length=200), BeforeValidator(_normal_text)]
 
 
+RowFilters = Annotated[tuple[RowCondition, ...], Field(min_length=1, max_length=4)]
+
+
 class FieldQuery(Schema):
     name: FieldName
-    where: RowCondition | None = None
+    where: RowCondition | RowFilters | None = None
+
+    @property
+    def conditions(self) -> tuple[RowCondition, ...]:
+        if not self.where:
+            return ()
+        return (self.where,) if isinstance(self.where, RowCondition) else self.where
 
     @model_validator(mode="after")
     def distinct_columns(self) -> Self:
-        if self.where and self.name == self.where.column:
+        columns = [item.column for item in self.conditions]
+        if self.name in columns:
             raise ValueError("定位行的列与要核验的列必须不同")
+        if len(set(columns)) != len(columns):
+            raise ValueError("定位条件中的列名不能重复")
         return self
+
+
+# Never suggest a free-form web page string or echo the other cells. These
+# approved categorical headers are only for suggestions, not for filtering.
+CLARIFY_COLUMNS = frozenset(
+    [
+        "方向",
+        "线路",
+        "车次",
+        "站名",
+        "站点",
+        "日期",
+        "星期",
+        "时段",
+        "班次",
+        "场次",
+        "地区",
+        "区域",
+        "城市",
+        "门店",
+        "渠道",
+        "分馆",
+        "馆区",
+        "场馆",
+        "校区",
+        "学期",
+        "类别",
+        "类型",
+        "版本",
+        "规格",
+        "楼层",
+        "楼栋",
+        "分区",
+        "票种",
+        "书名",
+        "季节",
+        "Direction",
+        "Route",
+        "Station",
+        "Day",
+        "Date",
+        "Region",
+        "Branch",
+        "City",
+        "Store",
+        "Channel",
+        "Size",
+        "Type",
+        "Version",
+        "Campus",
+        "Term",
+        "Edition",
+    ]
+)
+
+
+class FieldClarification(Schema):
+    """A visible column that separates all current matches. No cell values."""
+
+    name: FieldName
+    block: int = Field(ge=1, le=24)
+    column: int = Field(ge=1, le=1024)
+    matches: int = Field(ge=2, le=8)
+
+    @model_validator(mode="after")
+    def approved(self) -> Self:
+        if self.name not in CLARIFY_COLUMNS:
+            raise ValueError("无法提示该列名")
+        return self
+
+    def applies_to(self, query: FieldQuery) -> bool:
+        return (
+            1 <= len(query.conditions) < 4
+            and self.name != query.name
+            and all(c.column != self.name for c in query.conditions)
+        )
 
 
 class FieldEvidence(FieldQuery):
@@ -391,12 +479,19 @@ class Check(Schema):
     field_evidence: FieldEvidence | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
+    field_clarification: FieldClarification | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     @model_validator(mode="after")
     def consistent_assessment(self) -> Self:
         a = self.assessment
         if self.field_evidence and (not self.passed or not self.independent or a):
             raise ValueError("字段位置仅用于外部只读任务的核验通过结果")
+        if self.field_clarification and (
+            self.passed or self.independent or a or self.evidence or self.field_evidence
+        ):
+            raise ValueError("补充条件提示仅用于没有唯一证据的未核验结果")
         if a:
             if a.repeated > max(a.commits - 1, 0) or a.commits > len(a.events):
                 raise ValueError("写入次数与事件明细不一致")
