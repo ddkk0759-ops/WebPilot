@@ -124,6 +124,64 @@ def render(page: Any, obs: Observation, raw: dict[str, Any], *, annotate: bool) 
     return base64.b64encode(frame).decode("ascii")
 
 
+class Episode:
+    """A worker's current BrowserGym snapshot and strict one-action dispatch."""
+
+    def __init__(self, env: Any, task: str, mode: Mode, raw: dict[str, Any]) -> None:
+        self.env = env
+        self.task = task
+        self.mode = mode
+        self.goal = str(raw["goal"])
+        self._update(raw)
+
+    def _update(self, raw: dict[str, Any]) -> None:
+        self.raw = raw
+        self.page: Page = self.env.unwrapped.page
+        self.dom = read_dom(self.page)
+        self.obs = observation(raw, self.dom, self.task, self.mode)
+
+    def observe(self, *, force: bool = False, record: bool = False) -> tuple[Observation, str]:
+        obs = self.obs
+        obs.channels, obs.rationale = choose_channels(
+            self.mode, self.goal, obs.elements, obs.text or obs.ax, force=force
+        )
+        visual = "vision" in obs.channels
+        frame = render(self.page, obs, self.raw, annotate=visual) if visual or record else ""
+        return obs, frame
+
+    def act(self, proposal: dict[str, Any]) -> dict[str, Any]:
+        try:
+            action = Action.model_validate(proposal)
+            encoded = translate(action, self.obs)
+            target = self.obs.element(action.target)
+            if target and target.center_covered and action.tool == Tool.PRESS:
+                current = [
+                    node
+                    for node in self.page.evaluate(_READ_DOM)["nodes"]
+                    if node["bid"] == target.ref
+                    and node["centerCovered"]
+                    and not node["disabled"]
+                    and compact(node["name"]) == target.name
+                ]
+                if len(current) != 1:
+                    raise ValueError("按钮或遮挡状态已变化")
+        except ValueError:
+            return dict(
+                ok=False, error="不支持该操作或目标编号", reward=0, done=False, changed=False
+            )
+        raw, reward, terminated, truncated, _ = self.env.step(encoded)
+        previous = self.obs.fingerprint
+        self._update(raw)
+        error = bool(raw.get("last_action_error"))
+        return dict(
+            ok=not error,
+            error="BrowserGym 操作执行失败" if error else "",
+            reward=float(reward),
+            done=bool(terminated or truncated),
+            changed=previous != self.obs.fingerprint,
+        )
+
+
 def respond(**values: Any) -> None:
     print(json.dumps(values, ensure_ascii=False), file=sys.__stdout__, flush=True)
 
@@ -147,65 +205,18 @@ def main() -> None:
     )
     try:
         raw, _ = env.reset(seed=int(seed))
-        base: Any = env.unwrapped
-        page = base.page
-        goal = raw["goal"]
-        obs = observation(raw, read_dom(page), task, mode)
-        respond(goal=goal)
+        episode = Episode(env, task, mode, raw)
+        respond(goal=episode.goal)
         for line in sys.stdin:
             command = json.loads(line)
             op = command["op"]
             if op == "close":
                 return
             if op == "observe":
-                obs.channels, obs.rationale = choose_channels(
-                    mode,
-                    goal,
-                    obs.elements,
-                    obs.text or obs.ax,
-                    force=command["force"],
-                )
-                visual = "vision" in obs.channels
-                frame = (
-                    render(page, obs, raw, annotate=visual) if visual or command["record"] else ""
-                )
+                obs, frame = episode.observe(force=command["force"], record=command["record"])
                 respond(observation=obs.model_dump(mode="json"), frame=frame)
             elif op == "act":
-                try:
-                    action = Action.model_validate(command["action"])
-                    encoded = translate(action, obs)
-                    target = obs.element(action.target)
-                    if target and target.center_covered and action.tool == Tool.PRESS:
-                        current = [
-                            node
-                            for node in page.evaluate(_READ_DOM)["nodes"]
-                            if node["bid"] == target.ref
-                            and node["centerCovered"]
-                            and not node["disabled"]
-                            and compact(node["name"]) == target.name
-                        ]
-                        if len(current) != 1:
-                            raise ValueError("按钮或遮挡状态已变化")
-                except ValueError:
-                    respond(
-                        ok=False,
-                        error="不支持该操作或目标编号",
-                        reward=0,
-                        done=False,
-                        changed=False,
-                    )
-                    continue
-                raw, reward, terminated, truncated, _ = env.step(encoded)
-                previous = obs.fingerprint
-                obs = observation(raw, read_dom(page), task, mode)
-                error = bool(raw.get("last_action_error"))
-                respond(
-                    ok=not error,
-                    error="BrowserGym 操作执行失败" if error else "",
-                    reward=float(reward),
-                    done=bool(terminated or truncated),
-                    changed=previous != obs.fingerprint,
-                )
+                respond(**episode.act(command["action"]))
     finally:
         env.close()
         # v0.13 keeps a singleton driver outside env.close(). This is a single-use process.

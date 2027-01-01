@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<title>Local departure board</title>
+<style>
+  body { font: 16px system-ui; margin: 12px; }
+  td { min-width: 96px; }
+  label { display: inline-block; min-width: 80px; }
+  input, select, button { font: inherit; }
+  form { margin: 10px 0; }
+</style>
+<body>
+  <table>
+    <tr id="assignment"><td>Seat</td><td id="ticket">P8</td></tr>
+    <tr><td>Route</td><td>R5</td></tr>
+    <tr><td>Gate</td><td id="gate">E3</td></tr>
+  </table>
+  <form>
+    <div><label>Route:</label><input id="route" value="R5"></div>
+    <div id="choice"><label id="label">Seat:</label><input id="field" value="P8"></div>
+    <button>Submit</button>
+  </form>
+  <span id="clock">09:20</span>
+  <script>
+    (() => {
+      const $ = sel => document.querySelector(sel);
+      const form = $("form");
+      window.events = [];
+      const values = () => [...form.querySelectorAll("input,select")].map(
+        el => el.type === "checkbox" ? String(el.checked) : el.value
+      );
+      const record = e => {
+        if (e.type === "submit") e.preventDefault();
+        window.events.push([e.type, ...values()]);
+      };
+      form.addEventListener("input", record);
+      form.addEventListener("submit", record);
+      window.prepare = route => {
+        if (route === "fill") $("#field").value = "";
+        if (route === "check" || route === "select") {
+          $("table").remove();
+          $("#route").parentElement.remove();
+          $("#choice").innerHTML = route === "check"
+            ? '<label id="label" for="field">Express</label><input id="field" type="checkbox">'
+            : '<label id="label" for="field">Route</label><select id="field"><option>Local</option><option>Express</option><option>Scenic</option></select>';
+        }
+      };
+      window.change = name => {
+        switch (name) {
+          case "stable": break;
+          case "clock": $("#clock").textContent = "09:21"; break;
+          case "position": form.style.marginLeft = "12px"; break;
+          case "autofill": {
+            const el = $("#field");
+            if (el.type === "checkbox") el.checked = true;
+            else el.value = el.tagName === "SELECT" ? "Scenic" : "P2";
+            break;
+          }
+          case "label": $("#label").textContent = "Class"; break;
+          case "extra": form.insertAdjacentHTML("beforeend", '<div><label>Gate:</label><input></div>'); break;
+          case "order": $("tbody").append($("#assignment")); break;
+          case "redraw": {
+            const row = $("#assignment");
+            const cells = [...row.cells].map(el => el.textContent);
+            row.remove();
+            const newRow = $("tbody").insertRow(0);
+            for (const v of cells) newRow.insertCell().textContent = v;
+            break;
+          }
+          case "unrelated": $("#gate").textContent = "E5"; break;
+          case "source": $("#ticket").textContent = "P9"; break;
+          case "clear": $("#route").value = ""; break;
+          case "space": $("#route").value += " "; break;
+          case "duplicate": {
+            const row = $("tbody").insertRow();
+            row.insertCell().textContent = "Seat";
+            row.insertCell().textContent = "P3";
+            break;
+          }
+          case "hidden": $("#assignment").hidden = true; break;
+          case "loading": form.setAttribute("aria-busy", "true"); break;
+          case "renamed": $("button").textContent = "Save for later"; break;
+          default: throw Error(name);
+        }
+      };
+      window.snapshot = () => ({
+        rows: [...document.querySelectorAll("tr:not([hidden])")].map(
+          row => [...row.cells].map(cell => cell.textContent)
+        ),
+        labels: [...form.querySelectorAll("label")].map(el => el.textContent),
+        values: values(),
+        button: $("button").textContent,
+        busy: form.getAttribute("aria-busy") === "true",
+        left: form.offsetLeft, clock: $("#clock").textContent
+      });
+    })();
+  </script>
+</body>
+</html>
