@@ -366,6 +366,53 @@ def test_gallery_export_only_packages_reviewed_relatives_and_preserves_ownership
 
 
 @pytest.mark.browser
+async def test_pages_export_keeps_the_download_offline_and_runs_under_a_subpath(
+    tour, browser, tmp_path, monkeypatch
+):
+    import zipfile
+
+    gallery = importlib.import_module("build_gallery")
+    site = tmp_path / "WebPilot"
+    (tmp_path / ".env").write_text("local only", encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["build_gallery.py", "--pages", str(site)])
+    assert gallery.main() == 0
+    with pytest.raises(SystemExit) as existing:
+        gallery.main()
+    assert existing.value.code == 2
+    with zipfile.ZipFile(site / "WebPilot-demo.zip") as archive:
+        names = {name.removeprefix("WebPilot-Demo/") for name in archive.namelist()}
+        files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
+        assert files == names | {"WebPilot-demo.zip", ".nojekyll"}
+        assert ".env" not in files
+        assert archive.read("WebPilot-Demo/index.html") == BUNDLED.read_bytes()
+        for name in names - {"index.html"}:
+            assert (site / name).read_bytes() == archive.read(f"WebPilot-Demo/{name}")
+
+    page = await browser.new_page(offline=True)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda req: errors.append(req.url) if req.url.startswith("http") else None)
+    try:
+        await page.goto((site / "index.html").as_uri())
+        await expect(page.locator("#edition")).to_have_text("交互导览 · 80 秒")
+        await expect(page.locator("footer a[download]")).to_have_attribute(
+            "href", "WebPilot-demo.zip"
+        )
+        await expect(page.get_by_role("link", name="GitHub 源码")).to_have_attribute(
+            "href", "https://github.com/ddkk0759-ops/WebPilot"
+        )
+        for width in (320, 390, 768, 1280):
+            await page.set_viewport_size({"width": width, "height": 850})
+            assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        await page.locator("#latest").click()
+        await page.locator('a[href="examples/confirm-v5.html"]').click()
+        await expect(page.locator("#trace")).to_be_visible()
+        assert not errors
+    finally:
+        await page.close()
+
+
+@pytest.mark.browser
 async def test_gallery_preserves_filters_and_opens_the_correct_episode(browser):
     doc = (BUNDLED.parent / "gallery.html").as_uri()
     page = await browser.new_page(offline=True, viewport={"width": 320, "height": 800})

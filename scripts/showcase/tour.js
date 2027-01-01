@@ -16,7 +16,7 @@ let total = 0;
 for (const s of scenes) { s.start = total; total += s.duration; }
 slider.max = total;
 pick("#length").textContent = clock(total);
-pick("#edition").append(document.createTextNode(kiosk ? "Chromium 实际回放 · 时间已压缩" : "离线导览 · " + total + " 秒"));
+pick("#edition").append(document.createTextNode(kiosk ? "Chromium 实际回放 · 时间已压缩" : "{{EDITION}} · " + total + " 秒"));
 pick("#chapters").innerHTML = chapters.map((chapter,i) =>
   `<button type="button" data-chapter="${i}"><i>${String(i+1).padStart(2,"0")}</i>${safe(chapter.title)}</button>`).join("");
 const buttons = Array.from(document.querySelectorAll("[data-chapter]"));

@@ -358,7 +358,7 @@ def assemble() -> dict[str, Any]:
     return {"scenes": scenes, "chapters": chapters, "experiment": experiments()}
 
 
-def build(doc: dict[str, Any] | None = None) -> str:
+def build(doc: dict[str, Any] | None = None, *, hosted: bool = False) -> str:
     if doc is None:
         doc = assemble()
     data = json.dumps(doc, separators=(",", ":"), ensure_ascii=False)
@@ -367,9 +367,25 @@ def build(doc: dict[str, Any] | None = None) -> str:
     script = (SOURCE / "tour.js").read_text(encoding="utf-8")
     css = (SOURCE / "tour.css").read_text(encoding="utf-8")
     template = (SOURCE / "tour.html").read_text(encoding="utf-8")
+    # Resolve the caption before calculating the script hash for the page's CSP.
+    script = script.replace("{{EDITION}}", "交互导览" if hosted else "离线导览")
+    meta = links = ""
+    if hosted:
+        meta = """
+  <meta name="description" content="跟随 80 秒浏览器回放，看 WebPilot 如何选颜色、跨页用券、处理预约满员并核实结果。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WebPilot · 多模态浏览器智能体">
+  <meta property="og:description" content="80 秒交互导览，含真实 Chromium 任务回放和模拟商城对照实验。">
+  <meta property="og:image" content="https://raw.githubusercontent.com/ddkk0759-ops/WebPilot/main/docs/screenshots/workbench.png">
+  <meta property="og:image:alt" content="WebPilot 工作台与浏览器预览">"""
+        links = """
+      <a href="https://github.com/ddkk0759-ops/WebPilot">GitHub 源码 <span aria-hidden="true">↗</span></a>
+      <a href="WebPilot-demo.zip" download>下载离线演示 <span aria-hidden="true">↓</span></a>"""
     digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     return (
         template.replace("{{SCRIPT_DIGEST}}", digest)
+        .replace("{{SITE_META}}", meta)
+        .replace("{{SITE_LINKS}}", links)
         .replace("{{BRAND}}", "data:image/svg+xml;base64," + base64.b64encode(brand).decode())
         .replace("{{CSS}}", css)
         .replace("{{SCRIPT}}", script)

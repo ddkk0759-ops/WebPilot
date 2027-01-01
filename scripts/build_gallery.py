@@ -1,4 +1,4 @@
-"""Generate the offline episode gallery and a portable, allowlisted demo ZIP."""
+"""Generate the offline episode gallery, a portable demo ZIP or a static web directory."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from html import escape
 from pathlib import Path
 
 from build_tour import DEMOS, SOURCE, recording
+from build_tour import build as build_tour
 from reproduce import ROOT
 
 from webpilot.models import Mode, Policy, Status
@@ -150,7 +151,7 @@ def build() -> str:
     return re.sub(r"%%([A-Z]+)%%", lambda match: fields[match[1]], template)
 
 
-def package(gallery: str) -> bytes:
+def demo_files(gallery: str) -> dict[str, bytes]:
     experiment = bundled_page(ROOT / "reports")
     if not experiment or experiment.content.count(b"<body>") != 1:
         raise ValueError("请先生成并复核配套的可靠性实验页")
@@ -224,6 +225,10 @@ def package(gallery: str) -> bytes:
         if source.is_symlink() or not source.resolve().is_relative_to(ROOT):
             raise ValueError(f"不支持归档链接文件 {name}")
         files[name] = source.read_bytes()
+    return files
+
+
+def archive_bytes(files: dict[str, bytes]) -> bytes:
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w") as bundle:
         for name, data in sorted(files.items()):
@@ -237,16 +242,42 @@ def package(gallery: str) -> bytes:
     return output.getvalue()
 
 
+def package(gallery: str) -> bytes:
+    return archive_bytes(demo_files(gallery))
+
+
+def write_pages(directory: Path, gallery: str) -> None:
+    """Publish only the same reviewed inputs as the portable demo, never the project root."""
+    files = demo_files(gallery)
+    # Keep the downloadable version self-contained and free of hosted-only links.
+    files["WebPilot-demo.zip"] = archive_bytes(files)
+    files["index.html"] = build_tour(hosted=True).encode()
+    files[".nojekyll"] = b""
+    directory.mkdir(parents=True, exist_ok=False)
+    for name, data in files.items():
+        target = directory / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(data)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="回放列表 HTML，建议放到 docs 目录")
     parser.add_argument("--zip", type=Path, help="生成含全部配套回放和报告的演示包")
+    parser.add_argument("--pages", type=Path, help="导出静态演示到新目录，无需启动服务")
     args = parser.parse_args()
-    paths = [p for p in (args.out, args.zip) if p]
+    paths = [p for p in (args.out, args.zip, args.pages) if p]
     if not paths or len(set(paths)) != len(paths) or any(p.exists() for p in paths):
         parser.error("请指定不同的新文件路径")
+    if args.pages and len(paths) > 1:
+        parser.error("--pages 已包含回放列表和演示包，请单独使用")
     try:
         gallery = build()
+        if args.pages:
+            write_pages(args.pages, gallery)
+            print("已导出静态演示", args.pages)
+            return 0
         archive = package(gallery) if args.zip else None
         for target in paths:
             target.parent.mkdir(parents=True, exist_ok=True)

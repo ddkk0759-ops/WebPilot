@@ -4,8 +4,9 @@
 <h1 align="center">WebPilot · 多模态自主浏览器智能体</h1>
 <p align="center">给出目标，在真实 Chromium 中执行任务，逐步查看依据，独立核验结果。</p>
 <p align="center">
-  <a href="output/pdf/WebPilot.pdf">一页简介 PDF</a>　·　
-  <a href="https://github.com/ddkk0759-ops/WebPilot/raw/refs/heads/main/docs/demos/WebPilot.mp4">下载 80 秒演示视频</a>　·　
+  <a href="https://ddkk0759-ops.github.io/WebPilot/"><b>80 秒在线交互导览</b></a>　·　
+  <a href="https://ddkk0759-ops.github.io/WebPilot/WebPilot.pdf">一页简介 PDF</a>　·　
+  <a href="https://ddkk0759-ops.github.io/WebPilot/WebPilot-demo.zip">下载离线演示</a>　·　
   <a href="https://github.com/ddkk0759-ops/WebPilot/archive/refs/heads/main.zip">下载完整项目 ZIP</a>
 </p>
 <p align="center">
@@ -16,7 +17,9 @@
   <a href="docs/interview.md">项目讲解</a>
 </p>
 
-**体验交互导览**　解压项目后，用浏览器打开 `docs/index.html`。点「新版实验」里的「满员后，谁决定改约？」，看周六满员后，智能体如何在提交周日预约前再次请求确认。回放无需安装 Python 或模型。
+**第一次看项目**　打开[在线导览](https://ddkk0759-ops.github.io/WebPilot/)，点「新版实验」里的[满员后，谁决定改约？](https://ddkk0759-ops.github.io/WebPilot/examples/confirm-v5.html)。第 5 步发现周六满员，第 7 步在提交周日预约前再次确认。确认由测试脚本代按，页面只回放已有记录。
+
+**离线观看**　下载上方演示包，解压后打开 `index.html`。完整项目里的入口是 `docs/index.html`。也可以[直接看无声视频](https://ddkk0759-ops.github.io/WebPilot/demos/WebPilot.mp4)，无需安装 Python 或模型。
 
 ![WebPilot 中文工作台，左侧显示真实浏览器预览，右侧配置任务与感知策略](docs/screenshots/workbench.png)
 
@@ -26,15 +29,15 @@ WebPilot 把自然语言目标转成一系列受约束的浏览器动作。智�
 
 ## 提交前先核对 · V5
 
-[看两次确认、一次预约](docs/examples/confirm-v5.html)。这是本机模拟商城的真实浏览器轨迹，确认由测试脚本代按。点结果里的「第 5 步预约」看周六刚好满员，再点「第 7 步预约」看周日成功的回执。
+[看两次确认、一次预约](https://ddkk0759-ops.github.io/WebPilot/examples/confirm-v5.html)。这是本机模拟商城的真实浏览器轨迹，确认由测试脚本代按。点结果里的「第 5 步预约」看周六刚好满员，再点「第 7 步预约」看周日成功的回执。
 
 自己试时，在工作台选择「预约观星活动」，点「核对指令」，勾选「提交前让我确认」，返回编辑，再点「运行并逐次确认」。也可在「运行设置」开启。任务会在加购、用券或预约前显示准备提交的内容。确认只对这一次有效。离开页面后，在「运行记录 → 等待我确认」找回任务。等待会计入总时限，超时或终止不撤回此前已完成的操作。
 
-试着输入“我加购两件青湖水壶了，确认小计”。工作台会请你核对原意，不会再加两件。在[句尾与缺失字段对照](docs/reliability.html#instructions?group=fragments&case=trailing_bag&seed=7619)中，36 次受限尝试里发生写入的任务从 32 个降到 0 个，明确授权的 36 个任务仍全部通过。[这批用例](reports/fragments-v5/README.md)来自开发排查，使用固定脚本和模拟商城。
+试着输入“我加购两件青湖水壶了，确认小计”。工作台会请你核对原意，不会再加两件。在[句尾与缺失字段对照](https://ddkk0759-ops.github.io/WebPilot/reliability.html#instructions?group=fragments&case=trailing_bag&seed=7619)中，36 次受限尝试里发生写入的任务从 32 个降到 0 个，明确授权的 36 个任务仍全部通过。[这批用例](reports/fragments-v5/README.md)来自开发排查，使用固定脚本和模拟商城。
 
 ## 什么时候可以省掉最后一次模型调用？
 
-打开[配对报告](docs/receipts.html#reports/receipt-v5-on/pair/receipt-v5-off.auto/receipt-v5-on.auto)，或者点[一笔只查状态的真实回放](docs/examples/status-v5.html)。前三步由本地 Qwen3-VL-4B 操作浏览器，末步重读回执后由程序整理，仍要通过独立核验。首页「新版实验」也可以打开这些文件。
+打开[配对报告](https://ddkk0759-ops.github.io/WebPilot/receipts.html#reports/receipt-v5-on/pair/receipt-v5-off.auto/receipt-v5-on.auto)，或者点[一笔只查状态的真实回放](https://ddkk0759-ops.github.io/WebPilot/examples/status-v5.html)。前三步由本地 Qwen3-VL-4B 操作浏览器，末步重读回执后由程序整理，仍要通过独立核验。首页「新版实验」也可以打开这些文件。
 
 在 24 对模拟商城任务里，开关两组均通过 24 项，浏览器各操作 129 次、业务写入 21 次。启用后，模型从 153 次调用降至 132 次，总 Token 从 153,459 降到 132,534，减少 **13.6%**。其中 21 对的前序操作记录一致，三次跨页比较仍由模型作答。[查看逐项明细和实验边界](docs/comparisons/receipts.md)。
 
@@ -50,60 +53,60 @@ WebPilot 把自然语言目标转成一系列受约束的浏览器动作。智�
 
 在工作台点「全部示例 → 试一试 → 只查价」，或者输入“只查价：2 件青湖水壶，合计不超过 250 元”。点「核对指令」，确认操作范围为只读查价。用本地规则运行，单价 129 元，两件共 258 元，超过预算 8 元，购物袋保持为空。也可以在明确的单品加购指令预览里点「改成只查价」，只改草稿。
 
-[逐步看查价过程](docs/reliability.html#instructions?group=prices) · [切换日行包标价](docs/reliability.html#instructions?group=prices&case=pack&pair=compare) · [查看容易误解的 12 对指令](docs/reliability.html#instructions?group=intent)
+[逐步看查价过程](https://ddkk0759-ops.github.io/WebPilot/reliability.html#instructions?group=prices) · [切换日行包标价](https://ddkk0759-ops.github.io/WebPilot/reliability.html#instructions?group=prices&case=pack&pair=compare) · [查看容易误解的 12 对指令](https://ddkk0759-ops.github.io/WebPilot/reliability.html#instructions?group=intent)
 
 ## 地点查询 · V5
 
-[换种说法](docs/reliability.html#pages?study=phrasing)和[完整地点查询](docs/reliability.html#pages?study=directory)展示两件不同的事。用户说「遇到布展中就直接说布展中」，模型能否理解条件？同一页上的四个地点都有「开放安排」，它会不会误入别家？在 24 个自建开发任务里，原版通过 12 个、误入 2 个，新版通过 24 个、误入 0 个。展开两边的动作和文字输入，可以逐项复查。[查看五个版本与评分限制](reports/directory-v5/README.md)
+[换种说法](https://ddkk0759-ops.github.io/WebPilot/reliability.html#pages?study=phrasing)和[完整地点查询](https://ddkk0759-ops.github.io/WebPilot/reliability.html#pages?study=directory)展示两件不同的事。用户说「遇到布展中就直接说布展中」，模型能否理解条件？同一页上的四个地点都有「开放安排」，它会不会误入别家？在 24 个自建开发任务里，原版通过 12 个、误入 2 个，新版通过 24 个、误入 0 个。展开两边的动作和文字输入，可以逐项复查。[查看五个版本与评分限制](reports/directory-v5/README.md)
 
-换到[另外 8 张页面](docs/reliability.html#pages?study=transfer)，初测只从 9/32 提升到 11/32。分析首末班、禁用按钮与名称重叠后，两次开发复测分别通过 28 和 32 题。[评分标准与全部轨迹](reports/transfer-v5/README.md)保留了初测失败和后续调整。
+换到[另外 8 张页面](https://ddkk0759-ops.github.io/WebPilot/reliability.html#pages?study=transfer)，初测只从 9/32 提升到 11/32。分析首末班、禁用按钮与名称重叠后，两次开发复测分别通过 28 和 32 题。[评分标准与全部轨迹](reports/transfer-v5/README.md)保留了初测失败和后续调整。
 
-[多日期时刻表](docs/reliability.html#pages?study=timetable&pair=facts&layout=blocks&sample=0-2)把同一批问题换成三种排版。只改入口识别后，模型收图从 29 张降到 11 张，通过数却从 24 降到 22。再核对日期和表头，24 次均在两步内完成，模型调用从初测的 55 次降到 48 次，Token 从 54,885 降到 30,291。[三轮 72 份记录](reports/timetable-v5/README.md)保留全部失败。后两轮是同题复测。
+[多日期时刻表](https://ddkk0759-ops.github.io/WebPilot/reliability.html#pages?study=timetable&pair=facts&layout=blocks&sample=0-2)把同一批问题换成三种排版。只改入口识别后，模型收图从 29 张降到 11 张，通过数却从 24 降到 22。再核对日期和表头，24 次均在两步内完成，模型调用从初测的 55 次降到 48 次，Token 从 54,885 降到 30,291。[三轮 72 份记录](reports/timetable-v5/README.md)保留全部失败。后两轮是同题复测。
 
 ## 查一个字段时，能原样回答吗？
 
-[自助机在哪儿？](docs/reliability.html#decisions?study=lookup&start=live&pair=both&sample=terms-2-2) 红枫驿站写的是“B 区”。在本机模型的 24 道模拟资料页问题里，原版通过 9 题，加入格式纠错后通过 14 题，再核对标题、字段和值后通过 24 题。加上屏幕位置检查后仍全部一次通过。总调用从 76 次降到 24 次。适用范围是明确要求只读一个字段原文的简单页面。
+[自助机在哪儿？](https://ddkk0759-ops.github.io/WebPilot/reliability.html#decisions?study=lookup&start=live&pair=both&sample=terms-2-2) 红枫驿站写的是“B 区”。在本机模型的 24 道模拟资料页问题里，原版通过 9 题，加入格式纠错后通过 14 题，再核对标题、字段和值后通过 24 题。加上屏幕位置检查后仍全部一次通过。总调用从 76 次降到 24 次。适用范围是明确要求只读一个字段原文的简单页面。
 
 在导览点「新版实验」第 9 项看[格式出错后的单步对照](reports/format-retry-v5/README.md)，第 10 项看[四版完整记录](reports/lookup-v5/README.md)。这些都是本机开发回归，不能直接推算真实网站上的成功率。
 
 ## 可靠性实验 · V4
 
-**回答正确，过程中也可能多加了一次商品。** [对照同一次超时的两条轨迹](docs/reliability.html#writes?case=backpack&condition=after&seed=2129&round=1)。两边都回答了 818 元，左边购物袋数量从 0 到 2、4，再改回 2。右边先读回执，只加了一次。对已生效却超时的 27 对模型任务，严格通过从 24 次增至 27 次。三个差异都来自同一背包任务和种子的重复试验。
+**回答正确，过程中也可能多加了一次商品。** [对照同一次超时的两条轨迹](https://ddkk0759-ops.github.io/WebPilot/reliability.html#writes?case=backpack&condition=after&seed=2129&round=1)。两边都回答了 818 元，左边购物袋数量从 0 到 2、4，再改回 2。右边先读回执，只加了一次。对已生效却超时的 27 对模型任务，严格通过从 24 次增至 27 次。三个差异都来自同一背包任务和种子的重复试验。
 
 - **直接看**　解压演示包后打开 `index.html` 或 `reliability.html`。在源码目录中，这两页都放在 `docs/` 下。无需安装依赖或登录 GitHub。
-- **追一次中断**　[查看加购时服务退出的回放](docs/examples/interrupted-v4.html)。实际使用时，在「运行记录」选择「提交待核对」，就能找到回执不完整的任务。重新运行会另开一个模拟商城。
-- **看一次模型纠错**　[同一本未收录的书](docs/reliability.html#pages?policy=answer&variant=absent&book=3091-425)，对比“停止”与“回答”。再看[输入框已填对时会不会误点提交](docs/reliability.html#memory?study=guidance&seed=6151)。
-- **查一笔金额**　[查看 6 步背包回放](docs/examples/subtotal-v4.html)，第 5 步复用购物袋导航，第 6 步写明商品和小计。对应的[四配置实验](reports/decision-v4/README.md)保留了最初未能核实的回答。
-- **看一次正确停止**　[上限 318 元，最低价 319 元](docs/examples/stop-v4.html)。第 1 步由本机模型选择背包分类，第 2 步由程序再次核对列表后停止。没有加购，任务保留为未完成。
-- **查一次错点**　[固定接驳车页面，切换要找的线路](docs/reliability.html#pages?study=rows&scene=route-0-0&target=unavailable)。可以分别看模型原提议和程序的事后核对。
+- **追一次中断**　[查看加购时服务退出的回放](https://ddkk0759-ops.github.io/WebPilot/examples/interrupted-v4.html)。实际使用时，在「运行记录」选择「提交待核对」，就能找到回执不完整的任务。重新运行会另开一个模拟商城。
+- **看一次模型纠错**　[同一本未收录的书](https://ddkk0759-ops.github.io/WebPilot/reliability.html#pages?policy=answer&variant=absent&book=3091-425)，对比“停止”与“回答”。再看[输入框已填对时会不会误点提交](https://ddkk0759-ops.github.io/WebPilot/reliability.html#memory?study=guidance&seed=6151)。
+- **查一笔金额**　[查看 6 步背包回放](https://ddkk0759-ops.github.io/WebPilot/examples/subtotal-v4.html)，第 5 步复用购物袋导航，第 6 步写明商品和小计。对应的[四配置实验](reports/decision-v4/README.md)保留了最初未能核实的回答。
+- **看一次正确停止**　[上限 318 元，最低价 319 元](https://ddkk0759-ops.github.io/WebPilot/examples/stop-v4.html)。第 1 步由本机模型选择背包分类，第 2 步由程序再次核对列表后停止。没有加购，任务保留为未完成。
+- **查一次错点**　[固定接驳车页面，切换要找的线路](https://ddkk0759-ops.github.io/WebPilot/reliability.html#pages?study=rows&scene=route-0-0&target=unavailable)。可以分别看模型原提议和程序的事后核对。
 - **动手试**　在[本机工作台](#已配置的-mac)中输入“加购两件青湖水壶，共 250 元以内”，先核对指令，再用本地规则运行。合计 258 元超出上限，应该停止且没有写入。改成 258 元即可对照。
 - **试一个含糊的预算**　输入“加购两件青湖水壶，250 元以内”，点「核对指令」。按合计最多 250 元，按单价两件最多 500 元。选择后只修改草稿，仍由你决定是否运行。
-- **看一次按钮复测**　[比较英文按钮的操作和奖励](docs/reliability.html#cost?study=mini&mcase=click-button&mseed=7307)。大小写和部分遮挡的修正使同一批 40 个 MiniWoB++ 任务从 37 个通过变为 40 个通过。复测使用已看过的题，不能当作陌生网站的成功率。
+- **看一次按钮复测**　[比较英文按钮的操作和奖励](https://ddkk0759-ops.github.io/WebPilot/reliability.html#cost?study=mini&mcase=click-button&mseed=7307)。大小写和部分遮挡的修正使同一批 40 个 MiniWoB++ 任务从 37 个通过变为 40 个通过。复测使用已看过的题，不能当作陌生网站的成功率。
 - **看证据**　[实验设计与复现命令](docs/reliability.md)区分模型、规则和人工构造样本。[2026 年调研](output/research-2026/README.md)与[研究落地说明](output/research-2026/implementation.md)列出论文、工程博客、改动和局限。
 
-**早期实测结果**　在 8 个商城任务、3 个相同种子上，Qwen3-VL-4B 的自动组从初版 20/24 提升到改进版 24/24。[查看同一任务的版本变化](docs/report.html#reports/lab-optimized/pair/lab-model.auto/lab-optimized.auto)。在改进版内部，按需截图与每步截图均通过 24/24，前者平均 Token 少 43.9%，平均用时少 38.8%。这是小规模模拟网站对照，不能推广到任意真实网站。
+**早期实测结果**　在 8 个商城任务、3 个相同种子上，Qwen3-VL-4B 的自动组从初版 20/24 提升到改进版 24/24。[查看同一任务的版本变化](https://ddkk0759-ops.github.io/WebPilot/report.html#reports/lab-optimized/pair/lab-model.auto/lab-optimized.auto)。在改进版内部，按需截图与每步截图均通过 24/24，前者平均 Token 少 43.9%，平均用时少 38.8%。这是小规模模拟网站对照，不能推广到任意真实网站。
 
 ## 先看演示
 
-**想快速了解项目，可以先看 [80 秒交互导览](docs/index.html) 或 [无声视频](docs/demos/WebPilot.mp4)**。从一条自然语言指令开始，看模型如何定位橙色帐篷、记住另一页的优惠码，以及如何在预约满员后改期。后两章展示故障恢复和一组回答相同、判定不同的真实实验。为便于观看，导览只取实际运行的关键画面，并压缩了等待时间。
+**想快速了解项目，可以先看 [80 秒交互导览](https://ddkk0759-ops.github.io/WebPilot/) 或 [无声视频](https://ddkk0759-ops.github.io/WebPilot/demos/WebPilot.mp4)**。从一条自然语言指令开始，看模型如何定位橙色帐篷、记住另一页的优惠码，以及如何在预约满员后改期。后两章展示故障恢复和一组回答相同、判定不同的真实实验。为便于观看，导览只取实际运行的关键画面，并压缩了等待时间。
 
-准备面试时，可用[一页项目简介](docs/brief.html)快速复习技术方案和实测结果，也可下载 [A4 版 PDF](output/pdf/WebPilot.pdf)。[项目讲解](docs/interview.md)提供可核对数据的简历写法、三分钟演示顺序和技术追问。
+准备面试时，可用[一页项目简介](https://ddkk0759-ops.github.io/WebPilot/brief.html)快速复习技术方案和实测结果，也可下载 [A4 版 PDF](output/pdf/WebPilot.pdf)。[项目讲解](docs/interview.md)提供可核对数据的简历写法、三分钟演示顺序和技术追问。
 
-下载或解压整个目录后，用浏览器打开 `docs/index.html`。每章都能跳到完整轨迹。也可在[回放列表](docs/gallery.html)中按图像输入、重规划和决策策略筛选。以下回放可以独立打开，文件内含任务、动作前截图、控件定位、耗时、模型用量和核验结果。支持播放、拖动进度条、左右方向键和放大截图。无需启动服务或访问网络。
+下载或解压整个目录后，用浏览器打开 `docs/index.html`。每章都能跳到完整轨迹。也可在[回放列表](https://ddkk0759-ops.github.io/WebPilot/gallery.html)中按图像输入、重规划和决策策略筛选。以下回放可以独立打开，文件内含任务、动作前截图、控件定位、耗时、模型用量和核验结果。支持播放、拖动进度条、左右方向键和放大截图。无需启动服务或访问网络。
 
 | 录制的任务 | 建议观察 |
 | --- | --- |
-| [看图选色](docs/demos/color.html) | 商品页只有色样编号，查看截图输入和颜色回读 |
-| [预约失败后改期](docs/demos/booking.html) | 先提交周六场次，遇到满员后改选周日，并核对人数 |
-| [跨标签页使用优惠](docs/demos/coupon.html) | 在会员指南取得优惠码，回到商店后完成加购、用券和金额核验 |
-| [用券时复用一次导航 · V4](docs/examples/coupon-v4.html) | 第 6 步自动打开购物袋。在第 9 步的「上下文」中点击优惠码原文，回看第 2 步，再返回作答处 |
-| [订单查询故障演练](docs/demos/recovery.html) | 第 1 步超时、第 2 步重定位、第 4 步拦截循环、第 6 步拒绝过早作答 |
-| [BrowserGym 多选提交](docs/demos/miniwob.html) | 模型根据英文目标逐项勾选、提交，读取 MiniWoB++ 的终止奖励 |
-| [图书馆同名书检索](docs/demos/library.html) | 在商城之外的独立站点上，核对作者和分馆，逐字读取索书号 |
-| [悬停展开菜单 · V4](docs/examples/hover-v4.html) | 第 1 步悬停，第 2 步点击。同样是编号 1，菜单展开后指向的目标已经变了 |
-| [自然语言加购](docs/demos/custom.html) | 未指定任务编号，模型将 3 件青湖水壶加入购物袋，核对小计 387 元 |
-| [纯视觉选色失败](docs/demos/vision.html) | 与第一条选色回放使用相同目标和种子，模型反复选择「全部」，循环检测中止执行 |
-| [AX 链接定位失败](docs/demos/ax-link.html) | 能读到链接文字，候选表里却没有目标，结合[控件定位实验](docs/targets.html#click-link/13/ax)检查原因 |
+| [看图选色](https://ddkk0759-ops.github.io/WebPilot/demos/color.html) | 商品页只有色样编号，查看截图输入和颜色回读 |
+| [预约失败后改期](https://ddkk0759-ops.github.io/WebPilot/demos/booking.html) | 先提交周六场次，遇到满员后改选周日，并核对人数 |
+| [跨标签页使用优惠](https://ddkk0759-ops.github.io/WebPilot/demos/coupon.html) | 在会员指南取得优惠码，回到商店后完成加购、用券和金额核验 |
+| [用券时复用一次导航 · V4](https://ddkk0759-ops.github.io/WebPilot/examples/coupon-v4.html) | 第 6 步自动打开购物袋。在第 9 步的「上下文」中点击优惠码原文，回看第 2 步，再返回作答处 |
+| [订单查询故障演练](https://ddkk0759-ops.github.io/WebPilot/demos/recovery.html) | 第 1 步超时、第 2 步重定位、第 4 步拦截循环、第 6 步拒绝过早作答 |
+| [BrowserGym 多选提交](https://ddkk0759-ops.github.io/WebPilot/demos/miniwob.html) | 模型根据英文目标逐项勾选、提交，读取 MiniWoB++ 的终止奖励 |
+| [图书馆同名书检索](https://ddkk0759-ops.github.io/WebPilot/demos/library.html) | 在商城之外的独立站点上，核对作者和分馆，逐字读取索书号 |
+| [悬停展开菜单 · V4](https://ddkk0759-ops.github.io/WebPilot/examples/hover-v4.html) | 第 1 步悬停，第 2 步点击。同样是编号 1，菜单展开后指向的目标已经变了 |
+| [自然语言加购](https://ddkk0759-ops.github.io/WebPilot/demos/custom.html) | 未指定任务编号，模型将 3 件青湖水壶加入购物袋，核对小计 387 元 |
+| [纯视觉选色失败](https://ddkk0759-ops.github.io/WebPilot/demos/vision.html) | 与第一条选色回放使用相同目标和种子，模型反复选择「全部」，循环检测中止执行 |
+| [AX 链接定位失败](https://ddkk0759-ops.github.io/WebPilot/demos/ax-link.html) | 能读到链接文字，候选表里却没有目标，结合[控件定位实验](https://ddkk0759-ops.github.io/WebPilot/targets.html#click-link/13/ax)检查原因 |
 
 商城任务使用本机虚构的「栖野」实验站点。网页会随种子改变商品排列、价格、重量、色样位置、取件码、优惠码、加载延迟和欢迎弹窗。BrowserGym 任务运行在本机 MiniWoB++ 环境中。录制展示选定样本，完整成绩及失败记录见[实验报告](docs/experiments.md)。
 
@@ -229,7 +232,7 @@ asyncio.run(main())
 
 ### 运行记录与离线回放
 
-只想展示任务做了几步、用了多少次模型时，在任务结束后点击「统计摘要 → 预览摘要」，看过再下载。对比同一次预约的[统计摘要](docs/summary.html)和[完整回放](docs/examples/confirm-v5.html)。摘要保留操作类型、顺序、结果、耗时和用量，省去指令、答案、网页内容、图片、模型名与任务编号。操作顺序和数字仍可能透露工作习惯。
+只想展示任务做了几步、用了多少次模型时，在任务结束后点击「统计摘要 → 预览摘要」，看过再下载。对比同一次预约的[统计摘要](https://ddkk0759-ops.github.io/WebPilot/summary.html)和[完整回放](https://ddkk0759-ops.github.io/WebPilot/examples/confirm-v5.html)。摘要保留操作类型、顺序、结果、耗时和用量，省去指令、答案、网页内容、图片、模型名与任务编号。操作顺序和数字仍可能透露工作习惯。
 
 工作台和内置任务的 CLI 默认把记录写入本机 `.webpilot/runs.sqlite3`。`--no-record` 禁止保存回放截图，仍允许模型按需读图。`--no-history` 不在本机记录该次命令行任务。示例会新建一次预约任务，读取它的 32 位编号并分别导出摘要、回放和结构化轨迹。
 
@@ -253,7 +256,7 @@ ZIP 包含 `run.json`、逐步的 `trace.jsonl` 和可选的 `frames/*.jpg`。�
 
 检查项包括任务和结果的编号、步骤顺序、重规划与重定位次数、模型用量、独立验收记录和截图尺寸。校验只判断文件之间是否一致，无法认证来源。没有录制截图的任务只能还原文字、决策和指标。
 
-仓库附带一份[真实工作台导出的 ZIP 样例](docs/examples/click-link.zip)。不启动服务即可用 `.venv/bin/webpilot replay docs/examples/click-link.zip --out my-link.html` 重建[自动模式回放](docs/examples/click-link.html)。与[AX 模式回放](docs/demos/ax-link.html)并排打开，两次使用同一张链接页面，模型收到的候选不同。
+仓库附带一份[真实工作台导出的 ZIP 样例](docs/examples/click-link.zip)。不启动服务即可用 `.venv/bin/webpilot replay docs/examples/click-link.zip --out my-link.html` 重建[自动模式回放](https://ddkk0759-ops.github.io/WebPilot/examples/click-link.html)。与[AX 模式回放](https://ddkk0759-ops.github.io/WebPilot/demos/ax-link.html)并排打开，两次使用同一张链接页面，模型收到的候选不同。
 
 ### 在另一种页面上测试
 
@@ -287,15 +290,15 @@ WEBPILOT_ALLOWED_ORIGINS=https://demo.playwright.dev \
 
 [V1 至 V3 档案](reports/README.md)包括 **7 份报告、624 次运行**。其中 432 次使用 Qwen3-VL-4B，192 次使用本地规则。正式模型运行共调用 1,952 次，合计 2,190,611 个输入与输出 Token。所有推理都在本机，API 费用为零，不含硬件与电力。[V4 可靠性实验](docs/reliability.md)、回放和调试单独记录。
 
-打开[离线交互报告](docs/report.html)可以查看每一次任务的动作、核验、用量与耗时，或按任务和种子配对比较。首轮商城模型实测中，按需截图与每步截图各通过 **20/24** 项，共同通过 17 项。按需截图将模型图像输入从 156 张降至 10 张，平均 Token 减少 41.5%。同一轮 MiniWoB++ 中，按需截图少通过 1 项。
+打开[离线交互报告](https://ddkk0759-ops.github.io/WebPilot/report.html)可以查看每一次任务的动作、核验、用量与耗时，或按任务和种子配对比较。首轮商城模型实测中，按需截图与每步截图各通过 **20/24** 项，共同通过 17 项。按需截图将模型图像输入从 156 张降至 10 张，平均 Token 减少 41.5%。同一轮 MiniWoB++ 中，按需截图少通过 1 项。
 
-在 [MiniWoB++ 复测](docs/report.html#reports/miniwob-optimized)中，自动、DOM 和每步截图三组均通过 24/24，AX 组通过 21/24。自动组比每步截图平均少用 20.7% Token，比 DOM 组略多。只有少量模板和种子，结果不宜外推。详见[实验方法与失败分析](docs/experiments.md)和[逐对差值表](docs/comparisons/paired.csv)。
+在 [MiniWoB++ 复测](https://ddkk0759-ops.github.io/WebPilot/report.html#reports/miniwob-optimized)中，自动、DOM 和每步截图三组均通过 24/24，AX 组通过 21/24。自动组比每步截图平均少用 20.7% Token，比 DOM 组略多。只有少量模板和种子，结果不宜外推。详见[实验方法与失败分析](docs/experiments.md)和[逐对差值表](docs/comparisons/paired.csv)。
 
-修订核验器后，另用 19、53、81 三个种子[复测商城两种感知方式](docs/report.html#reports/lab-holdout/pair/lab-holdout.fusion/lab-holdout.auto)。两组各通过 24/24，按需截图平均用量少 41.7%，平均耗时少 37.8%。展开「逐对变化」可查看每项指标减少或增加的次数，点击数字直接对照变化最大的两条轨迹。
+修订核验器后，另用 19、53、81 三个种子[复测商城两种感知方式](https://ddkk0759-ops.github.io/WebPilot/report.html#reports/lab-holdout/pair/lab-holdout.fusion/lab-holdout.auto)。两组各通过 24/24，按需截图平均用量少 41.7%，平均耗时少 37.8%。展开「逐对变化」可查看每项指标减少或增加的次数，点击数字直接对照变化最大的两条轨迹。
 
-**想知道 AX 为什么漏掉链接，可以打开[控件定位实验](docs/targets.html)**。先看仅用可访问性树时的列表，再切换到自动融合，点击其他控件查看在原图中的位置。页面使用独立采集的 12 个真实浏览器状态，可在同一份截图、DOM 和 AX 数据上切换提取方式。详见[采集方法和逐次结果](reports/targets/README.md)。
+**想知道 AX 为什么漏掉链接，可以打开[控件定位实验](https://ddkk0759-ops.github.io/WebPilot/targets.html)**。先看仅用可访问性树时的列表，再切换到自动融合，点击其他控件查看在原图中的位置。页面使用独立采集的 12 个真实浏览器状态，可在同一份截图、DOM 和 AX 数据上切换提取方式。详见[采集方法和逐次结果](reports/targets/README.md)。
 
-在[回答核验实验](docs/verification.html#lantern/changes)中，可以查看为什么模型写对金额仍应被拒绝，以及同一句话在三个版本中的判定。53 条手写用例仅用于开发与回归检查，实际任务成绩保留当时判定。
+在[回答核验实验](https://ddkk0759-ops.github.io/WebPilot/verification.html#lantern/changes)中，可以查看为什么模型写对金额仍应被拒绝，以及同一句话在三个版本中的判定。53 条手写用例仅用于开发与回归检查，实际任务成绩保留当时判定。
 
 ### 单独运行 BrowserGym 任务
 
@@ -331,7 +334,7 @@ uv sync --locked --extra gym
 
 把输出目录放在 `reports` 下，工作台的「评测报告」就能显示最近完成的任务和写入进度。只有生成完整报告后才会展示正式成绩。展开「查看耗时分解与异常记录」，可按终止原因或重规划后通过筛选，再按耗时、Token、重规划次数或步数排序。
 
-「运行指标」旁有两种快捷比较。**融合 → 自动**展示同一版的感知策略差异。若还有可配对的另一版报告，**自动跨版本**会选取完成时间最接近、评测核心不同的一组。可以在[预算筛选器](docs/report.html#reports/lab-model/limit/tokens/7000)拖动滑块，查看哪些任务在给定步数、重规划次数、耗时或用量内成功。筛选直接读取历史记录，不会调用模型。
+「运行指标」旁有两种快捷比较。**融合 → 自动**展示同一版的感知策略差异。若还有可配对的另一版报告，**自动跨版本**会选取完成时间最接近、评测核心不同的一组。可以在[预算筛选器](https://ddkk0759-ops.github.io/WebPilot/report.html#reports/lab-model/limit/tokens/7000)拖动滑块，查看哪些任务在给定步数、重规划次数、耗时或用量内成功。筛选直接读取历史记录，不会调用模型。
 
 - `auto` 默认联合结构和可访问语义，遇到视觉歧义或部分失败才补充截图。
 - `dom` 与 `ax` 适合对照网页结构和可访问语义。定位和保护逻辑仍使用浏览器提供的必要属性。
@@ -365,6 +368,8 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 运行 `.venv/bin/python scripts/build_brief.py --html docs/my-brief.html --pdf my-brief.pdf`，可从真实回放和已归档报告生成一页简介。PDF 由本机 Chromium 打印，需要可用的中文字体。
 
 运行 `.venv/bin/python scripts/build_gallery.py --out docs/my-gallery.html --zip WebPilot-demo.zip` 可重新生成任务列表和便携演示包。打包脚本只读取明确列出的演示文件，跳过本机历史、权重和其他用户回放。
+
+用 `.venv/bin/python scripts/build_gallery.py --pages dist/pages` 可以生成静态站点。请选择一个尚不存在的输出目录。发布时只需将该目录内的内容（包括 `.nojekyll`）放在 `gh-pages` 分支根目录。仓库首页使用 `main` 分支，在线导览使用独立的静态快照。更新源码后，重新构建并发布快照才会更新在线导览。
 
 ## 参考与边界
 
