@@ -66,3 +66,38 @@ def test_multikey_refuses_unfinished_or_foreign_archives(study, tmp_path):
     path.write_text(header.model_dump_json() + "\n")
     with pytest.raises(ValueError, match="脚本"):
         study.read(path, partial=True)
+
+
+@pytest.mark.browser
+async def test_conditional_hint_uses_the_goal_even_when_private_cell_is_different(study, browser):
+    from webpilot.agent.context import make_context
+    from webpilot.agent.memory import TraceMemory
+    from webpilot.agent.tables import row_hint
+    from webpilot.browser.fields import FieldProbe
+    from webpilot.browser.perception import read_observation
+    from webpilot.models import Mode
+
+    page = await browser.new_page(offline=True, viewport={"width": 1100, "height": 720})
+    for variant in range(3):
+        first, other, *rest = study.lookups("development")[4 * variant : 4 * variant + 4]
+        await page.set_content(first.render())
+        memory = TraceMemory(goal=first.goal)
+        texts = []
+        for q in (None, first, other):
+            probe = FieldProbe(q.request("live").verify_field) if q else None
+            obs, _ = await read_observation(page, Mode.AUTO, [], goal=first.goal, field=probe)
+            obs.channels = ["dom", "ax"]
+            if probe:
+                assert probe.sample["value"] == q.answer
+            texts.append(make_context(first.goal, obs, memory, 6200, 3))
+            actual = row_hint(first.goal, obs)
+            assert first.answer in actual and first.neighbor not in actual
+            assert actual in texts[-1] and obs.text in texts[-1]
+            assert other.answer in row_hint(other.goal, obs)
+            for alternative in rest:
+                assert alternative.answer in row_hint(alternative.goal, obs)
+            for column, value in first.keys(first.row).items():
+                short = first.goal.replace(column, "").replace(value, "")
+                assert not row_hint(short, obs)
+        assert len(set(texts)) == 1
+    await page.close()
