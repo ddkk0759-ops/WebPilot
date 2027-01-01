@@ -1,5 +1,5 @@
 /* Only rendered text and actionable DOM nodes leave the page. No HTML serialization. */
-({ assignRefs, maxElements, maxProbes = 0, maxLabels = 0 }) => {
+({ assignRefs, maxElements, maxProbes = 0, maxLabels = 0, readField, query }) => {
   const clean = (s, max = 160) => String(s || "").replace(/\s+/g, " ").trim().slice(0, max);
   const interactive = [
     "a[href]", "button", "input:not([type=hidden])", "textarea", "select", "summary",
@@ -72,6 +72,9 @@
   const clipped = (parent, rect) => !insideClips(parent, rect);
   const areas = new Map();
   const privatePage = Boolean(document.querySelector(sensitive));
+  // Only an explicit external check requests this sample. It stays outside the
+  // planner's observation and is taken before assigning any control references.
+  const field = readField && !privatePage ? readField(query, scope, visible, insideClips) : null;
   if (assignRefs && !privatePage) {
     const containers = scope.querySelectorAll("section,main,article,aside,ul,ol,table,tbody,nav,div,[role=list],[role=region]");
     const roots = scope === document.body ? [] : [scope];
@@ -314,6 +317,6 @@
     title: clean(document.title), url: location.href, key: String(performance.timeOrigin),
     scroll: Math.round(scrollY), height: innerHeight, width: innerWidth, full: document.documentElement.scrollHeight,
     canvas: [...scope.querySelectorAll("canvas")].some(visible),
-    private: privatePage, modal: scope !== document.body, aligned
+    private: privatePage, modal: scope !== document.body, aligned, field
   };
 }

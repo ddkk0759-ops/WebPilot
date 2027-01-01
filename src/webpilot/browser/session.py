@@ -21,6 +21,7 @@ from playwright.async_api import TimeoutError as PlaywrightTimeout
 
 from webpilot.agent.recovery import needs_field_image
 from webpilot.agent.rows import resolved_group
+from webpilot.browser.fields import FieldProbe, unsure
 from webpilot.browser.network import Blocked, Network
 from webpilot.browser.perception import PageChanged, choose_channels, compact, read_page, screenshot
 from webpilot.browser.vision import annotate_colors
@@ -32,6 +33,7 @@ from webpilot.lab.writes import WriteAttempt, WriteGuard, lab_path
 from webpilot.models import (
     TARGETED,
     Action,
+    Check,
     Element,
     Mode,
     Observation,
@@ -214,6 +216,9 @@ class BrowserSession:
         self._pages: dict[Page, int] = {}
         self._current: Page | None = None
         self._visited: set[str] = set()
+        self._field = (
+            FieldProbe(request.verify_field.model_copy(deep=True)) if request.verify_field else None
+        )
         self._writes = WriteGuard(request.goal) if network.world is not None else None
         self.interrupted_write: Outcome | None = None
         self.wait_before_write: Callable[[WriteOperation], Awaitable[bool]] | None = None
@@ -291,11 +296,13 @@ class BrowserSession:
         key = await page.evaluate("() => String(performance.timeOrigin) + location.href")
         return self.page is page and f"{self._pages[page]}:{key}" == obs.page_key
 
-    async def _read(self) -> tuple[Observation, bool]:
+    async def _read(self, *, field: FieldProbe | None = None) -> tuple[Observation, bool]:
         page = self.page
         self.network.require(page.url)
         tabs = await self._tabs()
-        obs, canvas = await read_page(page, self.request.mode, tabs, goal=self.request.goal)
+        obs, canvas = await read_page(
+            page, self.request.mode, tabs, goal=self.request.goal, field=field
+        )
         if self.page != page or not obs.url:
             raise PageChanged("采集时切换了标签页")
         obs.page_key = f"{self._pages[page]}:{obs.page_key}"
@@ -306,7 +313,7 @@ class BrowserSession:
             try:
                 await self.settle()
                 page = self.page
-                obs, canvas = await self._read()
+                obs, canvas = await self._read(field=self._field)
                 obs.channels, obs.rationale = choose_channels(
                     self.request.mode,
                     goal,
@@ -344,6 +351,15 @@ class BrowserSession:
                     raise
                 await asyncio.sleep(0.08)
         raise PageChanged("未能获取稳定页面")
+
+    async def verify_field(self, old: Observation, answer: str) -> Check:
+        if not self._field or self.network.world or self.request.verify_field != self._field.query:
+            return unsure("没有可用于外部页面的字段核验条件")
+        fresh = FieldProbe(self._field.query)
+        latest, _ = await self._read(field=fresh)
+        if not await self.is_current(latest):
+            return unsure("复核字段时页面已发生跳转")
+        return self._field.check(old, fresh, answer)
 
     async def reread_for_stop(self, old: Observation) -> Observation | None:
         """Only the same public page and form state can corroborate a proposed stop."""

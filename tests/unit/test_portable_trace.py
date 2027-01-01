@@ -209,3 +209,16 @@ def test_memory_citations_cannot_reference_a_future_or_mismatched_step(
     source.write_bytes(zip_trace(view, steps))
     with pytest.raises(ValueError, match=r"摘录|原文"):
         read_trace(source)
+
+
+def test_internal_replay_cannot_claim_external_field_proof(tmp_path, monkeypatch):
+    from webpilot.models import FieldEvidence
+
+    view, steps = load_demo(monkeypatch, "color")
+    proof = FieldEvidence(name="物流状态", source="pair", block=1, row=1, column=2)
+    view.result.check.field_evidence = proof
+    steps[-1].check.field_evidence = proof
+    source = tmp_path / "foreign-field.zip"
+    source.write_bytes(zip_trace(view, steps))
+    with pytest.raises(ValueError, match="字段位置"):
+        read_trace(source)

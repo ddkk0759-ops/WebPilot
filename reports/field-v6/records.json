@@ -1,0 +1,859 @@
+{
+  "format": 1,
+  "fixtures": "8a5b20418ded85115c068dc0bcfc8107775d59b755db6fad13b5c0019d9b9d2a",
+  "summary": {
+    "accept": {
+      "total": 20,
+      "text_hits": 20,
+      "field_check": {
+        "accept": 20,
+        "reject": 0,
+        "abstain": 0
+      }
+    },
+    "reject": {
+      "total": 16,
+      "text_hits": 12,
+      "field_check": {
+        "accept": 0,
+        "reject": 16,
+        "abstain": 0
+      }
+    },
+    "abstain": {
+      "total": 36,
+      "text_hits": 36,
+      "field_check": {
+        "accept": 0,
+        "reject": 0,
+        "abstain": 36
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "bus-table",
+      "proposal": "22:10",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 2 行第 3 列（含表头）",
+      "position": {
+        "name": "末班车",
+        "where": {
+          "column": "站点",
+          "value": "西门"
+        },
+        "source": "table",
+        "block": 1,
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "bus-swap",
+      "proposal": "22:10",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "bus-reordered",
+      "proposal": "22:10",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 3 行第 1 列（含表头）",
+      "position": {
+        "name": "末班车",
+        "where": {
+          "column": "站点",
+          "value": "西门"
+        },
+        "source": "table",
+        "block": 1,
+        "row": 3,
+        "column": 1
+      }
+    },
+    {
+      "id": "bus-wrong-column",
+      "proposal": "06:35",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "bus-absent-answer",
+      "proposal": "T-000",
+      "expected": "reject",
+      "text_hit": false,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "bus-two-tables",
+      "proposal": "22:10",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 2 张表第 2 行第 3 列（含表头）",
+      "position": {
+        "name": "末班车",
+        "where": {
+          "column": "站点",
+          "value": "西门"
+        },
+        "source": "table",
+        "block": 2,
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "bus-duplicate-row",
+      "proposal": "22:10",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "bus-duplicate-heading",
+      "proposal": "22:10",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "bus-other-record",
+      "proposal": "22:10",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "未找到指定字段或匹配行",
+      "position": null
+    },
+    {
+      "id": "bus-competing-table",
+      "proposal": "22:10",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "bus-merged",
+      "proposal": "22:10",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "当前页面的字段结构不支持独立核验",
+      "position": null
+    },
+    {
+      "id": "bus-covered",
+      "proposal": "22:10",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "字段、行名或表头未完整显示，无法确认对应关系",
+      "position": null
+    },
+    {
+      "id": "bus-changed",
+      "proposal": "21:40",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "观察与复核时的字段、位置或页面已变化",
+      "position": null
+    },
+    {
+      "id": "bus-definition",
+      "proposal": "22:10",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 个定义列表的第 1 项",
+      "position": {
+        "name": "末班车",
+        "where": null,
+        "source": "definition",
+        "block": 1,
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "bus-other-definition",
+      "proposal": "06:35",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "bus-repeated-term",
+      "proposal": "22:10",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "bus-row-pair",
+      "proposal": "22:10",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 1 行第 2 列（含表头）",
+      "position": {
+        "name": "末班车",
+        "where": null,
+        "source": "pair",
+        "block": 1,
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "bus-free-text",
+      "proposal": "22:10",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "未找到指定字段或匹配行",
+      "position": null
+    },
+    {
+      "id": "book-table",
+      "proposal": "三楼东侧",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 2 行第 3 列（含表头）",
+      "position": {
+        "name": "还书处",
+        "where": {
+          "column": "分馆",
+          "value": "鹿溪馆"
+        },
+        "source": "table",
+        "block": 1,
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "book-swap",
+      "proposal": "三楼东侧",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "book-reordered",
+      "proposal": "三楼东侧",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 3 行第 1 列（含表头）",
+      "position": {
+        "name": "还书处",
+        "where": {
+          "column": "分馆",
+          "value": "鹿溪馆"
+        },
+        "source": "table",
+        "block": 1,
+        "row": 3,
+        "column": 1
+      }
+    },
+    {
+      "id": "book-wrong-column",
+      "proposal": "一楼中庭",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "book-absent-answer",
+      "proposal": "T-000",
+      "expected": "reject",
+      "text_hit": false,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "book-two-tables",
+      "proposal": "三楼东侧",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 2 张表第 2 行第 3 列（含表头）",
+      "position": {
+        "name": "还书处",
+        "where": {
+          "column": "分馆",
+          "value": "鹿溪馆"
+        },
+        "source": "table",
+        "block": 2,
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "book-duplicate-row",
+      "proposal": "三楼东侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "book-duplicate-heading",
+      "proposal": "三楼东侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "book-other-record",
+      "proposal": "三楼东侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "未找到指定字段或匹配行",
+      "position": null
+    },
+    {
+      "id": "book-competing-table",
+      "proposal": "三楼东侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "book-merged",
+      "proposal": "三楼东侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "当前页面的字段结构不支持独立核验",
+      "position": null
+    },
+    {
+      "id": "book-covered",
+      "proposal": "三楼东侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "字段、行名或表头未完整显示，无法确认对应关系",
+      "position": null
+    },
+    {
+      "id": "book-changed",
+      "proposal": "二楼北侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "观察与复核时的字段、位置或页面已变化",
+      "position": null
+    },
+    {
+      "id": "book-definition",
+      "proposal": "三楼东侧",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 个定义列表的第 1 项",
+      "position": {
+        "name": "还书处",
+        "where": null,
+        "source": "definition",
+        "block": 1,
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "book-other-definition",
+      "proposal": "一楼中庭",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "book-repeated-term",
+      "proposal": "三楼东侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "book-row-pair",
+      "proposal": "三楼东侧",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 1 行第 2 列（含表头）",
+      "position": {
+        "name": "还书处",
+        "where": null,
+        "source": "pair",
+        "block": 1,
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "book-free-text",
+      "proposal": "三楼东侧",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "未找到指定字段或匹配行",
+      "position": null
+    },
+    {
+      "id": "show-table",
+      "proposal": "粤语",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 2 行第 3 列（含表头）",
+      "position": {
+        "name": "讲解语言",
+        "where": {
+          "column": "展厅",
+          "value": "木艺厅"
+        },
+        "source": "table",
+        "block": 1,
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "show-swap",
+      "proposal": "粤语",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "show-reordered",
+      "proposal": "粤语",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 3 行第 1 列（含表头）",
+      "position": {
+        "name": "讲解语言",
+        "where": {
+          "column": "展厅",
+          "value": "木艺厅"
+        },
+        "source": "table",
+        "block": 1,
+        "row": 3,
+        "column": 1
+      }
+    },
+    {
+      "id": "show-wrong-column",
+      "proposal": "英语",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "show-absent-answer",
+      "proposal": "T-000",
+      "expected": "reject",
+      "text_hit": false,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "show-two-tables",
+      "proposal": "粤语",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 2 张表第 2 行第 3 列（含表头）",
+      "position": {
+        "name": "讲解语言",
+        "where": {
+          "column": "展厅",
+          "value": "木艺厅"
+        },
+        "source": "table",
+        "block": 2,
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "show-duplicate-row",
+      "proposal": "粤语",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "show-duplicate-heading",
+      "proposal": "粤语",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "show-other-record",
+      "proposal": "粤语",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "未找到指定字段或匹配行",
+      "position": null
+    },
+    {
+      "id": "show-competing-table",
+      "proposal": "粤语",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "show-merged",
+      "proposal": "粤语",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "当前页面的字段结构不支持独立核验",
+      "position": null
+    },
+    {
+      "id": "show-covered",
+      "proposal": "粤语",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "字段、行名或表头未完整显示，无法确认对应关系",
+      "position": null
+    },
+    {
+      "id": "show-changed",
+      "proposal": "普通话",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "观察与复核时的字段、位置或页面已变化",
+      "position": null
+    },
+    {
+      "id": "show-definition",
+      "proposal": "粤语",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 个定义列表的第 1 项",
+      "position": {
+        "name": "讲解语言",
+        "where": null,
+        "source": "definition",
+        "block": 1,
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "show-other-definition",
+      "proposal": "英语",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "show-repeated-term",
+      "proposal": "粤语",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "show-row-pair",
+      "proposal": "粤语",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 1 行第 2 列（含表头）",
+      "position": {
+        "name": "讲解语言",
+        "where": null,
+        "source": "pair",
+        "block": 1,
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "show-free-text",
+      "proposal": "粤语",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "未找到指定字段或匹配行",
+      "position": null
+    },
+    {
+      "id": "hall-table",
+      "proposal": "Mi-27",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 2 行第 3 列（含表头）",
+      "position": {
+        "name": "Session",
+        "where": {
+          "column": "Room",
+          "value": "Lyra"
+        },
+        "source": "table",
+        "block": 1,
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "hall-swap",
+      "proposal": "Mi-27",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "hall-reordered",
+      "proposal": "Mi-27",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 3 行第 1 列（含表头）",
+      "position": {
+        "name": "Session",
+        "where": {
+          "column": "Room",
+          "value": "Lyra"
+        },
+        "source": "table",
+        "block": 1,
+        "row": 3,
+        "column": 1
+      }
+    },
+    {
+      "id": "hall-wrong-column",
+      "proposal": "AB 12",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "hall-absent-answer",
+      "proposal": "T-000",
+      "expected": "reject",
+      "text_hit": false,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "hall-two-tables",
+      "proposal": "Mi-27",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 2 张表第 2 行第 3 列（含表头）",
+      "position": {
+        "name": "Session",
+        "where": {
+          "column": "Room",
+          "value": "Lyra"
+        },
+        "source": "table",
+        "block": 2,
+        "row": 2,
+        "column": 3
+      }
+    },
+    {
+      "id": "hall-duplicate-row",
+      "proposal": "Mi-27",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "hall-duplicate-heading",
+      "proposal": "Mi-27",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "hall-other-record",
+      "proposal": "Mi-27",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "未找到指定字段或匹配行",
+      "position": null
+    },
+    {
+      "id": "hall-competing-table",
+      "proposal": "Mi-27",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "hall-merged",
+      "proposal": "Mi-27",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "当前页面的字段结构不支持独立核验",
+      "position": null
+    },
+    {
+      "id": "hall-covered",
+      "proposal": "Mi-27",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "字段、行名或表头未完整显示，无法确认对应关系",
+      "position": null
+    },
+    {
+      "id": "hall-changed",
+      "proposal": "Mi-72",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "观察与复核时的字段、位置或页面已变化",
+      "position": null
+    },
+    {
+      "id": "hall-definition",
+      "proposal": "Mi-27",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 个定义列表的第 1 项",
+      "position": {
+        "name": "Session",
+        "where": null,
+        "source": "definition",
+        "block": 1,
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "hall-other-definition",
+      "proposal": "AB 12",
+      "expected": "reject",
+      "text_hit": true,
+      "actual": "reject",
+      "detail": "回答与所选字段不一致，请核对行和列，只返回字段原文",
+      "position": null
+    },
+    {
+      "id": "hall-repeated-term",
+      "proposal": "Mi-27",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "存在多个匹配的字段或行，无法确定唯一答案",
+      "position": null
+    },
+    {
+      "id": "hall-row-pair",
+      "proposal": "Mi-27",
+      "expected": "accept",
+      "text_hit": true,
+      "actual": "accept",
+      "detail": "两次读取一致，答案匹配第 1 张表第 1 行第 2 列（含表头）",
+      "position": {
+        "name": "Session",
+        "where": null,
+        "source": "pair",
+        "block": 1,
+        "row": 1,
+        "column": 2
+      }
+    },
+    {
+      "id": "hall-free-text",
+      "proposal": "Mi-27",
+      "expected": "abstain",
+      "text_hit": true,
+      "actual": "abstain",
+      "detail": "未找到指定字段或匹配行",
+      "position": null
+    }
+  ]
+}

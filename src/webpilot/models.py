@@ -5,7 +5,7 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
 
 class Schema(BaseModel):
@@ -49,6 +49,48 @@ class Budget(Schema):
     context_chars: int = Field(6200, ge=1000, le=40_000)
 
 
+def _normal_text(value: object) -> object:
+    return " ".join(value.split()) if isinstance(value, str) else value
+
+
+FieldName = Annotated[str, Field(min_length=1, max_length=100), BeforeValidator(_normal_text)]
+
+
+class RowCondition(Schema):
+    column: FieldName
+    value: Annotated[str, Field(min_length=1, max_length=200), BeforeValidator(_normal_text)]
+
+
+class FieldQuery(Schema):
+    name: FieldName
+    where: RowCondition | None = None
+
+    @model_validator(mode="after")
+    def distinct_columns(self) -> Self:
+        if self.where and self.name == self.where.column:
+            raise ValueError("定位行的列与要核验的列必须不同")
+        return self
+
+
+class FieldEvidence(FieldQuery):
+    """One-based positions in the source table or description list. No other cells."""
+
+    source: Literal["table", "pair", "definition"]
+    block: int = Field(ge=1)
+    row: int = Field(ge=1)
+    column: int = Field(ge=1)
+
+    @model_validator(mode="after")
+    def valid_position(self) -> Self:
+        if (self.source == "table") != (self.where is not None):
+            raise ValueError("按行查询需要同时指定定位条件和表格")
+        if (self.source == "table" and self.row == 1) or (
+            self.source != "table" and self.column != 2
+        ):
+            raise ValueError("字段位置必须指向内容，不能指向标题")
+        return self
+
+
 class RunRequest(Schema):
     scenario: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_-]{0,40}$")
     goal: str = Field(default="", max_length=1200)
@@ -57,6 +99,7 @@ class RunRequest(Schema):
     expect_answer: str | None = Field(default=None, min_length=1, max_length=1000)
     expect_title: str | None = Field(default=None, min_length=1, max_length=240)
     expect_url: str | None = Field(default=None, min_length=1, max_length=2048)
+    verify_field: FieldQuery | None = Field(default=None, exclude_if=lambda value: value is None)
     policy: Policy = Policy.LOCAL
     mode: Mode = Mode.AUTO
     seed: int = Field(default=42, ge=0, le=2**31 - 1)
@@ -78,6 +121,8 @@ class RunRequest(Schema):
             raise ValueError("预置任务只能在内置实验站点运行")
         if self.start_url and self.policy != Policy.MODEL:
             raise ValueError("自定义站点需要模型策略")
+        if self.verify_field and not self.start_url:
+            raise ValueError("字段核验仅用于指定起始网址的外部只读任务")
         if self.reuse_navigation and (
             self.start_url
             or self.policy != Policy.MODEL
@@ -333,10 +378,15 @@ class Check(Schema):
     evidence: list[str] = Field(default_factory=list)
     independent: bool = True
     assessment: Assessment | None = Field(default=None, exclude_if=lambda value: value is None)
+    field_evidence: FieldEvidence | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     @model_validator(mode="after")
     def consistent_assessment(self) -> Self:
         a = self.assessment
+        if self.field_evidence and (not self.passed or not self.independent or a):
+            raise ValueError("字段位置仅用于外部只读任务的核验通过结果")
         if a:
             if a.repeated > max(a.commits - 1, 0) or a.commits > len(a.events):
                 raise ValueError("写入次数与事件明细不一致")

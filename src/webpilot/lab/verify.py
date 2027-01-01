@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from typing import Any
 from urllib.parse import urlsplit
 
+from webpilot.browser.fields import unsure
 from webpilot.browser.session import BrowserSession
 from webpilot.lab.answers import (
     booking_matches,
@@ -369,8 +370,12 @@ async def verify(
     receipt = await read_receipt(page) if intent else None
     if intent and receipt is None:
         return Check(passed=False, independent=False, detail="缺少完整的实验写入记录")
-    text = receipt.text if receipt else await page.locator("body").inner_text()
+    text = receipt.text if receipt else ""
+    if not receipt and request.expect_text:
+        text = await page.locator("body").inner_text()
     if not await session.is_current(obs):
+        if request.verify_field:
+            return unsure("核验时页面已跳转，无法对照原来的字段")
         return fail("核验时页面已发生跳转，请重新观察")
     explicit: list[str] = []
     if request.expect_answer:
@@ -389,6 +394,11 @@ async def verify(
         if request.expect_url != page.url:
             return fail("当前网址与期望网址不一致")
         explicit.append(obs.url)
+    if request.verify_field:
+        field = await session.verify_field(obs, answer)
+        if field.passed:
+            field.evidence.extend(item for item in explicit if item not in field.evidence)
+        return field
     if world and intent and receipt:
         result = evaluate_lab(
             intent,

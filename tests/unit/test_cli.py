@@ -206,3 +206,83 @@ def test_preview_is_text_only_and_has_no_execution_side_effects(invoke, capsys, 
     data = json.loads(capsys.readouterr().out)
     assert not data["operations"] and data["intent"] is None
     assert not Path(".webpilot").exists()
+
+
+def test_field_check_does_not_persist_or_mix_criteria_with_the_goal(invoke, capsys, monkeypatch):
+    from webpilot.models import FieldEvidence
+
+    url = "https://reading.example/test?token=never-export"
+    goal = "只返回西门的末班车时间。"
+
+    async def simulate(request, **kwargs):
+        assert not request.record and not kwargs["run_id"]
+        assert request.goal == goal and request.expect_answer is None
+        assert request.verify_field.model_dump() == {
+            "name": "末班车",
+            "where": {"column": "站名", "value": "西门 = 一楼"},
+        }
+        return RunResult(
+            id="u",
+            goal=request.goal,
+            status=Status.SUCCEEDED,
+            answer="22:10",
+            check=Check(
+                passed=True,
+                detail="答案匹配第 1 张表第 2 行第 3 列",
+                field_evidence=FieldEvidence(
+                    **request.verify_field.model_dump(), source="table", block=1, row=2, column=3
+                ),
+            ),
+            metrics=Metrics(),
+        )
+
+    monkeypatch.setattr(cli, "run", simulate)
+    args = (
+        "run",
+        "--policy",
+        "model",
+        "--start-url",
+        url,
+        "--goal",
+        goal,
+        "--verify-field",
+        "  末班车 ",
+        "--where",
+        "站名 ＝ 西门  =  一楼",
+    )
+    assert invoke(*args, "--json") == 0
+    raw = capsys.readouterr().out
+    assert "never-export" not in raw
+    assert json.loads(raw)["check"]["field_evidence"]["column"] == 3
+    assert invoke(*args) == 0
+    text = capsys.readouterr().out
+    assert "第 2 行第 3 列" in text and "never-export" not in text
+    assert not Path(".webpilot").exists()
+
+
+@pytest.mark.parametrize(
+    "args,detail",
+    [
+        (("--where", "站名=西门"), "--verify-field"),
+        (("--verify-field", "首班车", "--where", "站名"), "列名和值"),
+        (("--verify-field", "首班车", "--where", "=西门"), "列名和值"),
+        (("--verify-field", "首班车", "--where", "站名＝ "), "列名和值"),
+        (("--verify-field", "站 名", "--where", "站   名＝西门"), "必须不同"),
+    ],
+)
+def test_bad_field_options_rejected_before_opening_the_browser(invoke, capsys, args, detail):
+    assert (
+        invoke(
+            "run",
+            "--policy",
+            "model",
+            "--start-url",
+            "https://reading.example/",
+            "--goal",
+            "读表",
+            *args,
+        )
+        != 0
+    )
+    assert detail in capsys.readouterr().err
+    assert not Path(".webpilot").exists()

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import re
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,10 +23,12 @@ from webpilot.lab.intent import prepare_request
 from webpilot.lab.scenarios import SCENARIOS
 from webpilot.models import (
     Budget,
+    FieldQuery,
     Metrics,
     Mode,
     Observation,
     Policy,
+    RowCondition,
     RunRequest,
     RunResult,
     Status,
@@ -103,6 +106,10 @@ def parser() -> argparse.ArgumentParser:
     cmd.add_argument("--expect-answer", help="最终答案需与该文本一致，忽略多余空白")
     cmd.add_argument("--expect-title", help="目标页的完整标签页标题")
     cmd.add_argument("--expect-url", help="目标页的完整网址")
+    cmd.add_argument(
+        "--verify-field", metavar="字段名", help="从当前页的定义或表格独立核验答案原文"
+    )
+    cmd.add_argument("--where", metavar="列名=值", help="按指定列定位唯一一行，配合 --verify-field")
     cmd.add_argument("--headed", action="store_true", help="在有界面的 Chromium 中执行")
     cmd.add_argument("--pace", type=int, default=0, help="相邻步骤间隔，单位为毫秒")
     cmd.add_argument("--json", action="store_true", help="只打印结构化最终结果")
@@ -258,6 +265,20 @@ async def gym_one(args: argparse.Namespace, settings: Settings) -> int:
     return print_result(result, args.json)
 
 
+def field_query(name: str | None, where: str | None) -> FieldQuery | None:
+    if name is None:
+        if where is not None:
+            raise ValueError("--where 需要搭配 --verify-field")
+        return None
+    condition = None
+    if where is not None:
+        parts = re.split("[=＝]", where, maxsplit=1)
+        if len(parts) != 2 or not all(value.strip() for value in parts):
+            raise ValueError("--where 需要填写列名和值，例如 --where '站点=西门'")
+        condition = RowCondition(column=parts[0], value=parts[1])
+    return FieldQuery(name=name, where=condition)
+
+
 async def run_one(args: argparse.Namespace, settings: Settings) -> int:
     if args.replay:
         if args.start_url or args.no_history or args.no_record:
@@ -279,6 +300,7 @@ async def run_one(args: argparse.Namespace, settings: Settings) -> int:
             expect_url=args.expect_url,
             expect_title=args.expect_title,
             expect_answer=args.expect_answer,
+            verify_field=field_query(args.verify_field, args.where),
             record=not (args.no_record or args.no_history or args.start_url),
             budget=budget(args),
             pace_ms=args.pace,
@@ -337,6 +359,8 @@ def print_result(result: RunResult, as_json: bool, *, recorded: bool = False) ->
             print(f"本机按回执整理答案 {stats.receipt_answers} 次，整理步骤未调用模型")
         if result.answer and result.status == Status.UNVERIFIED:
             print(result.reason)
+        if result.check and result.check.field_evidence:
+            print(result.check.detail)
         if result.check and (audit := result.check.assessment):
             if audit.stop_reason:
                 print("实验站复核 · " + audit.stop_reason + "，未发生业务写入")

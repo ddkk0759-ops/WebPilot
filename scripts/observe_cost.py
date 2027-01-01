@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 from playwright.async_api import async_playwright
 
@@ -40,9 +40,15 @@ REPEATS = 12
 WARMUPS = 3
 
 
+class ReadOptions(TypedDict, total=False):
+    goal: str
+
+
 async def measure(round_number: int) -> dict[str, Any]:
     result: dict[str, Any] = {}
-    options = {"goal": GOAL} if "goal" in inspect.signature(read_page).parameters else {}
+    options: ReadOptions = (
+        {"goal": GOAL} if "goal" in inspect.signature(read_page).parameters else {}
+    )
     names = list(PAGES)
     order = names[round_number:] + names[:round_number]
     async with async_playwright() as pw:

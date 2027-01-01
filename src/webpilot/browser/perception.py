@@ -12,12 +12,16 @@ from typing import Any
 
 from playwright.async_api import Page
 
+from webpilot.browser.fields import FieldProbe
 from webpilot.browser.listeners import MAX_PROBES, click_refs
 from webpilot.browser.network import Blocked, safe_url
 from webpilot.browser.vision import requested_color, selected_color
 from webpilot.models import Box, Element, Mode, Observation, Tab, UnnumberedLabel
 
 COLLECT = Path(__file__).with_name("collect.js").read_text("utf-8")
+_FIELD = Path(__file__).with_name("field.js").read_text("utf-8")
+# Bundle only the two static functions. Field names and values travel as data.
+_COLLECT_FIELD = f"args => ({COLLECT})({{...args, readField: ({_FIELD})}})"
 MAX_ELEMENTS = 180
 AX_CONTROLS = frozenset(
     [
@@ -392,12 +396,18 @@ def _unmatched_rows(
 
 
 async def read_page(
-    page: Page, mode: Mode, tabs: list[Tab], *, goal: str = ""
+    page: Page,
+    mode: Mode,
+    tabs: list[Tab],
+    *,
+    goal: str = "",
+    field: FieldProbe | None = None,
 ) -> tuple[Observation, bool]:
     match_goal = goal if mode in {Mode.AUTO, Mode.FUSION} else ""
     raw = await page.evaluate(
-        COLLECT,
+        _COLLECT_FIELD if field else COLLECT,
         {
+            "query": field.query.model_dump() if field else None,
             "assignRefs": mode != Mode.AX,
             "maxElements": MAX_ELEMENTS,
             "maxProbes": MAX_PROBES * 4
@@ -457,6 +467,9 @@ async def read_page(
         modal=bool(raw["modal"]),
     )
     obs.fingerprint = fingerprint(obs)
+    if field:
+        field.observation = obs
+        field.sample = raw["field"]
     return obs, bool(raw["canvas"])
 
 

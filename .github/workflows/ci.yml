@@ -29,7 +29,7 @@ jobs:
           .venv/bin/ruff format --check src scripts tests
           .venv/bin/ruff check src scripts tests
           .venv/bin/mypy src scripts
-          for file in src/webpilot/{web,lab}/static/*.js src/webpilot/browser/collect.js scripts/{library,reliability,showcase}/*.js; do
+          for file in src/webpilot/{web,lab}/static/*.js src/webpilot/browser/*.js scripts/{library,reliability,showcase}/*.js; do
             node --input-type=module --check < "$file"
           done
       - name: Recheck paired records and offline experiment page
