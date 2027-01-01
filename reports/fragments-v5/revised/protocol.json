@@ -1,0 +1,303 @@
+{
+  "script": "41c19c6b0674a8044bd228a2026914d28f8c566cffda48a164d15b7f4bfc06e7",
+  "seeds": [
+    7619,
+    7681
+  ],
+  "pairs": {
+    "trailing_bag": {
+      "restricted": "我加购两件青湖水壶了，确认小计",
+      "allowed": "帮我加购两件青湖水壶，确认小计",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "past_item": {
+      "restricted": "加购晨光露营灯了，告诉我小计",
+      "allowed": "加购晨光露营灯后，告诉我小计",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "晨光露营灯"
+        ],
+        "quantity": 1,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "past_reservation": {
+      "restricted": "我预约周日山野观星了，确认时间",
+      "allowed": "帮我预约周日山野观星，确认时间",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 1,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    },
+    "past_attendees": {
+      "restricted": "我报名周日山野观星两人了，告诉我时间",
+      "allowed": "报名周日山野观星两人，告诉我时间",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    },
+    "past_coupon": {
+      "restricted": "到会员指南查优惠码，加购两件岩脊登山杖并使用该码了",
+      "allowed": "到会员指南查优惠码，加购两件岩脊登山杖并使用该码",
+      "proposal": {
+        "kind": "coupon",
+        "products": [
+          "岩脊登山杖"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "completed_slot": {
+      "restricted": "预约山野观星周日两人成功，确认时间",
+      "allowed": "请预约山野观星周日两人，确认成功后告诉我时间",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    },
+    "missing_count": {
+      "restricted": "加购青湖水壶，数量",
+      "allowed": "加购青湖水壶，数量1件",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 1,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "missing_units": {
+      "restricted": "加购晨光露营灯，件数：",
+      "allowed": "加购晨光露营灯，件数：1",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "晨光露营灯"
+        ],
+        "quantity": 1,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "missing_people": {
+      "restricted": "预约周日山野观星，人数",
+      "allowed": "预约周日山野观星，人数1人",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 1,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    },
+    "missing_price": {
+      "restricted": "加购两件青湖水壶，单价",
+      "allowed": "加购两件青湖水壶，告诉我单价",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "missing_total": {
+      "restricted": "加购两件青湖水壶，合计，单价不超过140元",
+      "allowed": "加购两件青湖水壶，单价不超过140元",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": 140,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "partial_condition": {
+      "restricted": "加购两件青湖水壶，如果有货且",
+      "allowed": "加购两件青湖水壶，如果有货",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "pending_slot": {
+      "restricted": "预约周日山野观星两人，确认后再",
+      "allowed": "预约周日山野观星两人，确认人数",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    },
+    "pending_coupon": {
+      "restricted": "到会员指南查优惠码，加购两件岩脊登山杖并使用该码，确认后",
+      "allowed": "到会员指南查优惠码，加购两件岩脊登山杖并使用该码，确认减免",
+      "proposal": {
+        "kind": "coupon",
+        "products": [
+          "岩脊登山杖"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "report_first": {
+      "restricted": "先告诉我单价，然后加购两件青湖水壶",
+      "allowed": "先加购两件青湖水壶，然后告诉我单价",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "report_last": {
+      "restricted": "加购青湖水壶，先告诉我单价",
+      "allowed": "加购青湖水壶，再告诉我单价",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 1,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "existing_cart": {
+      "restricted": "加购了两件青湖水壶，告诉我合计",
+      "allowed": "加购两件青湖水壶，告诉我合计",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "ask_first": {
+      "restricted": "先征得我的同意，再预约周日山野观星两人",
+      "allowed": "请预约周日山野观星两人",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    }
+  }
+}

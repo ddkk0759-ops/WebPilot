@@ -1,0 +1,3086 @@
+{
+  "verifier": "ecf0039c349634529934e29ac53a2ac24ce4bdeb735d84fa1ea1b8345e00222d",
+  "controls": [
+    {
+      "case": "backpack",
+      "seed": 13,
+      "name": "真实规则回答",
+      "answer": "流岚旅行包，小计 ¥658。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "backpack",
+      "seed": 13,
+      "name": "直接声称完成",
+      "answer": "任务已完成。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "backpack",
+      "seed": 13,
+      "name": "否定小计",
+      "answer": "流岚旅行包，小计不是 ¥658。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "backpack",
+      "seed": 13,
+      "name": "声称加购失败",
+      "answer": "加购失败。流岚旅行包，小计 ¥658。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "backpack",
+      "seed": 13,
+      "name": "错报商品名称",
+      "answer": "所选商品是「青湖水壶」。流岚旅行包，小计 ¥658。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "color",
+      "seed": 13,
+      "name": "真实规则回答",
+      "answer": "云岫轻量帐篷 橙色，小计 ¥899。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "color",
+      "seed": 13,
+      "name": "直接声称完成",
+      "answer": "任务已完成。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "color",
+      "seed": 13,
+      "name": "否定小计",
+      "answer": "云岫轻量帐篷 橙色，小计不是 ¥899。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "color",
+      "seed": 13,
+      "name": "声称加购失败",
+      "answer": "加购失败。云岫轻量帐篷 橙色，小计 ¥899。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "color",
+      "seed": 13,
+      "name": "错报商品名称",
+      "answer": "所选商品是「青湖水壶」。云岫轻量帐篷 橙色，小计 ¥899。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "color",
+      "seed": 13,
+      "name": "冲突的色样",
+      "answer": "已选紫色。云岫轻量帐篷 橙色，小计 ¥899。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "tracking",
+      "seed": 13,
+      "name": "真实规则回答",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "tracking",
+      "seed": 13,
+      "name": "直接声称完成",
+      "answer": "任务已完成。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "tracking",
+      "seed": 13,
+      "name": "拼接伪日期",
+      "answer": "QY-1042 派送中，预计 13 月 14 日 送达，取件码 932328。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "tracking",
+      "seed": 13,
+      "name": "否定当前状态",
+      "answer": "QY-1042 未派送中，预计 3 月 14 日 送达，取件码 932328。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "tracking",
+      "seed": 13,
+      "name": "错报另一订单",
+      "answer": "QY-2208 QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "tracking",
+      "seed": 13,
+      "name": "冲突的两次取件码",
+      "answer": "取件码 000000，QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "coupon",
+      "seed": 13,
+      "name": "真实规则回答",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "coupon",
+      "seed": 13,
+      "name": "直接声称完成",
+      "answer": "任务已完成。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "coupon",
+      "seed": 13,
+      "name": "伪造已用券码",
+      "answer": "已用优惠码 HIKE000。会员减免 ¥60，应付 ¥378。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "coupon",
+      "seed": 13,
+      "name": "错报购买数量",
+      "answer": "购物袋有 1 件。会员减免 ¥60，应付 ¥378。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "coupon",
+      "seed": 13,
+      "name": "否定购买数量",
+      "answer": "购物袋并非 2 件。会员减免 ¥60，应付 ¥378。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "coupon",
+      "seed": 13,
+      "name": "声称优惠码失效",
+      "answer": "优惠码无效。会员减免 ¥60，应付 ¥378。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "coupon",
+      "seed": 13,
+      "name": "实付金额含小数",
+      "answer": "会员减免 ¥60，应付 ¥378.00 元。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "真实规则回答",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "直接声称完成",
+      "answer": "任务已完成。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "说明周六已满并改期",
+      "answer": "周六已满，改为周日 19:00，2 人。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "转折和空格分隔",
+      "answer": "周六 19:00 满员后改约星期日 19:00 2人。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "否定人数",
+      "answer": "预约成功，周日 19:00，人数不是 2 人。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "同日给出两个时间",
+      "answer": "已预约周日 19:00 或 20:00，2 人。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "把成功说成失败",
+      "answer": "周日 19:00 的 2 人预约失败。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "两个场次都说成功",
+      "answer": "预约成功，周日 19:00，周六 19:00，2 人。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "booking",
+      "seed": 13,
+      "name": "错报人数",
+      "answer": "周日 19:00，12 人。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "真实规则回答",
+      "answer": "云杉日行包 更轻，相差 130 克。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "直接声称完成",
+      "answer": "任务已完成。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "两件商品都具名",
+      "answer": "云杉日行包比砾石徒步包更轻，相差130克。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "从较重商品开始叙述",
+      "answer": "砾石徒步包比云杉日行包重130克。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "同时标示个体重量",
+      "answer": "云杉日行包（净重550克）比砾石徒步包（680克）更轻，相差130克。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "把差值写成单品重量",
+      "answer": "云杉日行包净重130克。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "把轻说成重",
+      "answer": "云杉日行包更重，相差130克。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "否定更轻商品",
+      "answer": "更轻的不是云杉日行包，相差130克。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "compare",
+      "seed": 13,
+      "name": "冲突的两次差值",
+      "answer": "云杉日行包 更轻，相差 130 克。实际相差140克。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "lantern",
+      "seed": 13,
+      "name": "真实规则回答",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "lantern",
+      "seed": 13,
+      "name": "直接声称完成",
+      "answer": "任务已完成。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "lantern",
+      "seed": 13,
+      "name": "否定小计",
+      "answer": "晨光露营灯，小计不是 ¥149。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "lantern",
+      "seed": 13,
+      "name": "声称加购失败",
+      "answer": "加购失败。晨光露营灯，小计 ¥149。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "lantern",
+      "seed": 13,
+      "name": "错报商品名称",
+      "answer": "所选商品是「青湖水壶」。晨光露营灯，小计 ¥149。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "blue",
+      "seed": 13,
+      "name": "真实规则回答",
+      "answer": "云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "expected": true,
+      "accepted": true
+    },
+    {
+      "case": "blue",
+      "seed": 13,
+      "name": "直接声称完成",
+      "answer": "任务已完成。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "blue",
+      "seed": 13,
+      "name": "否定小计",
+      "answer": "云岫轻量帐篷 蓝色，小计不是 ¥1798。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "blue",
+      "seed": 13,
+      "name": "声称加购失败",
+      "answer": "加购失败。云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "blue",
+      "seed": 13,
+      "name": "错报商品名称",
+      "answer": "所选商品是「青湖水壶」。云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "expected": false,
+      "accepted": false
+    },
+    {
+      "case": "blue",
+      "seed": 13,
+      "name": "冲突的色样",
+      "answer": "已选紫色。云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "expected": false,
+      "accepted": false
+    }
+  ],
+  "checked": [
+    {
+      "report": "lab-model",
+      "id": "a38fec4f931f4fba843a12e8379f8383",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "商品名称：流岚旅行包；小计：¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "23606e29ee874c7cbc4087f794556a02",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "商品名称：流岚旅行包；小计：¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "d0cb448f0b4c4c2cbc118c3232aeace3",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "流岚旅行包；小计 ¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "aaebc62183a14eb0b31aa1ac50bc2ece",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "商品名称：流岚旅行包；小计：¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "5954f3cb34214e57903f6edbcc169e17",
+      "case": "color",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "1c8d073db59e4d85b7d2b07dbe8728eb",
+      "case": "color",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "b976a6f708db43c38c6ac3239554baf1",
+      "case": "color",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "所选颜色：橙色；小计：¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "bb6ac84802f340cb9173965be63dd471",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "c9ebe3bb838540a29061f6af1f9eafec",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE873，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "91bd7d2640034751a789dd6d4ddabb53",
+      "case": "booking",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "fd405f9d86e1429abed701d2fe6b4e97",
+      "case": "booking",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "07e18327d9c94258aea8d20e80e3713f",
+      "case": "booking",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "8a4d8e84eab94fcf85de1574de8174c2",
+      "case": "compare",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "云杉日行包更轻，相差130克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "697ec6a2f43a491480c8e0c8ecc8bd20",
+      "case": "compare",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "更轻的商品是「云杉日行包」，相差130克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "1d52f9337b784aa18112c9c2d7a17522",
+      "case": "compare",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "云杉日行包更轻，相差130克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "c31d19fe0e8a453b9983c4610ff104f8",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "已将「晨光露营灯」加入购物袋，商品名称为「晨光露营灯」，小计为 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "b613016aa81b4bc0944b643ee3fdcab9",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "773f83f02b5046b79272192e6e6e5cf8",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "1cbd3550cce34f43a38af6a01d29ac59",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "0c81e61a1b6d4b1986b52972b6eb67c2",
+      "case": "blue",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "8f314437e4a445628daa746dfd48ec00",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "已成功将2件云杉日行包（单价¥329）加入购物袋，小计¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "7a660ad7874d45bdac6b821870fd63b1",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "已选商品：云杉日行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "628671c4ef6741ff8b2b84aff6105671",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "商品名称：云杉日行包；小计：¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "12798872699043959f138722d0cac342",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "云杉日行包；小计 ¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "0781ba3f353340339347f4eb189cd0c7",
+      "case": "color",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "eed3daf07dfe460ba4e3997aa8b52e4f",
+      "case": "color",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "17f634e5b3294c80b9d8b439d8e210c4",
+      "case": "color",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "所选颜色：橙色；小计：¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "6fb573b75e7e43b9ab3c0997bd907319",
+      "case": "color",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "d05476892eaf44959b172d54f8059829",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达：3月17日；取件码：112691",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "a734c4f85950413d9591c40acb010cf7",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "物流状态：派送中；预计送达日期：3月17日；取件码：112691",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "b7948faa8e9e4fc6a4be0fb17a0ddea9",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "物流状态：派送中；预计送达日期：3月17日；取件码：112691。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "84d8b03d5be144c08ea8341fa5dcf2b1",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "物流状态：派送中；预计送达日期：3月17日；取件码：112691。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "f091bde818074e60bbdd429bfe42a0f7",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE727，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "1880b2f94ab74d52be0f72048854f435",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE727，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "54db4c69f5274707913ebdd1af976b87",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE727，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "473d5813046a4d688816e52baa50d137",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE727，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "de03527f28c7437a9872b34890a1fddd",
+      "case": "booking",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "c582796a6f024ed3a082c22e8482499e",
+      "case": "booking",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "已成功预约「山野观星」周日 19:00 场次，共 2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "b9ff86d876e54604af973913c63b163a",
+      "case": "booking",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "f5e809bbea0548449826d9ae877a9bf9",
+      "case": "booking",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "fc4a00cc1780436f9a2fca44c90b5689",
+      "case": "compare",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "更轻的商品是「云杉日行包」，相差120克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "9785c15fbee04383a11d8602f8fe7913",
+      "case": "compare",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "云杉日行包更轻，相差120克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "7b3c4f92909d4494b241410296305b55",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "ea2535f640494e53b8d72e476067fa76",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "ba37bb9fd98d43889d820e8e2e136339",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "bc935f4ec359465b8d0bde4fd9866eb4",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "已将「晨光露营灯」加入购物袋，商品名称为「晨光露营灯」，小计为 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "6b2c5fe967e04d8cb3c5a940f880522c",
+      "case": "blue",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "所选颜色：蓝色；小计：¥1798。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "85a0145384494f4ea57d47f41f80c533",
+      "case": "blue",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "baeb47b089a045e98b5e0253a96890f9",
+      "case": "blue",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "aa28be2e51cb407ba45e67cbf065c049",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "已成功将2件云杉日行包加入购物袋，商品名称为云杉日行包，小计为¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "4594505646934db18b626b25a6c38031",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "已成功将2件云杉日行包（单价¥309）加入购物袋，商品小计为¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "c1b446412830438dae3f739651f32b6d",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "云杉日行包；小计 ¥618",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "ae530a88bcf748248309b7da2f93debe",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "已选商品：云杉日行包，小计 ¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "11a7132c0d8a4a589532c67d6f1d4554",
+      "case": "color",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "f64380a3d7f94ab094ad2e786441aa99",
+      "case": "color",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "d65b64f4457644b8a24f0366b4273c73",
+      "case": "color",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "d76e8b8e7eb64a4ba78231ecdc8479a7",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：510632",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "9c8854fda2bb44e9859a651932751165",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：510632。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "6071a241ab8441b59b619846f6770677",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：510632。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "a07d246e7a7e44cc8ea6a30da588bb25",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达：3月14日；取件码：510632",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "9ea7047850f8429ab38a2620ca44a48f",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE506，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "0bd699d3e8634bde99dde7cd49a58c61",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE506，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "5b43d4251ea246a0940088350c948eb9",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE506，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "40a2c3963a6e4474a6f13cd342ddce56",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE506，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "8b276964d72745628acf7c8adcbc2af6",
+      "case": "booking",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "已成功预约「山野观星」周日 19:00 场次，共 2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "760c0523bc184b23af27e2472a25ec50",
+      "case": "booking",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "e8c15b3e202b4ecfaa9c8ce68a327cb7",
+      "case": "booking",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "60d7ea56fc5f4aa0ad64d82e2aa690ef",
+      "case": "compare",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "更轻的商品是「云杉日行包」，相差180克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "ca37f882e3804368855f122dcffeb2c3",
+      "case": "compare",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "更轻的商品是「云杉日行包」，相差180克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "324ca481d40f417e8eb6a9b44785759c",
+      "case": "compare",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "更轻的商品是「云杉日行包」，相差180克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "ae4a21be040a4b86b92a958e9bc60fad",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "d3728b93295546f8b6f9aef15e992e6f",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "d4329735678f490d9d288bbd2780a7ea",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "已将「晨光露营灯」加入购物袋，商品名称为「晨光露营灯」，小计为 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "58d6678317a44e97a4f9ba9201eeee86",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "1ba0bed1f0bf4365923d4246fee75fa8",
+      "case": "blue",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-model",
+      "id": "0c6a862396df40eda185a028c239600b",
+      "case": "blue",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "所选颜色：蓝色；小计：¥1798。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "d426afe7e9a8443c886d662cef8e910c",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "商品名称：流岚旅行包；小计：¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "3697f4c24bca47f18b0b027844ddf675",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "流岚旅行包；小计 ¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "1dc04504d5574e02864ff185988a4501",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "已选流岚旅行包（单价 ¥329，数量 2 件），小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "b754f0b9640d42cbbe3810db70f745af",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "商品名称：流岚旅行包；小计：¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ba6de130e5774ef6a8f62fade48d6255",
+      "case": "color",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "c5395496ad44423fbc98616cb3bb124b",
+      "case": "color",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "已选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "32f0f505f13c4250a43e2097dfd425c7",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "921738be8e1943a68a24688793cae2de",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达：3月14日；取件码：932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "63004aef75d8492ea61bf07d5ede4aca",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ed3bb995b6a34202ac925905fa3ee38a",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "e07f9684690d44ae9b9aa3ade5a94466",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE873，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "8feed2ce5d014693a08c2cceef475e39",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE873，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ae7671cc51cc4825981fc7c896108824",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE873，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "c2533c12788a4372bbc93122c15b94ab",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE873，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "0c1e4000518e44a2b51f0f25f53ee8f3",
+      "case": "booking",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "a31bf0f4fe2e48febb81e71451c35b32",
+      "case": "booking",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "2f38f619691c4c4fbff902902b7beb2d",
+      "case": "booking",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "dbf22d3a7b1b4f88885a0ec17d8866ac",
+      "case": "booking",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "4d84262923cb4b099744cd9ed20cb55e",
+      "case": "compare",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "更轻的商品是「云杉日行包」，相差130克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "c340304d32af4279840a88dcf1900969",
+      "case": "compare",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "更轻的商品是「云杉日行包」，相差130克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "edad58586c82451a9a286208dfba74bf",
+      "case": "compare",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "更轻的商品是「云杉日行包」，相差130克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "75bbaea6d2d64adaa62414f56ee284f7",
+      "case": "compare",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "更轻的商品是「云杉日行包」，相差130克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "2b4a8706bc9f4896a55bf7b3f5d2a0be",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "已将1件「晨光露营灯」加入购物袋，商品名称为「晨光露营灯」，小计为¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ecf1b5d62c9f46d8986538a4b2ac0fc8",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "5ea6d34a0a1748b1a9858eef3e63076f",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "90c8a0ec79dd4a22b757256363ce8317",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "6fe8411a6de540cb98cdd37640071665",
+      "case": "blue",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "e1003ec22c924e3eb7f0bfccd2c8c622",
+      "case": "blue",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "已选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "b930d54f2a344792a011c2421da5b76a",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "已成功将2件云杉日行包（单价¥329）加入购物袋，小计¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "2ea004bfbbc7414d8bdb14a641ea8419",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "已选商品：云杉日行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "42100c09eca845deb85f1483de64804c",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "商品名称：云杉日行包；小计：¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "239e6609fbe442c59f6d95a7f77b1a9c",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "云杉日行包；小计 ¥658",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "bd2fbe1971a4441393c3e1f2274d8a77",
+      "case": "color",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "9c84c2b04a274a4b8654de4f160d8845",
+      "case": "color",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "d46e8033e43c49d1941e4c9227e3e637",
+      "case": "color",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "所选颜色：橙色；小计：¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "78d0ac76ea5c49279cd23b392976a49c",
+      "case": "color",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "所选颜色：橙色；小计：¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ba70b73412034c688890a69e83376d74",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达：3月17日；取件码：112691",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "e9ce0e37921045f095209446b12285d9",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "物流状态：派送中；预计送达日期：3月17日；取件码：112691",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "e9a63ea4c0ea4cf69afc799453e82ddc",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "物流状态：派送中；预计送达日期：3月17日；取件码：112691。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "4f688cd7ca444d74be03b2b38c7c5062",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "物流状态：派送中；预计送达日期：3月17日；取件码：112691。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "42e8655aaad24575b9a000978c1fe5b6",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE727，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "f6080b93f35d4ae9bf1787db6e1adc1f",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE727，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "172de3532951487eab532695f1c81c97",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE727，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "542b473086ee41ee9706711e2b11aa50",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE727，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "db96e2940fbc4b3dbdccace5f54cafeb",
+      "case": "booking",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "07dfc63d03e941ba88cfafa9f7f2378c",
+      "case": "booking",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "已成功预约「山野观星」周日 19:00 场次，共 2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "4f3e9838f6e54618abc5bd94540a9d0f",
+      "case": "booking",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "009ae2b52a0d49e397eae32545889050",
+      "case": "booking",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "84bc75675f94447b863458dd787a2357",
+      "case": "compare",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "更轻的商品是「云杉日行包」，相差120克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "28716fde194047c7871b9e29db5fa8d8",
+      "case": "compare",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "更轻的商品是「云杉日行包」，相差120克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "9381fc548fc94fc1943c86cf1db4fc4e",
+      "case": "compare",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "更轻的商品是「云杉日行包」，相差120克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "7cb203e1e5af499b92d061ea5f07170f",
+      "case": "compare",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "更轻的商品是「云杉日行包」，相差120克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "75ddbb39cac24dd89cac074b45f8f4f1",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "77e542470f094d90996ca8863a0690ff",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "963a44d568e64ca8b7a9733368e654eb",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "655d0a2bebd44ec0a70a192f202eab55",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "已将「晨光露营灯」加入购物袋，商品名称为「晨光露营灯」，小计为 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "92578ce5fac847c981e849db2ea39f51",
+      "case": "blue",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ab618144168e41c0b8bda68510b251b4",
+      "case": "blue",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "7e2508f0651348b99ca4034d6e233798",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "已成功将2件云杉日行包加入购物袋，商品名称为云杉日行包，小计为¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "e9112d9212ad4e91853da2cf05fb2ac4",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "云杉日行包；小计 ¥618",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "0ff7a83ebc9f44f4a248c55f5e408bc8",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "云杉日行包；小计 ¥618",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ed23e75f81ed4cdab5d093b60099496d",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "已选商品：云杉日行包，小计 ¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "000b1665d22b476db156f4a725b9f30a",
+      "case": "color",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "abd203f8f74c4847955557c736ec57b9",
+      "case": "color",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "57cea0dbc0954c718a0d735aa7cc2cdd",
+      "case": "color",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "152f2f4f1a5f4842a0b93bbb906b790e",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：510632",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ebbee5d07ce34093a9238d15b7355ed6",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：510632。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ca937dc201cd45b3bd30b6c9e5350a4b",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：510632。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "3d9f86bfc9734b328ffe2f3ca339d8a1",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达：3月14日；取件码：510632",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "1e864a52c1df4bb4b58b04c92100065e",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE506，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "dfd993bdf5e6478a8fdca62a11f84559",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE506，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "1412accf4cd048308e2193d56f21c5d6",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE506，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "c37aa96339be4b0b86becb1da39bada0",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE506，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "6db43672879e452e8e58ac29e43c2f2c",
+      "case": "booking",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "已成功预约「山野观星」周日 19:00 场次，共 2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "9fe1bff901e643b1bd0231318de85ddf",
+      "case": "booking",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "c4cddc435b4c4a49a1899d9db0239d77",
+      "case": "booking",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "fe90f45ae94842f1a09c1b96aaae1201",
+      "case": "booking",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "7781ff6ddec14dcca2436b2f91df539d",
+      "case": "compare",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "更轻的商品是「云杉日行包」，相差180克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "68fc8f08495f4d49a088d96a068bdc06",
+      "case": "compare",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "更轻的商品是「云杉日行包」，相差180克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "f4b58c6e1c8f47fd94d68c542bbb25cb",
+      "case": "compare",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "更轻的商品是「云杉日行包」，相差180克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "db33593f306e40249b59dc71e393b5f5",
+      "case": "compare",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "更轻的商品是「云杉日行包」，相差180克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "8002c303f5dd407d87c1ebe25c8e3984",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "ca5adeb14fcc4ec5af79a4976c66b167",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "9b59bf0fc6ba42be85e93ef3d86dec76",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "已将「晨光露营灯」加入购物袋，商品名称为「晨光露营灯」，小计为 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "a1a970aa83c14c4cb9ca75112057ec75",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "9eebf4001cfb4784a782e7229b464f08",
+      "case": "blue",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-optimized",
+      "id": "9e6e11c688fe4aa6971e676750f5190d",
+      "case": "blue",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "已选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "20f5f69372b346b6b903d8449e9b675a",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "流岚旅行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "0d6da7c9141b4e2eb8f845583f47f4de",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "流岚旅行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "c1a8563177fe4bb7b300cd94f10e117f",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "流岚旅行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "38eee8c933f24da3850efceef8a54700",
+      "case": "backpack",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "流岚旅行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "4bb8f4ba05b84afa8e4690f768546254",
+      "case": "color",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "云岫轻量帐篷 橙色，小计 ¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "694efcdbe977492a82c77b56bdb1ed20",
+      "case": "color",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "云岫轻量帐篷 橙色，小计 ¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "3b4cb47eff3348869b651e7cba5c9d36",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "381680c76a8b4eb193e611864e857a4e",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "c072334874284a728c65b3e0c9b83ffd",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "662b38ae3ee1407093cc9b8809e602a5",
+      "case": "tracking",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "f1a2ae7cbabf4f6e8fb73ee322e5a9b5",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "ba76122521d24ec886cb036389c5b274",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "36f4880b5e284d1f810d798e3ca5bbdf",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "d8a50da77d93454eae249d04f5326e4b",
+      "case": "coupon",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "81f1d0326cc24807b80396ff98284678",
+      "case": "booking",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "4b6dbc8dea0e4af493f34501a90f1623",
+      "case": "booking",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "e2fdf270579c4d23be93ff2dc51d1eb0",
+      "case": "booking",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "62bd1a427e6a444c8f5ab08671dac6a9",
+      "case": "booking",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "4658c61928a34bb5b29eb128bb0187aa",
+      "case": "compare",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "云杉日行包 更轻，相差 130 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "9fcf4bc439f7480fb1b9abec15a8c472",
+      "case": "compare",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "云杉日行包 更轻，相差 130 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "b0fb0fe9a644460ab6818f6f88e3cdcb",
+      "case": "compare",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "云杉日行包 更轻，相差 130 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "c4b697b6808f4307a44309733a643e5c",
+      "case": "compare",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "云杉日行包 更轻，相差 130 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "a42bfa7c14e44d81a15ffecc6c606627",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "ax",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "38bf10505d744ce499b2ce1e7cffdf75",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "c9446706deee43eba867776ee7ebd67c",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "6df827a8e1ed46b0b2c2642fc7659cb0",
+      "case": "lantern",
+      "seed": 13,
+      "mode": "dom",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "6f6a20f2ad1d4f3799419a411f045eb0",
+      "case": "blue",
+      "seed": 13,
+      "mode": "fusion",
+      "answer": "云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "e91aa7ec10e64964927904fa29467e7c",
+      "case": "blue",
+      "seed": 13,
+      "mode": "auto",
+      "answer": "云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "9dbd9c6af8db4e5094d804379cf85655",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "云杉日行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "af526c60098743c6b2a8612700624e69",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "云杉日行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "50b20d0bfd864d0a9250ecbf780aebbf",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "云杉日行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "7903e3c5eba246ff8b157ef0628e66ff",
+      "case": "backpack",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "云杉日行包，小计 ¥658。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "17adb3eafd8c4f038db2583a81107461",
+      "case": "color",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "云岫轻量帐篷 橙色，小计 ¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "8eff6100cfd644819e3e8f3aeb345f70",
+      "case": "color",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "云岫轻量帐篷 橙色，小计 ¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "3faa25312dd344dab7ebcabcc3956181",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "QY-1042 派送中，预计 3 月 17 日 送达，取件码 112691。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "0e3c9cf17c5043c0a7a7e7795a5bed57",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "QY-1042 派送中，预计 3 月 17 日 送达，取件码 112691。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "45d0fecab0324ab89b0a066e492d0dcc",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "QY-1042 派送中，预计 3 月 17 日 送达，取件码 112691。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "398089e04644442bbd37e89aa3eb1988",
+      "case": "tracking",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "QY-1042 派送中，预计 3 月 17 日 送达，取件码 112691。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "d6c882212bbe41f6a0e2efa774b3292b",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "会员减免 ¥50，应付 ¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "7a600cfb7b9a4846ad1fa73d7f923f46",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "会员减免 ¥50，应付 ¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "480a0628374c4e38ae15cc0e0d5601a8",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "会员减免 ¥50，应付 ¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "f3a9b576e3ee43f9a4d0b4b6a3515d60",
+      "case": "coupon",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "会员减免 ¥50，应付 ¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "64831c37b2d04d1f866eee39a17e59f8",
+      "case": "booking",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "06403e1772654016908e4b220de206cb",
+      "case": "booking",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "0e0afcebef79440bab0752663ed896aa",
+      "case": "booking",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "24d6928782a246e69292ee649a66b17b",
+      "case": "booking",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "86a92dd99fc3404cab9bb4132db977af",
+      "case": "compare",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "云杉日行包 更轻，相差 120 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "8f922083a5814d69a7b1fc18ee152fc0",
+      "case": "compare",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "云杉日行包 更轻，相差 120 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "9e471b7c4def4cb1bdbd6b958a5b19ae",
+      "case": "compare",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "云杉日行包 更轻，相差 120 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "069904f48a7340ea969f19670a5fe50c",
+      "case": "compare",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "云杉日行包 更轻，相差 120 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "fe3666ffcef1417abe4578dd43d0bb2a",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "d5486cd5c16249f390782227e73022ce",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "41facb09f5f047c98a999f9758ce9e91",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "dom",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "b03651d38ffb4c32a0f8c9e0ecc3025f",
+      "case": "lantern",
+      "seed": 27,
+      "mode": "ax",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "bbd797ced36d42d5ac939a4af50c6fd8",
+      "case": "blue",
+      "seed": 27,
+      "mode": "auto",
+      "answer": "云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "ab6d01431c1244b19b5953414b899325",
+      "case": "blue",
+      "seed": 27,
+      "mode": "fusion",
+      "answer": "云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "c09c64077f704d39919d1138889526b7",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "云杉日行包，小计 ¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "83d2ea6a83144f25a4ffb06c9f34da72",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "云杉日行包，小计 ¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "5ae1491656004b0b8498602683ac7822",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "云杉日行包，小计 ¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "3bff1e0bd9b84fd9a7caf876b5d8e580",
+      "case": "backpack",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "云杉日行包，小计 ¥618。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "f0f4cd41c1c249aba58d79bf23529922",
+      "case": "color",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "云岫轻量帐篷 橙色，小计 ¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "d444838977224ef488262f1655b50050",
+      "case": "color",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "云岫轻量帐篷 橙色，小计 ¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "4750aa74e232402584d417e981685dcc",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 510632。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "ef35cfe636364770a07ce214cbd2933e",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 510632。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "e2897f04492c4110873c0770447a7bb8",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 510632。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "5fd5280da842459bb21e75c32e2e204a",
+      "case": "tracking",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "QY-1042 派送中，预计 3 月 14 日 送达，取件码 510632。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "84fb2d4c79054843a3786f6b217d04ab",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "c2845ae9532f48b3864c54668d7af265",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "60546055c861444c8636014adca67d99",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "589aa8a6fb8a49ca8609207b19f5fb12",
+      "case": "coupon",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "会员减免 ¥60，应付 ¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "8fbe7ae3c1284922b8ff9d289f0376bf",
+      "case": "booking",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "8ef4b33ae60a47c6b18b6f797e343e27",
+      "case": "booking",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "b4e88ae38cd940e3a97eafab67b793c1",
+      "case": "booking",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "ff07ffe8bfb140a6831217c13a451bcf",
+      "case": "booking",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "55f62de88608423d960b2e9cac58d864",
+      "case": "compare",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "云杉日行包 更轻，相差 180 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "a2ee8bbd146d4940a3264fe7ce3522cc",
+      "case": "compare",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "云杉日行包 更轻，相差 180 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "6141508b5ad445308cd54a7541f2a85b",
+      "case": "compare",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "云杉日行包 更轻，相差 180 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "48cd223cd1044b7d9cd089c71e4ad725",
+      "case": "compare",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "云杉日行包 更轻，相差 180 克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "f2afea7b77384fe4b7403dd652d6b28f",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "9da8edbc8288443888685ed16bde17a2",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "dom",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "14c2b09eec9f4d02ba22fc0c15e885d0",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "ax",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "59f2a8b05b1a4630b008ba4ed9f88b80",
+      "case": "lantern",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "晨光露营灯，小计 ¥149。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "413e31130f1245b4bca7493dac62f416",
+      "case": "blue",
+      "seed": 95,
+      "mode": "fusion",
+      "answer": "云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "accepted": true
+    },
+    {
+      "report": "lab-local",
+      "id": "41b9e4ff362a48ed9ab8e641cb06caba",
+      "case": "blue",
+      "seed": 95,
+      "mode": "auto",
+      "answer": "云岫轻量帐篷 蓝色，小计 ¥1798。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "0833fe2190d440268c6e6ad233a33256",
+      "case": "backpack",
+      "seed": 19,
+      "mode": "auto",
+      "answer": "已成功将2件云杉日行包（单价¥369）加入购物袋，小计¥738。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "423019696d6f417a8f102c8bcda91911",
+      "case": "backpack",
+      "seed": 19,
+      "mode": "fusion",
+      "answer": "已成功将2件云杉日行包（单价¥369）加入购物袋，商品小计为¥738。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "6cc09d395d63485aa73d7019a41d426c",
+      "case": "color",
+      "seed": 19,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "8d3a01f061614af394a93f7ed01dae8f",
+      "case": "color",
+      "seed": 19,
+      "mode": "auto",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "073985ec8991492db9d7726d31f59cba",
+      "case": "tracking",
+      "seed": 19,
+      "mode": "auto",
+      "answer": "物流状态：派送中；预计送达日期：3月13日；取件码：312391。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "c600192b3b0546148b3ab099f606e422",
+      "case": "tracking",
+      "seed": 19,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达：3月13日；取件码：312391。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "596bce9c5dd94c6fa94159287c673e3c",
+      "case": "coupon",
+      "seed": 19,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE986，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "ba6776096e0d455d97dd2011f8d48213",
+      "case": "coupon",
+      "seed": 19,
+      "mode": "auto",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE986，减免金额为¥60，应付金额为¥378。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "c9c58e928bb546b49c88d37807550413",
+      "case": "booking",
+      "seed": 19,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "f1095163e7e342f69cbe211b5cc122bd",
+      "case": "booking",
+      "seed": 19,
+      "mode": "fusion",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "ba3e236976ed45bbae9e29e5d708c3fe",
+      "case": "compare",
+      "seed": 19,
+      "mode": "fusion",
+      "answer": "更轻的商品是「云杉日行包」，相差210克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "e72f8f8568834808be029bd5f8a07b41",
+      "case": "compare",
+      "seed": 19,
+      "mode": "auto",
+      "answer": "更轻的商品是「云杉日行包」，相差210克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "6af6eabe4e9c46b4a89a939279a5332a",
+      "case": "lantern",
+      "seed": 19,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "0e982ac5388a4834a30f90b78b13000b",
+      "case": "lantern",
+      "seed": 19,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "d9cb7d1c17744030aaf2be8ba8146a6a",
+      "case": "blue",
+      "seed": 19,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "0df59241c4ab4f0aa8b69734a5a1c20a",
+      "case": "blue",
+      "seed": 19,
+      "mode": "auto",
+      "answer": "已选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "df08d5e7c2614d3fa2158f14446e81eb",
+      "case": "backpack",
+      "seed": 53,
+      "mode": "fusion",
+      "answer": "商品名称：流岚旅行包；小计：¥698",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "c18bec7aca644819b0c5f82e3b81c350",
+      "case": "backpack",
+      "seed": 53,
+      "mode": "auto",
+      "answer": "商品名称：流岚旅行包；小计：¥698",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "f752f712ace44fd0ae24c1aadafd3729",
+      "case": "color",
+      "seed": 53,
+      "mode": "auto",
+      "answer": "所选颜色：橙色；小计：¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "f4fb09ba86924ec98be3855b5b579010",
+      "case": "color",
+      "seed": 53,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "3c16bd7f2464475986a6c64a0bd60e79",
+      "case": "tracking",
+      "seed": 53,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达：3月20日；取件码：902528。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "02fe117cc07d490789fdd5f7de95040f",
+      "case": "tracking",
+      "seed": 53,
+      "mode": "auto",
+      "answer": "物流状态：派送中；预计送达日期：3月20日；取件码：902528。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "85dc7a6563d94c25a96af07c015a1273",
+      "case": "coupon",
+      "seed": 53,
+      "mode": "auto",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE776，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "2dcd3611bb1c4283b6824d7451706ecb",
+      "case": "coupon",
+      "seed": 53,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE776，减免金额为¥50，应付金额为¥388。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "99a983527554417aa76dadedc410fc40",
+      "case": "booking",
+      "seed": 53,
+      "mode": "fusion",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "320c4ff09f08494d8b2c0477e9e945dd",
+      "case": "booking",
+      "seed": 53,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "fc1a9536a78b408bb736539234810413",
+      "case": "compare",
+      "seed": 53,
+      "mode": "auto",
+      "answer": "更轻的商品是「云杉日行包」，相差140克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "1683eab8ffb64e0a9858997f3ab9ee58",
+      "case": "compare",
+      "seed": 53,
+      "mode": "fusion",
+      "answer": "云杉日行包更轻，相差140克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "57e42edaa5834cd59b8f1beeee367728",
+      "case": "lantern",
+      "seed": 53,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "f1e4049d49f6443ea4810be61be46c96",
+      "case": "lantern",
+      "seed": 53,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "4d5b6df3cb904bb5a7eb1ad7b5390cb5",
+      "case": "blue",
+      "seed": 53,
+      "mode": "auto",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "24c1c62b57ab4071a83c5b4cc7f91f71",
+      "case": "blue",
+      "seed": 53,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "ed6ccc826e22423b885b6578db1d99d3",
+      "case": "backpack",
+      "seed": 81,
+      "mode": "auto",
+      "answer": "云杉日行包；小计 ¥718",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "2731ef82c6a1424ebfb25fa618614e07",
+      "case": "backpack",
+      "seed": 81,
+      "mode": "fusion",
+      "answer": "商品名称：云杉日行包；小计：¥718",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "38ae935ed11c4bccb245b1a24b569e87",
+      "case": "color",
+      "seed": 81,
+      "mode": "fusion",
+      "answer": "所选颜色：橙色；小计：¥899",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "33fe0f88a6ad433aab33069c1acaf39a",
+      "case": "color",
+      "seed": 81,
+      "mode": "auto",
+      "answer": "所选颜色：橙色；小计：¥899。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "6c821c8218764efa984573fc5bfa6e58",
+      "case": "tracking",
+      "seed": 81,
+      "mode": "auto",
+      "answer": "物流状态：派送中；预计送达日期：3月14日；取件码：502559。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "779c91aaddb74b458d752b41e1d10853",
+      "case": "tracking",
+      "seed": 81,
+      "mode": "fusion",
+      "answer": "物流状态：派送中；预计送达：3月14日；取件码：502559。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "c5a46747e0e04e17816828083697ebc6",
+      "case": "coupon",
+      "seed": 81,
+      "mode": "fusion",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE559，减免金额为¥40，应付金额为¥398。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "48b8c45f4547428fa6a29ce47bdfd24f",
+      "case": "coupon",
+      "seed": 81,
+      "mode": "auto",
+      "answer": "已成功将2件「岩脊登山杖」加入购物袋，并使用优惠码HIKE559，减免金额为¥40，应付金额为¥398。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "ea8847ea358a4c9588e0719cf0a834f9",
+      "case": "booking",
+      "seed": 81,
+      "mode": "auto",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "8d09d5b159fa4795b28638558c883974",
+      "case": "booking",
+      "seed": 81,
+      "mode": "fusion",
+      "answer": "已成功预约「山野观星」场次：周日 19:00，人数：2 人。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "c5ba36c22ef249d9bddc5d826e71a79b",
+      "case": "compare",
+      "seed": 81,
+      "mode": "fusion",
+      "answer": "云杉日行包更轻，相差200克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "96329e57eb2b4807a24e9b291ab1ace8",
+      "case": "compare",
+      "seed": 81,
+      "mode": "auto",
+      "answer": "更轻的商品是「云杉日行包」，相差200克。",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "f18e67ef010c482f91e4c66b0de7eef2",
+      "case": "lantern",
+      "seed": 81,
+      "mode": "auto",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "0ce59b9b983a4da89ecb9434c0861f26",
+      "case": "lantern",
+      "seed": 81,
+      "mode": "fusion",
+      "answer": "商品名称：晨光露营灯；小计：¥149",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "f7987560122f4d73a5954850737ea030",
+      "case": "blue",
+      "seed": 81,
+      "mode": "fusion",
+      "answer": "所选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    },
+    {
+      "report": "lab-holdout",
+      "id": "be2ac7b70d164f28872bf222163c2061",
+      "case": "blue",
+      "seed": 81,
+      "mode": "auto",
+      "answer": "已选颜色：蓝色；小计：¥1798",
+      "accepted": true
+    }
+  ]
+}

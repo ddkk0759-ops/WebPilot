@@ -1,0 +1,229 @@
+{
+  "source": "1e4e6ae9484ad886ce4c678ef2483a851f03ca28e545b6c1223828f3807382e1",
+  "browser": "161.0.8219.4",
+  "runner": "b6cd55e0dd9e48c9b2dcd77ffa79e86f8f6414e1646f3c49664a81584cda6ad7",
+  "model": "",
+  "policy": "local",
+  "questions": [
+    {
+      "scenario": null,
+      "goal": "只查价：2 件青湖水壶，合计不超过 250 元",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 42,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "试算两件青湖水壶，预算258元",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 13,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "三件晨光露营灯一共多少钱？",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 6401,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "查一下蕨谷越野包的价格",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 6403,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "只查价：3件云杉日行包，单价不超过380元",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 6407,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "只查价：3件云杉日行包，单价不超过380元",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 6421,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "请帮我算算两个云岫轻量帐篷多少钱？",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 6427,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "试算「岩脊登山杖」3件，总价低于700元",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 6449,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "高原重装包多少钱？",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 6451,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    },
+    {
+      "scenario": null,
+      "goal": "流岚旅行包8件的价格，不要加购。",
+      "start_url": null,
+      "expect_text": null,
+      "expect_answer": null,
+      "expect_title": null,
+      "expect_url": null,
+      "policy": "local",
+      "mode": "auto",
+      "seed": 6469,
+      "budget": {
+        "steps": 7,
+        "seconds": 100.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "record": true,
+      "pace_ms": 0
+    }
+  ]
+}

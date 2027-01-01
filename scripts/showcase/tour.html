@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_DIGEST}}'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="{{BRAND}}">
+  <title>WebPilot · 多模态浏览器智能体</title>
+  <style>{{CSS}}</style>
+</head>
+<body>
+  <div class="tour">
+    <header class="masthead">
+      <div class="brand"><img src="{{BRAND}}" width="34" height="34" alt="">WebPilot</div>
+      <div class="tagline">多模态自主浏览器智能体</div>
+      <div class="marker" id="edition"><i></i></div>
+      <button class="link latest" id="latest" type="button" aria-haspopup="dialog" aria-controls="experiments">新版实验 <span>V5</span></button>
+      <a class="link" href="report.html#reports/lab-optimized">评测报告 <span aria-hidden="true">↗</span></a>
+    </header>
+    <dialog id="experiments" aria-labelledby="experiment-title">
+      <div class="experiment-head">
+        <div><span>WEBPILOT　/　V5</span><h2 id="experiment-title">从一条指令到一次操作</h2></div>
+        <button type="button" aria-label="关闭新版实验" autofocus>×</button>
+      </div>
+      <p>点开问题，查看本机实验的记录。这里可以离线浏览，不会提交新任务。</p>
+      <div class="experiment-list">
+        <a href="reliability.html#instructions?group=prices">
+          <span>01</span><div><strong>只问价格，会被加购吗？</strong><small>对比试算、报价和实际写入次数</small></div>
+        </a>
+        <a href="reliability.html#instructions?group=fragments&amp;case=trailing_bag&amp;seed=7619">
+          <span>02</span><div><strong>说「加购了」，会再加一次吗？</strong><small>对照原句和实际发生的操作</small></div>
+        </a>
+        <a href="examples/confirm-v5.html">
+          <span>03</span><div><strong>满员后，谁决定改约？</strong><small>第 5、7 步分别确认，脚本代按</small></div>
+        </a>
+        <a href="examples/status-v5.html">
+          <span>04</span><div><strong>只查状态，会显示取件码吗？</strong><small>核对最后一步的截图和回答</small></div>
+        </a>
+        <a href="receipts.html#reports/receipt-v5-on/pair/receipt-v5-off.auto/receipt-v5-on.auto">
+          <span>05</span><div><strong>有了回执，还要问模型吗？</strong><small>对比 24 组模型用量与结果</small></div>
+        </a>
+        <a href="summary.html">
+          <span>06</span><div><strong>能只分享统计数字吗？</strong><small>看一份不含指令和截图的预约摘要</small></div>
+        </a>
+        <a href="reliability.html#pages?study=transfer">
+          <span>07</span><div><strong>换个页面，还能找对地点吗？</strong><small>查看 8 张新列表的初测和复测</small></div>
+        </a>
+        <a href="reliability.html#pages?study=timetable&amp;pair=facts&amp;layout=blocks&amp;sample=0-2">
+          <span>08</span><div><strong>少发图，能少调用模型吗？</strong><small>同一道时刻表问题，换三种排版</small></div>
+        </a>
+        <a href="reliability.html#decisions?study=retry&amp;vary=example&amp;fixed=object_text&amp;sample=directory-v5%2Fgallery-0-open-explicit">
+          <span>09</span><div><strong>格式错了，下一步能答对吗？</strong><small>对照同一张网页上的两次回答</small></div>
+        </a>
+        <a href="reliability.html#decisions?study=lookup&amp;start=live&amp;pair=both&amp;sample=terms-2-2">
+          <span>10</span><div><strong>自助机在哪儿？</strong><small>看模型能否只回答位置，保留原文</small></div>
+        </a>
+      </div>
+    </dialog>
+    <main>
+      <nav id="chapters" aria-label="演示章节"></nav>
+      <div class="stage">
+        <div class="screen">
+          <div class="screen-head">
+            <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span id="address"></span><span id="stamp"></span>
+          </div>
+          <div class="viewport" id="view"></div>
+        </div>
+        <div class="story" id="story" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow"><span id="chapter"></span><span id="step"></span></div>
+          <h1 id="headline">WebPilot 项目导览</h1>
+          <p id="copy">请用启用 JavaScript 的本机浏览器打开此页。</p>
+          <div id="details"></div>
+          <div class="source"><span id="byline"></span><a id="full" href="demos/color.html">完整回放 ↗</a></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="back" type="button" title="上一片段" aria-label="上一片段"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14M18 5 8 12l10 7Z"/></svg></button>
+        <button id="toggle" type="button" title="播放" aria-label="播放"></button>
+        <button id="next" type="button" title="下一片段" aria-label="下一片段"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14M6 5l10 7-10 7Z"/></svg></button>
+        <span id="current">0:00</span>
+        <div class="slider"><div id="ticks"></div>
+          <input id="seek" type="range" min="0" max="80" value="0" step=".1" aria-label="播放进度">
+        </div>
+        <span id="length">1:20</span>
+        <label class="speed"><select id="speed" aria-label="播放速度">
+          <option value=".75">0.75×</option><option value="1" selected>1.0×</option>
+          <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option>
+        </select></label>
+        <button type="button" id="expand" title="全屏观看" aria-label="全屏观看"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+      <div class="record-bar"><i id="fill"></i></div>
+    </main>
+    <footer>
+      <span>真实任务节选 · 时间已压缩 · 商城数据为虚构</span>
+      <span class="shortcuts">空格键播放或暂停　← → 切换片段</span>
+      <a href="reliability.html">可靠性实验 <span aria-hidden="true">↗</span></a>
+      <a href="targets.html">控件定位实验 <span aria-hidden="true">↗</span></a>
+      <a href="gallery.html">全部回放 <span aria-hidden="true">↗</span></a>
+      <a href="brief.html">项目简介 <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+  <script type="application/json" id="records">{{DATA}}</script>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

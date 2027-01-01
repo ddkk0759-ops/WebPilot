@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src '/*SCRIPT_HASH*/'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>可靠性实验 · WebPilot</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<a href="#main" class="skip">跳到实验内容</a>
+<header>
+  <div class="wrap mast">
+    <a class="logo" href="#writes" aria-label="WebPilot 可靠性实验首页"><!--MARK-->WebPilot</a>
+    <span class="edition">可靠性实验</span>
+    <div class="links">
+      <a href="index.html">项目导览</a>
+      <a href="report.html">历史评测</a>
+    </div>
+  </div>
+  <nav class="wrap" aria-label="实验主题"></nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <noscript>请在支持 JavaScript 的浏览器中打开此本地文件。实验不需要网络连接。</noscript>
+</main>
+<dialog class="viewer" aria-labelledby="frame-caption">
+  <div class="viewer-bar">
+    <strong id="frame-caption" aria-live="polite"></strong>
+    <div class="viewer-controls">
+      <button type="button" data-frame="previous" aria-label="上一张">←</button>
+      <button type="button" data-frame="next" aria-label="下一张">→</button>
+      <button type="button" data-frame="zoom" aria-pressed="false">放大</button>
+      <button type="button" data-frame="close" autofocus>关闭</button>
+    </div>
+  </div>
+  <div class="viewer-canvas" tabindex="0" role="region" aria-label="现场截图，可滚动查看"><div></div></div>
+</dialog>
+<div class="sr" role="status" aria-live="polite" id="update"></div>
+<footer class="wrap">
+  <div><b>WebPilot</b> · 2026 年 12 月至 2027 年 1 月 · 本地实验</div>
+  <a href="reliability.md">实验方法与复现命令</a>
+  <a href="#top" id="up">回到顶部 ↑</a>
+</footer>
+<script id="evidence" type="application/json"><!--PAYLOAD--></script>
+<script>/*APP*/</script>
+</body>
+</html>

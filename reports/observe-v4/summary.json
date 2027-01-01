@@ -1,0 +1,106 @@
+{
+  "runner_sha256": "0512d578d54f34b467228907576a4ce63e885ea9776c89bd7e2f794f1fc31872",
+  "candidate": "10ba566a591f9f89c1ee106a57ddc28a0b49658f5ec58e85c9e6156dd9583544",
+  "baseline": "ecf0039c349634529934e29ac53a2ac24ce4bdeb735d84fa1ea1b8345e00222d",
+  "browser": "161.0.8219.4",
+  "rounds": 4,
+  "warmups": 3,
+  "rows": {
+    "form": {
+      "v3": {
+        "count": 48,
+        "controls": 12,
+        "targets": 0,
+        "median_ms": 8.87,
+        "p95_ms": 14.81
+      },
+      "candidate": {
+        "count": 48,
+        "controls": 12,
+        "targets": 0,
+        "median_ms": 7.92,
+        "p95_ms": 14.2
+      }
+    },
+    "cards": {
+      "v3": {
+        "count": 48,
+        "controls": 18,
+        "targets": 0,
+        "median_ms": 13.95,
+        "p95_ms": 25.07
+      },
+      "candidate": {
+        "count": 48,
+        "controls": 18,
+        "targets": 0,
+        "median_ms": 15.4,
+        "p95_ms": 22.08
+      }
+    },
+    "long": {
+      "v3": {
+        "count": 48,
+        "controls": 180,
+        "targets": 0,
+        "median_ms": 125.77,
+        "p95_ms": 213.07
+      },
+      "candidate": {
+        "count": 48,
+        "controls": 180,
+        "targets": 0,
+        "median_ms": 139.04,
+        "p95_ms": 166.07
+      }
+    },
+    "article": {
+      "v3": {
+        "count": 48,
+        "controls": 1,
+        "targets": 0,
+        "median_ms": 53.51,
+        "p95_ms": 65.87
+      },
+      "candidate": {
+        "count": 48,
+        "controls": 1,
+        "targets": 0,
+        "median_ms": 64.07,
+        "p95_ms": 82.46
+      }
+    },
+    "pointers": {
+      "v3": {
+        "count": 48,
+        "controls": 0,
+        "targets": 0,
+        "median_ms": 4.51,
+        "p95_ms": 5.46
+      },
+      "candidate": {
+        "count": 48,
+        "controls": 1,
+        "targets": 1,
+        "median_ms": 19.58,
+        "p95_ms": 48.32
+      }
+    },
+    "plain": {
+      "v3": {
+        "count": 48,
+        "controls": 1,
+        "targets": 0,
+        "median_ms": 3.53,
+        "p95_ms": 5.32
+      },
+      "candidate": {
+        "count": 48,
+        "controls": 2,
+        "targets": 1,
+        "median_ms": 7.2,
+        "p95_ms": 11.0
+      }
+    }
+  }
+}

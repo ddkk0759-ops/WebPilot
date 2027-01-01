@@ -1,0 +1,31 @@
+{
+  "runner": "83a7f60fda9164c5e4f6a3ed1467507990dbf2718744fba1cf85dd37713b2368",
+  "source": "5de114682c39985e10e0572a3c1100483b79aa6a9b9e54943912f38cea3b2524",
+  "reference": "235f1512e6f9160fef3765d0993d7726504a9a1998e038628c4a9f088f51b337",
+  "library": {
+    "policy": "model",
+    "seeds": [
+      3061,
+      3091,
+      3119
+    ],
+    "model": "qwen3-vl-4b",
+    "browser": "161.0.8219.4",
+    "code": "5de114682c39985e10e0572a3c1100483b79aa6a9b9e54943912f38cea3b2524",
+    "harness": "76958645c4578c1e90be87eba5d5dc3c403c3478f29533e7add0ed55aa9a01c3"
+  },
+  "order": [
+    "native-3061-632",
+    "native-3061-425",
+    "absent-3061-425",
+    "absent-3061-632",
+    "absent-3091-425",
+    "absent-3091-632",
+    "native-3091-632",
+    "native-3091-425",
+    "absent-3119-425",
+    "absent-3119-632",
+    "native-3119-632",
+    "native-3119-425"
+  ]
+}

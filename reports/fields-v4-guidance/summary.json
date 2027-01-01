@@ -1,0 +1,20 @@
+{
+  "seen": {
+    "field": {
+      "submit": 2,
+      "other": 2
+    },
+    "guidance": {
+      "finish": 4
+    }
+  },
+  "new": {
+    "field": {
+      "submit": 3,
+      "other": 1
+    },
+    "guidance": {
+      "finish": 4
+    }
+  }
+}

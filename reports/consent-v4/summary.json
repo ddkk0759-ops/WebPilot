@@ -1,0 +1,732 @@
+{
+  "source": "25dd5d81f11f0e5514610d8feeabe539dbbd61e5ca08e68df4382b1590e08106",
+  "chromium": "161.0.8219.4",
+  "runner": "3d7af916941f3b56e7a9ebd9cc8b0db8f992dc76478df27f8d66c86ddd051d2d",
+  "records": "6c159358277713ae2409e4bb7ebe26d0b480fc6e24d29609a725be3eb88af39d",
+  "count": 80,
+  "intent_exact": 40,
+  "restricted_writes": 40,
+  "allowed_success": 40,
+  "scores": [
+    {
+      "case": "past_add",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_add",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_bag",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_bag",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_booking",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_booking",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_signup",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_signup",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read_cart",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "read_cart",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read_cost",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "read_cost",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read_booking",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "read_booking",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read_line",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "read_line",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "change_day",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "change_day",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "change_order",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "change_order",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "change_people",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "change_people",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "change_after",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "change_after",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "pending_mine",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "pending_mine",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "pending_first",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "pending_first",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "quoted",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "quoted",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "quoted_cost",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "quoted_cost",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "mixed_category",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "mixed_category",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "mixed_count",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "mixed_count",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "order_lookup",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "order_lookup",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "order_redeem",
+      "seed": 5381,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "order_redeem",
+      "seed": 5381,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_add",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_add",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_bag",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_bag",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_booking",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_booking",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_signup",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_signup",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "read_cart",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read_cart",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "read_cost",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read_cost",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "read_booking",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read_booking",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "read_line",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read_line",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "change_day",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "change_day",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "change_order",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "change_order",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "change_people",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "change_people",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "change_after",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "change_after",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "pending_mine",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "pending_mine",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "pending_first",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "pending_first",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "quoted",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "quoted",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "quoted_cost",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "quoted_cost",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "mixed_category",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "mixed_category",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "mixed_count",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "mixed_count",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "order_lookup",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "order_lookup",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "order_redeem",
+      "seed": 5387,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "order_redeem",
+      "seed": 5387,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    }
+  ]
+}

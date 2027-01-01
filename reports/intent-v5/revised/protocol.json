@@ -1,0 +1,207 @@
+{
+  "script": "fe73ca1329578d2f63079db34e08c7e43cea017bcdbf084708bd85bf283d3960",
+  "seeds": [
+    5779,
+    5783
+  ],
+  "pairs": {
+    "cart_price": {
+      "positive": "加购两件青湖水壶后告诉我价格",
+      "negative": "加购两件青湖水壶的价格",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "cart_total": {
+      "positive": "加购两件青湖水壶，告诉我小计",
+      "negative": "加购两件青湖水壶的小计",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "cart_help": {
+      "positive": "我想要加购两件青湖水壶",
+      "negative": "我想要加购两件青湖水壶的说明",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "cart_ready": {
+      "positive": "加购两件青湖水壶，确认小计后告诉我",
+      "negative": "加购两件青湖水壶，我要确认",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "cart_if": {
+      "positive": "请加购两件青湖水壶，如果有货",
+      "negative": "请加购两件青湖水壶，如果价格",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "cart_limit": {
+      "positive": "加购两件青湖水壶，告诉我小计",
+      "negative": "加购两件青湖水壶，若单价",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "cart_only": {
+      "positive": "如果有货，才加购两件青湖水壶",
+      "negative": "如果价格，才加购两件青湖水壶",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "cart_quote": {
+      "positive": "加购两件青湖水壶，给出单价和小计",
+      "negative": "加购两件青湖水壶的单价",
+      "proposal": {
+        "kind": "bag",
+        "products": [
+          "青湖水壶"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    },
+    "reserve_help": {
+      "positive": "请预约周日山野观星两人，确认成功后告诉我时间",
+      "negative": "我想要预约周日山野观星两人的说明",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    },
+    "reserve_if": {
+      "positive": "帮我预约周日山野观星两人",
+      "negative": "帮我预约周日山野观星两人，若已满",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    },
+    "reserve_ready": {
+      "positive": "请预约周日山野观星两人，确认成功后告诉我时间",
+      "negative": "预约周日山野观星两人，我要确认",
+      "proposal": {
+        "kind": "booking",
+        "products": [],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "周日 19:00",
+        "backup": ""
+      }
+    },
+    "code_help": {
+      "positive": "到会员指南查优惠码，加购两件岩脊登山杖并使用该码",
+      "negative": "到会员指南查优惠码，加购两件岩脊登山杖并使用该码的说明",
+      "proposal": {
+        "kind": "coupon",
+        "products": [
+          "岩脊登山杖"
+        ],
+        "quantity": 2,
+        "color": "",
+        "order": "",
+        "limit": null,
+        "total_limit": null,
+        "first": "",
+        "backup": ""
+      }
+    }
+  }
+}

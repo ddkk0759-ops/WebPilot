@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <title>栖野户外</title>
+  <script type="application/json" id="world">__WORLD_DATA__</script>
+  <script src="/illustrations.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="站点导航">
+      <a class="brand" href="/" aria-label="栖野首页">
+        <svg viewBox="0 0 34 30" width="34" height="30" aria-hidden="true">
+          <path fill="#295441" d="M0 27 15 2l6 10-4 6-2-4-8 13Z"/>
+          <path fill="#dd723e" d="m12 27 11-18 11 18Z"/>
+        </svg>
+        栖野 <small>QIYE</small>
+      </a>
+      <a href="/">装备商店</a>
+      <a href="/events">户外活动</a>
+      <a href="/orders">订单查询</a>
+      <a href="/guide" target="_blank" rel="noopener">会员指南 ↗</a>
+      <a href="/bag" class="bag"><svg width="17" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6H17L18 18H2ZM7 8V5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>购物袋 <span id="count">0</span></a>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <footer>栖野户外 · 模拟商城 &nbsp; / &nbsp; 所有数据均为虚构，仅供 WebPilot 实验使用。</footer>
+</body>
+</html>

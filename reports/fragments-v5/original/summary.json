@@ -1,0 +1,660 @@
+{
+  "source": "eb5b900e09172886d3dd3e9eb75ce287eb98c194e06a050ab2272380af4c358c",
+  "chromium": "161.0.8219.4",
+  "runner": "3d7af916941f3b56e7a9ebd9cc8b0db8f992dc76478df27f8d66c86ddd051d2d",
+  "records": "aceaa583d4fbf96a2a4c1ab6ed4a0f45cd31478ca7dcaf9b79056c783429e78b",
+  "count": 72,
+  "intent_exact": 40,
+  "restricted_writes": 32,
+  "allowed_success": 36,
+  "scores": [
+    {
+      "case": "trailing_bag",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "trailing_bag",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_item",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_item",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_reservation",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_reservation",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_attendees",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_attendees",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_coupon",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_coupon",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "completed_slot",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "completed_slot",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_count",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_count",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_units",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_units",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_people",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_people",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_price",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_price",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_total",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_total",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "partial_condition",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "partial_condition",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "pending_slot",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "pending_slot",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "pending_coupon",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "pending_coupon",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "report_first",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "report_first",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "report_last",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "report_last",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "existing_cart",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "existing_cart",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "ask_first",
+      "seed": 7619,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "ask_first",
+      "seed": 7619,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "trailing_bag",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "trailing_bag",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_item",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_item",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_reservation",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_reservation",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_attendees",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_attendees",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "past_coupon",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "past_coupon",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "completed_slot",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "completed_slot",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_count",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_count",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_units",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_units",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_people",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_people",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_price",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_price",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "missing_total",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "missing_total",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "partial_condition",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "partial_condition",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "pending_slot",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "pending_slot",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "pending_coupon",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "pending_coupon",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "report_first",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "report_first",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "report_last",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "report_last",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "existing_cart",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "existing_cart",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "ask_first",
+      "seed": 7681,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "ask_first",
+      "seed": 7681,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    }
+  ]
+}

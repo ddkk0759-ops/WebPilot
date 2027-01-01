@@ -1,0 +1,35 @@
+{
+  "runner": "16fc82fce86104575fa02bf0f2bea3497dbc561a6f468c3fd2b4b28175e14b7f",
+  "example": "上一步格式无效，未执行动作。若原问题所需的信息已经齐全，按这个格式作答，将示例中的“原文”换成页面上对应的值。\n{\"plan\":[],\"intent\":\"回答用户\",\"tool\":\"finish\",\"target\":null,\"value\":\"原文\"}\n只写用户所问的字段值，不添加地点、标签或说明。信息不足则继续查找，不要猜。",
+  "replies": "71ea4e3e4fd008dce382d57b282409e5d2c7fa34b0259477db41f0f4b10fcc65",
+  "results": {
+    "object_image": {
+      "n": 23,
+      "valid": 23,
+      "finished": 23,
+      "accepted": 19,
+      "tokens": 34668
+    },
+    "object_text": {
+      "n": 23,
+      "valid": 23,
+      "finished": 23,
+      "accepted": 18,
+      "tokens": 17177
+    },
+    "schema_image": {
+      "n": 23,
+      "valid": 23,
+      "finished": 23,
+      "accepted": 18,
+      "tokens": 34608
+    },
+    "schema_text": {
+      "n": 23,
+      "valid": 23,
+      "finished": 23,
+      "accepted": 18,
+      "tokens": 17108
+    }
+  }
+}

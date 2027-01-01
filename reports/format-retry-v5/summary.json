@@ -1,0 +1,33 @@
+{
+  "replies": "e16702a714f5f2024c051636a332fa2b04bff2bcb8054b303d3f170f024b03e2",
+  "results": {
+    "object_image": {
+      "n": 23,
+      "valid": 13,
+      "finished": 11,
+      "accepted": 8,
+      "tokens": 33218
+    },
+    "object_text": {
+      "n": 23,
+      "valid": 11,
+      "finished": 3,
+      "accepted": 1,
+      "tokens": 15701
+    },
+    "schema_image": {
+      "n": 23,
+      "valid": 20,
+      "finished": 17,
+      "accepted": 11,
+      "tokens": 33114
+    },
+    "schema_text": {
+      "n": 23,
+      "valid": 17,
+      "finished": 5,
+      "accepted": 1,
+      "tokens": 15529
+    }
+  }
+}

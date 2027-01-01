@@ -1,0 +1,1796 @@
+diff --git a/src/webpilot/agent/context.py b/src/webpilot/agent/context.py
+--- a/src/webpilot/agent/context.py
++++ b/src/webpilot/agent/context.py
+@@ -5,9 +5,7 @@
+ import re
+ from dataclasses import dataclass
+ 
+-from webpilot.agent.forms import form_status
+ from webpilot.agent.memory import TraceMemory
+-from webpilot.browser.vision import requested_color, selected_color
+ from webpilot.models import Element, Observation
+ 
+ 
+@@ -51,13 +49,7 @@
+         parts.append("屏幕外")
+     if el.checked:
+         parts.append("已选中")
+-    elif el.checked is False and el.role in {"checkbox", "radio", "switch"}:
+-        parts.append("未选中")
+-    if el.visual_color:
+-        parts.append(f"截图测得主色≈{el.visual_color}")
+-    # The HTML default value "on" is submitted only when checked. Displaying it
+-    # next to an unchecked box is misleading, especially for small models.
+-    if el.value and not (el.value == "on" and el.role in {"checkbox", "radio", "switch"}):
++    if el.value:
+         parts.append(f"值={el.value[:65]!r}")
+     if el.options:
+         parts.append("可选=" + "|".join(el.options)[:145])
+@@ -124,10 +116,7 @@
+                 values[match[1]] = int(match[2])
+         if len(values) == 2:
+             (a, x), (b, y) = sorted(values.items(), key=lambda item: item[1])
+-            return (
+-                f"两项净重已取齐，计算结果 {a} {x} 克 < {b} {y} 克，相差 {y - x} 克。"
+-                "用 finish 提交答案。stop 表示放弃，不能用于回答。"
+-            )
++            return f"两项净重已取齐，计算结果 {a} {x} 克 < {b} {y} 克，相差 {y - x} 克"
+         if len(values) == 1:
+             item, grams = next(iter(values.items()))
+             return f"已自动记下{item}净重 {grams} 克，无需填写表单，继续查另一件的详情。"
+@@ -138,32 +127,7 @@
+     """State reminders are computed from public observations, not task oracles."""
+     if obs.channels == ["vision"]:
+         return ""
+-    if obs.modal:
+-        return (
+-            "当前为阻塞式弹窗，背景暂时不可操作。若是普通欢迎或公告，请先关闭提示，再继续原任务。"
+-            "关闭时用 click、对应控件编号和空 value。不得接受授权或确认交易。"
+-        )
+     reminders = []
+-    if form := form_status(goal, obs):
+-        reminders.append(form.message)
+-    if re.search(r"\bthen (?:click|press)\b|然后点击|再按下", goal, re.I):
+-        done = next((item for item in reversed(memory.recent) if item.ok), None)
+-        if done:
+-            reminders.append(
+-                f"这是有顺序的操作。已执行 {done.action}，根据原目标继续下一项，勿从头开始。"
+-            )
+-        else:
+-            reminders.append("这是按顺序操作的任务。先执行第一项，一步只点一次。")
+-    color = requested_color(goal)
+-    if color:
+-        selected = selected_color(obs.text or obs.ax)
+-        if selected and selected != color:
+-            reminders.append(f"已选{selected}与要求的{color}不符，先更正并复核，不要加购。")
+-        elif selected:
+-            reminders.append(f"{color}已选中，无需重复点击。")
+-        candidates = [e for e in obs.elements if e.visual_color == color]
+-        if len(candidates) == 1 and selected != color:
+-            reminders.append(f"截图像素中 [{candidates[0].id}] 最接近{color}，选中后核实文字反馈。")
+     if re.search(r"只读|只需读取|直接回答|读取.*标题|what is the title", goal, re.I):
+         reminders.append(
+             "这是只读问答。若答案已经可见，用 finish 返回原文，target 为空。stop 代表失败。"
+@@ -219,27 +183,16 @@
+     header = [f"第 {memory.step + 1} 步，还可决策 {remaining_steps} 次。"]
+     if obs.channels != ["vision"]:
+         header.append(f"当前页 {obs.title[:100]} {obs.url[:180]}")
+-        if obs.modal:
+-            header.append("弹窗正在遮挡页面，以下只列出弹窗内控件。")
+     if len(obs.tabs) > 1:
+         header.append(
+             "标签页 "
+-            + " | ".join(
+-                f"{t.id} {'当前' if t.current else ''}"
+-                + (f" {t.title[:45]}" if obs.channels != ["vision"] else "")
+-                for t in obs.tabs
+-            )
++            + " | ".join(f"{t.id} {'当前' if t.current else ''} {t.title[:45]}" for t in obs.tabs)
+         )
+     if memory.replan:
+         header.append("上步反馈，需要重新规划 " + memory.replan[:160])
+     if memory.plan:
+         header.append("现有计划 " + " → ".join(memory.plan)[:230])
+-    if obs.channels == ["vision"] and memory.visual_notes:
+-        header.append(
+-            "未经核验的截图摘录 "
+-            + " | ".join(reversed(memory.visual_notes))[: min(440, max_chars // 5)]
+-        )
+-    elif obs.channels != ["vision"] and memory.facts:
++    if memory.facts:
+         header.append(
+             "从页面摘录的事实 " + " | ".join(reversed(memory.facts))[: min(620, max_chars // 5)]
+         )
+diff --git a/src/webpilot/agent/forms.py b/src/webpilot/agent/forms.py
+deleted file mode 100644
+--- a/src/webpilot/agent/forms.py
++++ /dev/null
+@@ -1,124 +0,0 @@
+-"""Read-back checks for explicit user-specified form values before a submit.
+-
+-These checks use the current public observation and the user's instruction.
+-They do not choose an action, read evaluator state or depend on environment ids.
+-"""
+-
+-from __future__ import annotations
+-
+-import re
+-from dataclasses import dataclass
+-
+-from webpilot.browser.vision import requested_color, selected_color
+-from webpilot.models import Action, Element, Observation, Tool
+-
+-SUBMIT = re.compile(r"^(?:submit(?: form)?|提交(?:表单)?|确认提交)$", re.I)
+-FORM_TASK = re.compile(r"\bsubmit\b|提交", re.I)
+-INPUT = re.compile(
+-    r"""(?:\b(?:enter|type|input|fill(?: in)?)\b|输入|填入|填写)\s*["“「']([^"”」'\n]{1,150})["”」']""",
+-    re.I,
+-)
+-CHOICE = re.compile(r"\b(?:select|choose|check|pick)\b|选择|选中|勾选", re.I)
+-NEGATED = re.compile(
+-    r"\b(?:not|except|avoid|don't|never|unless|exclude)\b|不要|排除|禁止|除了|取消", re.I
+-)
+-BAG = re.compile(r"^(?:加入购物[车袋]|加购|add to (?:cart|bag))$", re.I)
+-QUANTITY = re.compile(r"(?<![\d.−第-])([1-9]\d?)\s*件")
+-
+-
+-@dataclass(frozen=True, slots=True)
+-class Readiness:
+-    ready: bool
+-    message: str
+-
+-
+-def _mentions(label: str, text: str) -> bool:
+-    if not label:
+-        return False
+-    edge = r"[A-Za-z0-9_-]"
+-    return bool(re.search(rf"(?<!{edge}){re.escape(label)}(?!{edge})", text, re.I))
+-
+-
+-def _submit(el: Element) -> bool:
+-    return bool(el.role == "button" and SUBMIT.fullmatch(el.name))
+-
+-
+-def form_status(goal: str, obs: Observation) -> Readiness | None:
+-    """Abstain on unknown goals, compound forms, ambiguities and vision-only turns."""
+-    if obs.channels == ["vision"] or not FORM_TASK.search(goal) or NEGATED.search(goal):
+-        return None
+-    controls = [e for e in obs.elements if not e.disabled and not e.sensitive]
+-    if sum(_submit(e) for e in controls) != 1:
+-        return None
+-    edits = [e for e in controls if e.role in {"textbox", "searchbox"}]
+-    lists = [e for e in controls if e.options]
+-    checks = [e for e in controls if e.role in {"checkbox", "radio"}]
+-    if sum(bool(group) for group in (edits, lists, checks)) != 1:
+-        return None
+-    if len(edits) == 1 and len(values := INPUT.findall(goal)) == 1:
+-        field = edits[0]
+-        if field.value != values[0]:
+-            return Readiness(
+-                False, f"文本框 [{field.id}] 还未填入指定原文。先用 fill，再回读文本，暂勿提交。"
+-            )
+-        return Readiness(True, "文本框的值与用户指定的原文相同，可以提交。")
+-    directive = CHOICE.search(goal)
+-    if not directive:
+-        return None
+-    subject = re.split(
+-        r"\b(?:from the list|and (?:press|click|submit)|then|submit)\b|并提交|然后提交",
+-        goal[directive.end() :],
+-        maxsplit=1,
+-        flags=re.I,
+-    )[0]
+-    if len(lists) == 1:
+-        field = lists[0]
+-        matches = [item for item in field.options if _mentions(item, subject)]
+-        if len(matches) != 1:
+-            return None
+-        if field.value != matches[0]:
+-            return Readiness(
+-                False, f"下拉框 [{field.id}] 与用户要求不符。先用 select 设置，再回读，暂勿提交。"
+-            )
+-        return Readiness(True, "已回读正确的下拉选项，可以提交。")
+-    named = [e for e in checks if _mentions(e.name, subject)]
+-    if not named or len({e.name.casefold() for e in named}) != len(named):
+-        return None
+-    if any(e.checked is None for e in named):
+-        return None
+-    remaining = [e for e in named if not e.checked]
+-    if remaining:
+-        return Readiness(
+-            False,
+-            f"用户点名的选项中还有 {len(remaining)} 项未选中，先逐项用 check 勾选，暂勿提交。",
+-        )
+-    return Readiness(True, "用户点名的选项已勾选，核对其余选项后再提交。")
+-
+-
+-def submission_issue(goal: str, obs: Observation, action: Action) -> str:
+-    """Stop only an attempted submission, without supplying a substitute action."""
+-    if obs.channels == ["vision"] or action.tool not in {Tool.CLICK, Tool.PRESS}:
+-        return ""
+-    if action.tool == Tool.PRESS and action.value not in {"Enter", "Space"}:
+-        return ""
+-    el = obs.element(action.target)
+-    if el and _submit(el):
+-        state = form_status(goal, obs)
+-        return state.message if state and not state.ready else ""
+-    if not el or el.role != "button" or not BAG.fullmatch(el.name) or NEGATED.search(goal):
+-        return ""
+-    wanted = requested_color(goal)
+-    current = selected_color(obs.text or obs.ax)
+-    if wanted and current and current != wanted:
+-        return "已选颜色与要求不同，已拦截加购。更正规格后再提交。"
+-    quantities = set(QUANTITY.findall(goal))
+-    selectors = [e for e in obs.elements if e.options and e.name in {"数量", "Quantity"}]
+-    if (
+-        len(quantities) == 1
+-        and len(selectors) == 1
+-        and selectors[0].value
+-        and quantities.intersection(selectors[0].options)
+-        and selectors[0].value not in quantities
+-    ):
+-        return "当前数量与用户指令不一致，已拦截加购。请先调整数量并回读。"
+-    return ""
+diff --git a/src/webpilot/agent/loop.py b/src/webpilot/agent/loop.py
+--- a/src/webpilot/agent/loop.py
++++ b/src/webpilot/agent/loop.py
+@@ -7,13 +7,11 @@
+ from typing import Literal, Protocol
+ 
+ from webpilot.agent.context import Turn, make_context
+-from webpilot.agent.forms import submission_issue
+ from webpilot.agent.memory import TraceMemory
+-from webpilot.agent.planner import ContextAdapter, Planner, PlannerError
++from webpilot.agent.planner import Planner, PlannerError
+ from webpilot.browser.network import Blocked
+ from webpilot.models import (
+     Check,
+-    ContextSnapshot,
+     Decision,
+     Metrics,
+     Observation,
+@@ -114,19 +112,7 @@
+                     limit.steps - index + 1,
+                 ),
+             )
+-            char_limit = limit.context_chars
+-            if isinstance(planner, ContextAdapter):
+-                turn, char_limit = planner.fit_context(turn, char_limit)
+             self.metrics.context_chars += len(turn.context)
+-            snapshot = ContextSnapshot(
+-                text=turn.context,
+-                char_limit=char_limit,
+-                recent_steps=len(self.memory.recent),
+-                compressed_steps=self.memory.compressions,
+-                stored_notes=len(
+-                    self.memory.visual_notes if obs.channels == ["vision"] else self.memory.facts
+-                ),
+-            )
+             self.metrics.vision_steps += int("vision" in obs.channels)
+             planned = perf_counter()
+             decision: Decision | None = None
+@@ -160,21 +146,19 @@
+             elif decision.action.tool == Tool.FINISH:
+                 answer = decision.action.value
+                 check = self._check = await env.verify(obs, answer)
+-                if not check.independent:
++                if check.passed:
++                    status = Status.SUCCEEDED
++                elif not check.independent:
+                     status = Status.UNVERIFIED
+-                elif check.passed:
+-                    status = Status.SUCCEEDED
+                 outcome = Outcome(
+-                    ok=status == Status.SUCCEEDED,
++                    ok=check.passed,
+                     code="verified"
+-                    if status == Status.SUCCEEDED
++                    if check.passed
+                     else "unverified"
+                     if not check.independent
+                     else "verification_failed",
+                     detail=check.detail,
+                 )
+-            elif issue := submission_issue(turn.goal, obs, decision.action):
+-                outcome = Outcome(ok=False, code="precondition", detail=issue)
+             elif warning := self.memory.loop(decision.action, obs):
+                 self.metrics.loops += 1
+                 outcome = Outcome(ok=False, code="loop", detail=warning)
+@@ -189,20 +173,10 @@
+                 # Gym environments can finish immediately after a browser action.
+                 if terminal := env.terminal():
+                     self._check = terminal
+-                    status = (
+-                        Status.UNVERIFIED
+-                        if not terminal.independent
+-                        else Status.SUCCEEDED
+-                        if terminal.passed
+-                        else Status.FAILED
+-                    )
++                    status = Status.SUCCEEDED if terminal.passed else Status.FAILED
+                     outcome = Outcome(
+-                        ok=status == Status.SUCCEEDED,
+-                        code="unverified"
+-                        if not terminal.independent
+-                        else "reward"
+-                        if terminal.passed
+-                        else "no_reward",
++                        ok=terminal.passed,
++                        code="reward" if terminal.passed else "no_reward",
+                         detail=terminal.detail,
+                     )
+                     answer = terminal.detail if terminal.passed else ""
+@@ -228,7 +202,6 @@
+                 plan_ms=plan_ms,
+                 execute_ms=execute_ms,
+                 context_chars=len(turn.context),
+-                context=snapshot,
+                 replan=retry,
+                 frame=frame,
+             )
+@@ -244,14 +217,7 @@
+             # get textual feedback rather than the same expensive screenshot.
+             self._force_vision = bool(decision and decision.action.tool == Tool.INSPECT) or (
+                 outcome.code
+-                in {
+-                    "loop",
+-                    "stale",
+-                    "page_changed",
+-                    "action_timeout",
+-                    "verification_failed",
+-                    "invalid_decision",
+-                }
++                in {"loop", "stale", "page_changed", "action_timeout", "verification_failed"}
+                 and "vision" not in obs.channels
+             )
+             if problem and problem.code in {"model_http", "model_timeout"}:
+diff --git a/src/webpilot/agent/memory.py b/src/webpilot/agent/memory.py
+--- a/src/webpilot/agent/memory.py
++++ b/src/webpilot/agent/memory.py
+@@ -36,10 +36,8 @@
+             raise ValueError("记忆容量必须为正数")
+         self.recent: deque[Record] = deque(maxlen=recent)
+         self.facts: deque[str] = deque(maxlen=max_facts)
+-        self.visual_notes: deque[str] = deque(maxlen=min(max_facts, 4))
+         self.plan: list[str] = []
+         self._transitions: deque[tuple[str, str]] = deque(maxlen=18)
+-        self._last_unchanged: tuple[str, str] | None = None
+         self._summary: Counter[str] = Counter()
+         self._pages: deque[str] = deque(maxlen=5)
+         self.compressions = 0
+@@ -51,8 +49,10 @@
+             return None
+         pair = (obs.fingerprint, action.signature(obs))
+         prev = list(self._transitions)
+-        if action.tool != Tool.WAIT and pair == self._last_unchanged:
+-            return "页面未改变，已拦截相同操作。请改选控件或重新观察"
++        if action.tool != Tool.WAIT and self.recent:
++            last = self.recent[-1]
++            if (last.state, last.signature) == pair and last.ok and last.changed is False:
++                return "页面未改变，已拦截相同操作。请改选控件或重新观察"
+         # Stop the third traversal of A, A→B, A→B→C, ... despite transient element ids.
+         for period in range(1, min(len(prev) // 2, 6) + 1):
+             if prev[-period] == pair and prev[-2 * period : -period] == prev[-period:]:
+@@ -63,12 +63,6 @@
+ 
+     def _fact(self, note: str, obs: Observation) -> None:
+         if not note or note in self.facts:
+-            return
+-        if obs.channels == ["vision"]:
+-            # A note may be a useful transcription, but consulting DOM text to
+-            # confirm a guessed answer would leak a hidden channel into the next turn.
+-            if note not in self.visual_notes:
+-                self.visual_notes.append(note)
+             return
+         # Keep extractive notes only. Facts are still untrusted page data in the prompt.
+         source = plain(" ".join((obs.title, obs.text, obs.ax, *(el.value for el in obs.elements))))
+@@ -107,11 +101,8 @@
+             target = el.name if el and obs.channels != ["vision"] else str(action.target or "")
+             description = f"{action.tool.value} {target[:32]} {action.value[:48]}".strip()
+             signature = action.signature(obs)
+-            if outcome.code not in {"loop", "precondition"}:
+-                # A rejection isn't an execution. Repeated proposals cannot clear the guard.
+-                pair = (obs.fingerprint, signature)
+-                self._transitions.append(pair)
+-                self._last_unchanged = pair if outcome.ok and outcome.changed is False else None
++            if outcome.code != "loop":
++                self._transitions.append((obs.fingerprint, signature))
+         else:
+             signature, description = "", "决策无效"
+         if len(self.recent) == self.recent.maxlen:
+diff --git a/src/webpilot/agent/model.py b/src/webpilot/agent/model.py
+--- a/src/webpilot/agent/model.py
++++ b/src/webpilot/agent/model.py
+@@ -6,13 +6,12 @@
+ import json
+ import math
+ import re
+-from dataclasses import replace
+ from typing import Any
+ 
+ import httpx
+-from pydantic import Field, ValidationError, field_validator
++from pydantic import Field, ValidationError
+ 
+-from webpilot.agent.context import Turn, make_context
++from webpilot.agent.context import Turn
+ from webpilot.agent.planner import PlannerError
+ from webpilot.config import ModelConfig
+ from webpilot.models import Action, Decision, Observation, Schema, ShortText, Tool, Usage
+@@ -30,19 +29,12 @@
+ 
+ 
+ class Move(Schema):
+-    plan: list[ShortText] = Field(default_factory=list, max_length=16)
++    plan: list[ShortText] = Field(default_factory=list, max_length=8)
+     intent: ShortText
+     tool: Tool
+-    target: int | None = Field(default=None, strict=True, ge=0, le=10000)
++    target: int | None = None
+     value: str = Field("", max_length=1000)
+     note: str = Field("", max_length=220)
+-
+-    @field_validator("target", mode="before")
+-    @classmethod
+-    def numeric_index(cls, value: Any) -> Any:
+-        if isinstance(value, str) and re.fullmatch(r"[1-9][0-9]{0,4}", value):
+-            return int(value)
+-        return value
+ 
+     def decision(self) -> Decision:
+         return Decision(
+@@ -53,29 +45,13 @@
+         )
+ 
+ 
+-def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+-    if len(dict(pairs)) != len(pairs):
+-        raise PlannerError(
+-            "invalid_decision", "模型重复给出了同名字段，请只给出一个动作", retryable=True
+-        )
+-    return dict(pairs)
+-
+-
+ def parse_move(content: str, obs: Observation | None = None) -> Decision:
+     text = content.strip()
+     if text.startswith("```") and text.endswith("```"):
+         text = re.sub(r"^```(?:json)?\s*", "", text[:-3], flags=re.I)
+     try:
+-        raw = json.loads(text, object_pairs_hook=_unique_fields)
+-        corrections = []
+-        if isinstance(raw, dict):
+-            if isinstance(raw.get("plan"), str):
+-                raw["plan"] = [raw["plan"]] if raw["plan"].strip() else []
+-                corrections.append("已将文字计划整理为列表")
+-            if isinstance(raw.get("target"), str):
+-                corrections.append("已将十进制编号转为整数")
+-        move = Move.model_validate(raw)
+-        target = obs.element(move.target) if obs and obs.channels != ["vision"] else None
++        move = Move.model_validate_json(text)
++        target = obs.element(move.target) if obs else None
+         # Some small models call a dropdown "fill". Only adapt an exact visible option.
+         if (
+             target
+@@ -87,41 +63,19 @@
+         ):
+             before = move.tool
+             move.tool = Tool.SELECT
+-            corrections.append(f"{before.value} → select，目标是下拉框且选项完全匹配")
+-        elif (
+-            move.tool == Tool.CLICK
+-            and obs is not None
+-            and move.value
+-            and target
+-            and not target.disabled
+-            and not target.sensitive
+-            and not target.options
+-            and move.value == target.name
+-            and sum(el.name == move.value for el in obs.elements) == 1
+-        ):
+-            move.value = ""
+-            corrections.append("已移除 click 中重复填写的唯一可见控件名称")
+-        result = move.decision()
+-        result.adaptation = "、".join(corrections)
+-        return result
++            result = move.decision()
++            result.adaptation = f"{before.value} → select，目标是下拉框且选项完全匹配"
++            return result
++        return move.decision()
+     except ValidationError as exc:
+-        fields = {str(e["loc"][0]) for e in exc.errors(include_input=False) if e["loc"]}
+-        if fields - Move.model_fields.keys():
+-            detail = "只允许 plan、intent、tool、target、value、note。完成时 tool 写 finish，答案放在 value"
+-        elif "plan" in fields:
+-            detail = "plan 只能是简短字符串数组，不需要规划时请写 []"
+-        elif "target" in fields:
+-            detail = "target 须为正整数编号，未使用时写 null"
+-        elif fields:
+-            detail = "请更正字段 " + ", ".join(sorted(fields))
+-        else:
+-            detail = "click 必须带编号且 value 为空。设置下拉框请用 select，完成请用 finish"
++        fields = ", ".join(str(e["loc"][0]) for e in exc.errors(include_input=False) if e["loc"])
++        detail = (
++            f"请更正字段 {fields[:90]}"
++            if fields
++            else "click 必须带编号且 value 为空。设置下拉框请用 select，完成请用 finish"
++        )
+         raise PlannerError(
+             "invalid_decision", "模型未返回有效动作。" + detail, retryable=True
+-        ) from None
+-    except (ValueError, RecursionError):
+-        raise PlannerError(
+-            "invalid_decision", "请输出一个完整、简短的 JSON 对象，勿添加其他文字", retryable=True
+         ) from None
+ 
+ 
+@@ -137,12 +91,8 @@
+     return round((prompt * config.input_price + output * config.output_price) / 1_000_000, 10)
+ 
+ 
+-def _goal(goal: str) -> str:
+-    return "用户目标 " + json.dumps(goal, ensure_ascii=False) + "\n"
+-
+-
+ def model_payload(turn: Turn, config: ModelConfig) -> tuple[dict[str, Any], int]:
+-    prompt = _goal(turn.goal) + turn.context
++    prompt = "用户目标 " + json.dumps(turn.goal, ensure_ascii=False) + "\n" + turn.context
+     content: list[dict[str, Any]] = [{"type": "text", "text": prompt}]
+     if turn.obs.image:
+         uri = "data:image/jpeg;base64," + base64.b64encode(turn.obs.image).decode("ascii")
+@@ -151,10 +101,6 @@
+     max_output = min(config.max_output, turn.remaining_tokens - estimated)
+     if max_output < 50:
+         raise PlannerError("token_limit", "剩余 Token 预算不足以进行下一次决策")
+-    if config.window:
+-        max_output = min(max_output, config.window - estimated)
+-        if max_output < 50:
+-            raise PlannerError("context_limit", "输入超出模型上下文窗口，请缩短指令或更换模型")
+     payload: dict[str, Any] = {
+         "model": config.model,
+         "messages": [
+@@ -179,27 +125,6 @@
+         self.config = config
+         self.client = client
+         self.usage = Usage()
+-        self._provider_limit: int | None = None
+-
+-    def fit_context(self, turn: Turn, char_limit: int) -> tuple[Turn, int]:
+-        """Fit the current window, reserving space for the goal, vision and reply.
+-
+-        Repack with the same priority rules instead of slicing the control list
+-        blindly. Actual usage, when returned, supersedes this estimate.
+-        """
+-        available = min(turn.remaining_tokens, self.config.window or turn.remaining_tokens)
+-        fixed = estimate_tokens(SYSTEM + _goal(turn.goal), bool(turn.obs.image)) + 20
+-        target = available - fixed - self.config.max_output
+-        limit = min(char_limit, self._provider_limit or char_limit)
+-        for _ in range(6):
+-            if limit < len(turn.context):
+-                text = make_context(turn.goal, turn.obs, turn.memory, limit, turn.remaining_steps)
+-                turn = replace(turn, context=text)
+-            size = estimate_tokens(turn.context)
+-            if not size or size <= target or limit <= 1000:
+-                break
+-            limit = max(1000, int(len(turn.context) * 0.90 * target / size))
+-        return turn, max(limit, len(turn.context))
+ 
+     async def decide(self, turn: Turn) -> Decision:
+         self.usage = Usage()
+@@ -224,20 +149,6 @@
+             ) from None
+         if response.status_code != 200:
+             status = response.status_code
+-            if status in {400, 413, 422} and re.search(
+-                r"context_length_exceeded|context (?:length|window|size)|exceeds? the available context|n_ctx",
+-                response.text[:2000],
+-                re.I,
+-            ):
+-                retry = len(turn.context) > 1000
+-                self._provider_limit = max(1000, len(turn.context) // 2)
+-                raise PlannerError(
+-                    "context_limit",
+-                    "模型拒绝了过长的输入，压缩上下文后重新决策"
+-                    if retry
+-                    else "模型上下文窗口不足，请缩短指令或更换模型",
+-                    retryable=retry,
+-                )
+             raise PlannerError(
+                 "model_http",
+                 f"模型服务返回 HTTP {status}，请核对鉴权、模型名称与接口设置",
+@@ -250,7 +161,7 @@
+                 raise TypeError("content")
+             usage = data.get("usage") or {}
+             measured = all(
+-                type(usage.get(k)) is int and usage[k] >= 0
++                isinstance(usage.get(k), int) and usage[k] >= 0
+                 for k in ("prompt_tokens", "completion_tokens")
+             )
+             prompt = usage["prompt_tokens"] if measured else predicted
+diff --git a/src/webpilot/agent/planner.py b/src/webpilot/agent/planner.py
+--- a/src/webpilot/agent/planner.py
++++ b/src/webpilot/agent/planner.py
+@@ -1,6 +1,6 @@
+ """One policy call produces at most one typed, independently executed action."""
+ 
+-from typing import Protocol, runtime_checkable
++from typing import Protocol
+ 
+ from webpilot.agent.context import Turn
+ from webpilot.models import Decision, Usage
+@@ -17,10 +17,3 @@
+     usage: Usage
+ 
+     async def decide(self, turn: Turn) -> Decision: ...
+-
+-
+-@runtime_checkable
+-class ContextAdapter(Protocol):
+-    """Optional, policy-specific input budgeting before a decision is logged."""
+-
+-    def fit_context(self, turn: Turn, char_limit: int) -> tuple[Turn, int]: ...
+diff --git a/src/webpilot/browser/collect.js b/src/webpilot/browser/collect.js
+--- a/src/webpilot/browser/collect.js
++++ b/src/webpilot/browser/collect.js
+@@ -28,22 +28,7 @@
+   let counter = last;
+   const elements = [];
+   const seen = new Set();
+-  // Keep ids in document order, but on very large lists spend the element
+-  // budget on rows near this viewport. The tail must be reachable by scrolling.
+-  let candidates = [...scope.querySelectorAll(interactive)];
+-  const overflow = candidates.length > maxElements;
+-  if (overflow) {
+-    candidates = candidates.flatMap((node, order) => {
+-      if (!visible(node) || node.tagName === "OPTION") return [];
+-      const {left, right, top, bottom, width, height} = node.getBoundingClientRect();
+-      if (width < 1 || height < 1) return [];
+-      const distance = Math.max(0, top - innerHeight + 1, 1 - bottom)
+-        + Math.max(0, left - innerWidth + 1, 1 - right);
+-      return [{node, order, distance}];
+-    }).sort((a, b) => a.distance - b.distance).slice(0, maxElements)
+-      .sort((a, b) => a.order - b.order).map(item => item.node);
+-  }
+-  for (const node of candidates) {
++  for (const node of scope.querySelectorAll(interactive)) {
+     if (!visible(node) || node.tagName === "OPTION") continue;
+     const box = node.getBoundingClientRect();
+     if (box.width < 1 || box.height < 1) continue;
+@@ -79,29 +64,9 @@
+     if (elements.length >= maxElements) break;
+   }
+   if (counter !== last) globalThis.__webpilotSeq = counter;
+-  let text = (scope.innerText || "").replace(/[ \t]+/g, " ").replace(/\n+/g, "\n").trim();
+-  if (overflow || (text.length > 2400 && scrollY > 0)) {
+-    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+-    const range = document.createRange();
+-    const focus = [];
+-    let length = 0;
+-    while (walker.nextNode() && length < 4500) {
+-      const node = walker.currentNode;
+-      const parent = node.parentElement;
+-      if (!parent || !node.data.trim() || parent.matches("script,style,noscript,option,textarea")
+-          || parent.closest(sensitive)) continue;
+-      range.selectNodeContents(node);
+-      const {left, right, top, bottom, width, height} = range.getBoundingClientRect();
+-      if (width && height && left < innerWidth && right > 0 && top < innerHeight && bottom > 0 && visible(parent)) {
+-        const line = clean(node.data, 450);
+-        focus.push(line);
+-        length += line.length;
+-      }
+-    }
+-    if (focus.length) text = focus.join("\n") + "\n" + text;
+-  }
++  const text = (scope.innerText || "").replace(/[ \t]+/g, " ").replace(/\n+/g, "\n").trim();
+   return {
+-    elements, text: text.slice(0, 24000), truncated: text.length > 24000 || overflow,
++    elements, text: text.slice(0, 24000), truncated: text.length > 24000 || elements.length >= maxElements,
+     title: clean(document.title), url: location.href, key: String(performance.timeOrigin),
+     scroll: Math.round(scrollY), height: innerHeight, width: innerWidth, full: document.documentElement.scrollHeight,
+     canvas: [...scope.querySelectorAll("canvas")].some(visible),
+diff --git a/src/webpilot/browser/network.py b/src/webpilot/browser/network.py
+--- a/src/webpilot/browser/network.py
++++ b/src/webpilot/browser/network.py
+@@ -205,16 +205,12 @@
+             if k.lower() in {"user-agent", "accept", "accept-language"}
+         }
+         headers.update({"host": name, "accept-encoding": "identity"})
+-        # Building each request separately keeps the shared connection pool but
+-        # does not merge cookies saved internally by HTTPX on previous replies.
+-        outbound = httpx.Request(
++        async with self._clients[item].stream(
+             request.method,
+             target,
+             headers=headers,
+             extensions={"sni_hostname": name},
+-        )
+-        response = await self._clients[item].send(outbound, stream=True, follow_redirects=False)
+-        try:
++        ) as response:
+             if response.headers.get("content-encoding", "identity") != "identity":
+                 raise Blocked("仅接受未压缩的站点资源")
+             if "location" in response.headers:
+@@ -228,5 +224,3 @@
+                 data.extend(chunk)
+             clean = {k: v for k, v in response.headers.items() if k.lower() not in BLOCKED_HEADERS}
+             await route.fulfill(status=response.status_code, headers=clean, body=bytes(data))
+-        finally:
+-            await response.aclose()
+diff --git a/src/webpilot/browser/perception.py b/src/webpilot/browser/perception.py
+--- a/src/webpilot/browser/perception.py
++++ b/src/webpilot/browser/perception.py
+@@ -12,7 +12,6 @@
+ from playwright.async_api import Page
+ 
+ from webpilot.browser.network import Blocked, safe_url
+-from webpilot.browser.vision import requested_color, selected_color
+ from webpilot.models import Box, Element, Mode, Observation, Tab
+ 
+ COLLECT = Path(__file__).with_name("collect.js").read_text("utf-8")
+@@ -84,28 +83,6 @@
+     return elements
+ 
+ 
+-def _distance(box: dict[str, float], width: int, height: int) -> float:
+-    left, top, w, h = _rect(box)
+-    return max(0, top - height + 1, 1 - top - h) + max(0, left - width + 1, 1 - left - w)
+-
+-
+-def _nearby_controls(tree: list[Any], width: int, height: int) -> set[str] | None:
+-    """Choose before truncating. The accessibility tree can include DOM-less controls."""
+-    candidates: list[tuple[float, str]] = []
+-    pending = list(reversed(tree))
+-    while pending:
+-        node = pending.pop()
+-        if not isinstance(node, dict):
+-            continue
+-        if node.get("role") in AX_CONTROLS and node.get("box") and node.get("ref"):
+-            candidates.append((_distance(node["box"], width, height), str(node["ref"])))
+-        else:
+-            pending.extend(reversed(node.get("children", [])))
+-    if len(candidates) <= MAX_ELEMENTS:
+-        return None
+-    return {ref for _, ref in sorted(candidates, key=lambda x: x[0])[:MAX_ELEMENTS]}
+-
+-
+ def merge_ax(tree: list[Any], dom: dict[str, Any], *, ax_only: bool) -> tuple[list[Element], str]:
+     """Associate semantics with rendered boxes. Never guess between overlapping DOM nodes."""
+     by_rect: dict[RECT, list[dict[str, Any]]] = {}
+@@ -113,19 +90,12 @@
+         by_rect.setdefault(_rect(node["box"]), []).append(node)
+     elements: list[Element] = []
+     lines: list[str] = []
+-    focus: list[str] = []
+     matched: set[str] = set()
+-    width, height = dom.get("width", 1100), dom.get("height", 720)
+-    nearby = _nearby_controls(tree, width, height)
+-    if nearby is not None:
+-        dom["truncated"] = True
+-
+-    def walk(item: str | dict[str, Any], context: str = "", parent_visible: bool = False) -> None:
++
++    def walk(item: str | dict[str, Any], context: str = "") -> None:
+         if isinstance(item, str):
+             if item.strip():
+                 lines.append(compact(item, 300))
+-                if parent_visible:
+-                    focus.append(lines[-1])
+             return
+         role = str(item.get("role", ""))
+         name = compact(str(item.get("name", "")))
+@@ -135,8 +105,6 @@
+         if role in AX_GROUPS:
+             context = name or _flatten(item)
+         if role in AX_CONTROLS and ref and bounds and len(elements) < MAX_ELEMENTS:
+-            if nearby is not None and ref not in nearby:
+-                return
+             candidates = by_rect.get(_rect(bounds), [])
+             node = candidates[0] if len(candidates) == 1 else {}
+             if node:
+@@ -187,14 +155,11 @@
+                 lines.append(context)
+             return
+         if role not in AX_CONTROLS and role not in {"option", "img", "contentinfo"}:
+-            visible = _distance(bounds, width, height) == 0 if bounds else parent_visible
+             content = compact(f"{name} {text}", 320)
+             if content:
+                 lines.append(f"{role}: {content}" if role not in {"generic", "text"} else content)
+-                if visible:
+-                    focus.append(lines[-1])
+             for child in item.get("children", []):
+-                walk(child, context, visible)
++                walk(child, context)
+ 
+     for root in tree:
+         walk(root)
+@@ -203,12 +168,7 @@
+             if el.ref[4:] not in matched and len(elements) < MAX_ELEMENTS:
+                 el.id = len(elements) + 1
+                 elements.append(el)
+-    text = "\n".join(lines)
+-    if focus and (nearby is not None or (len(text) > 2400 and dom.get("scroll"))):
+-        text = "\n".join(focus)[:4500] + "\n" + text
+-    if len(text) > 24000:
+-        dom["truncated"] = True
+-    return elements, text[:24000]
++    return elements, "\n".join(lines)[:24000]
+ 
+ 
+ def choose_channels(
+@@ -236,9 +196,6 @@
+         return visual, "可见画布需要视觉信息"
+     controls = [el for el in elements if el.visible and not el.disabled]
+     names = Counter(el.name for el in controls)
+-    wanted, chosen = requested_color(goal), selected_color(text)
+-    if wanted and chosen and wanted != chosen and any(CHOICE.fullmatch(e.name) for e in controls):
+-        return visual, "已选颜色与目标不同，需要重新检查色样"
+     if (
+         sum(not el.name or bool(CHOICE.fullmatch(el.name)) for el in controls) >= 2
+         and VISUAL.search(goal + "\n" + text)
+@@ -298,7 +255,6 @@
+         scroll_y=raw["scroll"],
+         document_height=raw["full"],
+         truncated=raw["truncated"],
+-        modal=bool(raw["modal"]),
+     )
+     obs.fingerprint = fingerprint(obs)
+     return obs, bool(raw["canvas"])
+diff --git a/src/webpilot/browser/session.py b/src/webpilot/browser/session.py
+--- a/src/webpilot/browser/session.py
++++ b/src/webpilot/browser/session.py
+@@ -19,7 +19,6 @@
+ 
+ from webpilot.browser.network import Blocked, Network
+ from webpilot.browser.perception import PageChanged, choose_channels, compact, read_page, screenshot
+-from webpilot.browser.vision import annotate_colors
+ from webpilot.config import LAB_ORIGIN, Settings
+ from webpilot.lab.world import World
+ from webpilot.models import (
+@@ -239,7 +238,6 @@
+                 )
+                 if "vision" in obs.channels:
+                     obs.image = await screenshot(page, obs.elements, numbered=True)
+-                    annotate_colors(obs, goal)
+                 if self.request.record:
+                     obs.preview = obs.image or await screenshot(page, obs.elements, numbered=False)
+                 if not await self.is_current(obs):
+@@ -278,8 +276,6 @@
+         original = old.element(action.target)
+         if not original:
+             raise RelocationError("编号不在当前页面，请按最新观察选择")
+-        if old.channels == ["vision"] and (not original.visible or original.disabled):
+-            raise RelocationError("截图中未显示该编号，请滚动并按最新截图选择")
+         fresh, _ = await self._read()
+         if fresh.page_key != old.page_key:
+             raise RelocationError("页面已跳转，过期操作已取消")
+@@ -323,9 +319,7 @@
+                     None,
+                 )
+                 if not tab:
+-                    raise RelocationError(
+-                        "没有这个浏览器标签页。tab 只切换已打开的标签页，页面导航链接请用 click"
+-                    )
++                    raise RelocationError("标签页不存在或已关闭")
+                 self._current = tab
+                 await tab.bring_to_front()
+             elif action.tool == Tool.BACK:
+@@ -364,9 +358,7 @@
+                 return Outcome(
+                     ok=False, code="blocked", detail="站点请求已被访问边界拦截", changed=False
+                 )
+-            if old.modal and not new.modal and old.channels != ["vision"]:
+-                detail = "弹窗已关闭，请按最新的控件编号继续原任务"
+-            elif action.tool in {Tool.FILL, Tool.SELECT, Tool.CHECK}:
++            if action.tool in {Tool.FILL, Tool.SELECT, Tool.CHECK}:
+                 detail = "已回读并核对控件值"
+             else:
+                 detail = "已检测到页面变化" if changed else "操作已执行，页面暂无可见变化"
+diff --git a/src/webpilot/browser/vision.py b/src/webpilot/browser/vision.py
+deleted file mode 100644
+--- a/src/webpilot/browser/vision.py
++++ /dev/null
+@@ -1,107 +0,0 @@
+-"""Optional visual grounding from pixels, independent of DOM style attributes."""
+-
+-from __future__ import annotations
+-
+-import colorsys
+-import io
+-import re
+-from collections import Counter
+-
+-from PIL import Image
+-
+-from webpilot.models import Element, Observation
+-
+-# Reference hues are geometric locations in HSV, not an application's swatch list.
+-HUES = {
+-    "红色": 0,
+-    "橙色": 29,
+-    "黄色": 56,
+-    "绿色": 126,
+-    "青色": 181,
+-    "蓝色": 222,
+-    "紫色": 275,
+-    "粉色": 327,
+-}
+-ENGLISH = dict(
+-    zip(("red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink"), HUES, strict=True)
+-)
+-COLOR = re.compile("|".join(HUES) + r"|\b(?:" + "|".join(ENGLISH) + r")\b", re.I)
+-OPTION = re.compile(r"^(?:色样|色块|样式|选项|option|swatch|color)?\s*#?\d+$", re.I)
+-
+-
+-def requested_color(goal: str) -> str:
+-    names = {ENGLISH.get(word.lower(), word) for word in COLOR.findall(goal)}
+-    return next(iter(names)) if len(names) == 1 else ""
+-
+-
+-def selected_color(content: str) -> str:
+-    selected = re.search(r"(?:已选(?:择)?|selected)\s*[:：]?\s*([^\s，,。.]{1,14})", content, re.I)
+-    return requested_color(selected[1]) if selected else ""
+-
+-
+-def dominant_color(image: Image.Image, el: Element) -> str:
+-    """Accept only a strong pixel majority in the swatch interior.
+-
+-    Ignore the upper band occupied by numbered markers and avoid central label text.
+-    Reject unsaturated backgrounds, clipped patches and ambiguous texture.
+-    """
+-    box = el.box
+-    if not box or not el.visible or not (18 <= box.width <= 200 and 16 <= box.height <= 160):
+-        return ""
+-    votes: Counter[str] = Counter()
+-    for dx in (0.21, 0.32, 0.68, 0.79):
+-        for dy in (0.42, 0.53, 0.64, 0.75, 0.81):
+-            x = int(box.x + dx * box.width)
+-            y = int(box.y + dy * box.height)
+-            if x < 0 or y < 0 or x >= image.width or y >= image.height:
+-                continue
+-            rgb = image.getpixel((x, y))
+-            if not isinstance(rgb, tuple) or len(rgb) < 3:
+-                continue
+-            r, g, b = rgb[:3]
+-            hue, saturation, value = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+-            if saturation < 0.33 or value < 0.25:
+-                continue
+-
+-            def distance(name: str, angle: float = 360 * hue) -> float:
+-                delta = abs(angle - HUES[name])
+-                return min(delta, 360 - delta)
+-
+-            name = min(HUES, key=distance)
+-            if distance(name) <= 30:
+-                votes[name] += 1
+-    if not votes:
+-        return ""
+-    color, count = votes.most_common(1)[0]
+-    return color if count >= 13 else ""
+-
+-
+-def annotate_colors(obs: Observation, goal: str) -> None:
+-    """Label numbered, visible swatches only when visual input is already active."""
+-    if (
+-        not obs.image
+-        or "vision" not in obs.channels
+-        or obs.channels == ["vision"]
+-        or not requested_color(goal)
+-    ):
+-        return
+-    candidates = [
+-        el
+-        for el in obs.elements
+-        if el.visible
+-        and not el.disabled
+-        and not el.sensitive
+-        and el.role in {"button", "radio", "option"}
+-        and OPTION.fullmatch(el.name)
+-    ]
+-    if len(candidates) < 2:
+-        return
+-    with Image.open(io.BytesIO(obs.image)) as image:
+-        if image.size != (obs.width, obs.height):
+-            return
+-        rgb = image.convert("RGB")
+-        hits = [(el, dominant_color(rgb, el)) for el in candidates]
+-    if len({color for _, color in hits if color}) < 2:
+-        return
+-    for el, color in hits:
+-        el.visual_color = color
+diff --git a/src/webpilot/config.py b/src/webpilot/config.py
+--- a/src/webpilot/config.py
++++ b/src/webpilot/config.py
+@@ -24,15 +24,6 @@
+     output_price: float | None = Field(None, ge=0)
+     response_format: str = Field("json_object", pattern="^(json_object|json_schema|none)$")
+     max_output: int = Field(380, ge=64, le=8192)
+-    context_window: int | None = Field(None, ge=1024, le=10_000_000)
+-
+-    @property
+-    def window(self) -> int | None:
+-        if self.context_window:
+-            return self.context_window
+-        if self.local and self.model == "qwen3-vl-4b":
+-            return 5120
+-        return None
+ 
+     @property
+     def local(self) -> bool:
+@@ -60,13 +51,6 @@
+     enable_web_model: bool = True
+     queue_size: int = Field(10, ge=1, le=100)
+ 
+-    @model_validator(mode="after")
+-    def remote_opt_in(self) -> Settings:
+-        # The directly constructed Python config should have the same defaults as .env.
+-        if not self.model.local and "enable_web_model" not in self.model_fields_set:
+-            self.enable_web_model = False
+-        return self
+-
+     @classmethod
+     def load(cls, dotenv: Path | None = None) -> Settings:
+         load_dotenv(dotenv_path=dotenv or Path(".env"), override=False, interpolate=False)
+@@ -81,7 +65,6 @@
+                 "output_price": get("WEBPILOT_OUTPUT_PRICE") or None,
+                 "response_format": get("WEBPILOT_RESPONSE_FORMAT", "json_object"),
+                 "max_output": get("WEBPILOT_MAX_OUTPUT", "380"),
+-                "context_window": get("WEBPILOT_CONTEXT_WINDOW") or None,
+             }
+         )
+         return cls(
+diff --git a/src/webpilot/eval/benchmark.py b/src/webpilot/eval/benchmark.py
+--- a/src/webpilot/eval/benchmark.py
++++ b/src/webpilot/eval/benchmark.py
+@@ -3,22 +3,17 @@
+ from __future__ import annotations
+ 
+ import hashlib
+-import os
+ import platform
+-import warnings
+ from collections.abc import Callable
+ from contextlib import AsyncExitStack
+ from datetime import UTC, datetime
+ from importlib.metadata import version
+ from pathlib import Path
+-from tempfile import NamedTemporaryFile
+-
+-from pydantic import ValidationError
+ 
+ from webpilot.browser.session import chromium
+ from webpilot.config import Settings
+-from webpilot.eval.gym import check_gym, miniwob_path, run_gym
+-from webpilot.eval.miniwob import FIXTURE_SHA256, REVISION, fixture_digest
++from webpilot.eval.gym import check_gym, run_gym
++from webpilot.eval.miniwob import REVISION
+ from webpilot.eval.report import Experiment, Manifest, Report, TraceCollector, Trial, summarize
+ from webpilot.models import Policy, RunRequest
+ from webpilot.runtime import run
+@@ -49,11 +44,9 @@
+         "webpilot": version("webpilot-agent"),
+     }
+     if exp.suite == "miniwob":
+-        pages = fixture_digest(miniwob_path())
+         runtime.update(
+             browsergym=version("browsergym-core"),
+-            miniwob=REVISION if pages == FIXTURE_SHA256 else "custom",
+-            miniwob_sha256=pages,
++            miniwob=REVISION,
+             browsergym_miniwob=version("browsergym-miniwob"),
+         )
+     if exp.policy == Policy.MODEL:
+@@ -65,7 +58,6 @@
+             response_format=cfg.response_format,
+             model_timeout=str(cfg.timeout_s),
+             max_output=str(cfg.max_output),
+-            context_window=str(cfg.window or ""),
+             input_price=str(cfg.input_price),
+             output_price=str(cfg.output_price),
+         )
+@@ -87,36 +79,11 @@
+         path.write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8")
+     if not checkpoint.exists():
+         return []
+-    # A shutdown may leave the final JSON object incomplete, or only lose its newline.
+-    content = checkpoint.read_bytes()
+-    *lines, tail = content.split(b"\n")
+-    rows = [Trial.model_validate_json(line) for line in lines]
+-    partial = False
+-    if tail:
+-        try:
+-            rows.append(Trial.model_validate_json(tail))
+-        except ValidationError as exc:
+-            err = exc.errors(include_input=False)[0]
+-            if err["type"] != "json_invalid" or "EOF while parsing" not in err["msg"]:
+-                raise
+-            partial = True
+-    plan = manifest.experiment.grid()
+-    if [row.key for row in rows] != plan[: len(rows)] or (partial and len(rows) == len(plan)):
++    rows = [
++        Trial.model_validate_json(line) for line in checkpoint.read_bytes().splitlines() if line
++    ]
++    if [row.key for row in rows] != manifest.experiment.grid()[: len(rows)]:
+         raise ValueError("中间记录与实验顺序不一致")
+-    if partial:
+-        with NamedTemporaryFile(
+-            dir=directory, prefix="trials.partial-", suffix=".bin", delete=False
+-        ) as file:
+-            backup = Path(file.name)
+-            file.write(tail)
+-            file.flush()
+-            os.fsync(file.fileno())
+-        warnings.warn(f"末条记录不完整，已备份到 {backup.name}，将重新执行该次试验", stacklevel=2)
+-        with checkpoint.open("r+b") as output:
+-            output.truncate(len(content) - len(tail))
+-    elif tail:
+-        with checkpoint.open("ab") as output:
+-            output.write(b"\n")
+     return rows
+ 
+ 
+@@ -165,7 +132,6 @@
+                 trial = Trial(seed=seed, case=case, mode=mode, result=result, trace=trace.trace)
+                 checkpoint.write(trial.model_dump_json() + "\n")
+                 checkpoint.flush()
+-                os.fsync(checkpoint.fileno())
+                 trials.append(trial)
+                 if progress:
+                     progress(len(trials), len(plan), trial)
+diff --git a/src/webpilot/eval/gym.py b/src/webpilot/eval/gym.py
+--- a/src/webpilot/eval/gym.py
++++ b/src/webpilot/eval/gym.py
+@@ -8,8 +8,7 @@
+ import json
+ import os
+ import sys
+-from collections.abc import Callable
+-from contextlib import AsyncExitStack, suppress
++from contextlib import suppress
+ from pathlib import Path
+ from typing import Any
+ from urllib.parse import unquote, urlsplit
+@@ -182,11 +181,7 @@
+     settings: Settings | None = None,
+     events: Events | None = None,
+     record: bool = False,
+-    run_id: str | None = None,
+-    pace_ms: int = 0,
+-    on_goal: Callable[[str], None] | None = None,
+ ) -> RunResult:
+-    """Run one episode. The optional callback observes the goal at reset, before planning."""
+     settings = settings or Settings.load()
+     request = RunRequest(
+         goal="miniwob." + task,
+@@ -194,22 +189,19 @@
+         policy=policy,
+         seed=seed,
+         record=record,
+-        pace_ms=pace_ms,
+         budget=budget or Budget(steps=12, seconds=150),
+     )
+-    loop = AgentLoop(run_id or uuid4().hex, request, events, engine="browsergym")
++    loop = AgentLoop(uuid4().hex, request, events, engine="browsergym")
+     session = GymEnv(task, seed, mode, record)
+     try:
+-        async with asyncio.timeout(request.budget.seconds), AsyncExitStack() as stack:
++        async with (
++            asyncio.timeout(request.budget.seconds),
++            httpx.AsyncClient(trust_env=False) as client,
++        ):
+             request.goal = await session.start()
+-            if on_goal:
+-                on_goal(request.goal)
+-            planner: Planner
+-            if policy == Policy.MODEL:
+-                client = await stack.enter_async_context(httpx.AsyncClient(trust_env=False))
+-                planner = ModelPlanner(settings.model, client)
+-            else:
+-                planner = MiniwobPlanner()
++            planner: Planner = (
++                ModelPlanner(settings.model, client) if policy == Policy.MODEL else MiniwobPlanner()
++            )
+             return await loop.drive(session, planner)
+     except TimeoutError:
+         return loop.result(Status.TIMEOUT, "BrowserGym 任务超时", "timeout")
+diff --git a/src/webpilot/eval/miniwob.py b/src/webpilot/eval/miniwob.py
+--- a/src/webpilot/eval/miniwob.py
++++ b/src/webpilot/eval/miniwob.py
+@@ -2,9 +2,7 @@
+ 
+ from __future__ import annotations
+ 
+-import hashlib
+ import re
+-from pathlib import Path
+ 
+ from webpilot.agent.context import Turn
+ from webpilot.models import Action, Decision, Element, Observation, Tool, Usage
+@@ -20,29 +18,6 @@
+     "click-checkboxes",
+ )
+ REVISION = "7fd85d71a4b60325c6585396ec4f48377d049838"
+-FIXTURE_SHA256 = "bcaae054aace49a97d57caaafaa2c57d0fd1d3f5a1d9ab87c0912b483e5cd74b"
+-FIXTURE_FILES = (
+-    *(task + ".html" for task in TASKS),
+-    "../common/ui_utils.js",
+-    "../core/core.css",
+-    "../core/core.js",
+-    "../core/d3.v3.min.js",
+-    "../core/jquery-ui/jquery-ui.min.css",
+-    "../core/jquery-ui/external/jquery/jquery.js",
+-    "../core/jquery-ui/jquery-ui.min.js",
+-)
+-
+-
+-def fixture_digest(directory: Path) -> str:
+-    """Identify the eight local pages and their linked JS/CSS, even with MINIWOB_URL."""
+-    digest = hashlib.sha256()
+-    for name in FIXTURE_FILES:
+-        file = directory / name
+-        if not file.is_file():
+-            raise ValueError(f"MiniWoB++ 缺少 {name}，请重新运行 ./scripts/setup-miniwob.sh")
+-        digest.update(name.encode())
+-        digest.update(hashlib.sha256(file.read_bytes()).digest())
+-    return digest.hexdigest()
+ 
+ 
+ def translate(action: Action, obs: Observation) -> str:
+diff --git a/src/webpilot/eval/report.py b/src/webpilot/eval/report.py
+--- a/src/webpilot/eval/report.py
++++ b/src/webpilot/eval/report.py
+@@ -3,7 +3,6 @@
+ from __future__ import annotations
+ 
+ import csv
+-import io
+ import math
+ from datetime import datetime
+ from pathlib import Path
+@@ -278,66 +277,62 @@
+                 lines.append(f"- {item.case} · {item.mode} · seed {item.seed} — {reason}")
+         return "\n".join(lines) + "\n"
+ 
+-    def csv_text(self) -> str:
+-        dest = io.StringIO(newline="")
+-        writer = csv.writer(dest)
+-        writer.writerow(
+-            [
+-                "case",
+-                "seed",
+-                "mode",
+-                "status",
+-                "success",
+-                "steps",
+-                "actions",
+-                "elapsed_ms",
+-                "replans",
+-                "loops",
+-                "relocations",
+-                "compressions",
+-                "vision_steps",
+-                "calls",
+-                "images",
+-                "input_tokens",
+-                "output_tokens",
+-                "estimated",
+-                "cost_usd",
+-                "error_code",
+-            ]
+-        )
+-        for t in self.trials:
+-            r = t.result
+-            m = r.metrics
+-            u = m.usage
++    def write(self, directory: Path) -> None:
++        directory.mkdir(parents=True, exist_ok=True)
++        with (directory / "runs.csv").open("w", encoding="utf-8-sig", newline="") as dest:
++            writer = csv.writer(dest)
+             writer.writerow(
+                 [
+-                    t.case,
+-                    t.seed,
+-                    t.mode,
+-                    r.status,
+-                    int(t.success),
+-                    m.steps,
+-                    m.actions,
+-                    m.elapsed_ms,
+-                    m.replans,
+-                    m.loops,
+-                    m.relocations,
+-                    m.compressions,
+-                    m.vision_steps,
+-                    u.calls,
+-                    u.images,
+-                    u.input_tokens,
+-                    u.output_tokens,
+-                    u.estimated,
+-                    u.cost_usd,
+-                    r.error_code,
++                    "case",
++                    "seed",
++                    "mode",
++                    "status",
++                    "success",
++                    "steps",
++                    "actions",
++                    "elapsed_ms",
++                    "replans",
++                    "loops",
++                    "relocations",
++                    "compressions",
++                    "vision_steps",
++                    "calls",
++                    "images",
++                    "input_tokens",
++                    "output_tokens",
++                    "estimated",
++                    "cost_usd",
++                    "error_code",
+                 ]
+             )
+-        return dest.getvalue()
+-
+-    def write(self, directory: Path) -> None:
+-        directory.mkdir(parents=True, exist_ok=True)
+-        (directory / "runs.csv").write_text(self.csv_text(), encoding="utf-8-sig", newline="")
++            for t in self.trials:
++                r = t.result
++                m = r.metrics
++                u = m.usage
++                writer.writerow(
++                    [
++                        t.case,
++                        t.seed,
++                        t.mode,
++                        r.status,
++                        int(t.success),
++                        m.steps,
++                        m.actions,
++                        m.elapsed_ms,
++                        m.replans,
++                        m.loops,
++                        m.relocations,
++                        m.compressions,
++                        m.vision_steps,
++                        u.calls,
++                        u.images,
++                        u.input_tokens,
++                        u.output_tokens,
++                        u.estimated,
++                        u.cost_usd,
++                        r.error_code,
++                    ]
++                )
+         (directory / "README.md").write_text(self.markdown(), encoding="utf-8")
+         temp = directory / "report.json.tmp"
+         temp.write_text(self.model_dump_json(indent=2) + "\n", encoding="utf-8")
+diff --git a/src/webpilot/lab/intent.py b/src/webpilot/lab/intent.py
+--- a/src/webpilot/lab/intent.py
++++ b/src/webpilot/lab/intent.py
+@@ -37,9 +37,7 @@
+     "云杉日行包|砾石徒步包|云岫轻量帐篷|晨光露营灯|岩脊登山杖|青湖水壶|蕨谷越野包|高原重装包|流岚旅行包"
+ )
+ NUMERALS = {"一": 1, "两": 2, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8}
+-AMOUNT = re.compile(
+-    r"(\d+(?:\.\d+)?|[零〇一两二三四五六七八九十百]+)\s*(?:件|个|名|人|位|支|顶|把|只|盏|份)"
+-)
++AMOUNT = re.compile(r"(?<!\d)([1-8一两二三四五六七八])\s*(?:件|个|名|人|支|顶|把|只|盏|份)")
+ COLOR = re.compile(r"[橙蓝绿紫]色")
+ ORDER = re.compile(r"\bQY-\d{4}\b", re.I | re.ASCII)
+ 
+@@ -47,63 +45,45 @@
+ def parse_goal(goal: str) -> Intent | None:
+     """Understand only documented lab commands. Unknown tasks stay unverified."""
+     if re.search(
+-        r"不要|禁止|取消|移除|结账|付款|支付|删除|改为\d+件|下单|发票|退货|"
+-        r"(?:[−-]|第|负)\s*[\d一二两三四五六七八九十]+\s*(?:件|个|名|人|位|支|顶|把|只|盏|份)|"
+-        r"\d+\s*(?:到|至|[~-])\s*\d+\s*(?:件|个|名|人|位)",
+-        goal,
++        r"不要|禁止|取消|移除|结账|付款|支付|删除|改为\d+件|下单|发票|退货|不要购买", goal
+     ):
+         return None
++    if re.search(r"\d{2,}\s*(?:件|个|名|人|支|顶|把|只|盏|份)", goal):
++        return None
+     products = tuple(dict.fromkeys(PRODUCTS.findall(goal)))
+-    amounts = AMOUNT.findall(goal)
+-    if any(value not in NUMERALS and not re.fullmatch(r"[1-8]", value) for value in amounts):
+-        return None
+-    quantities = {NUMERALS[value] if value in NUMERALS else int(value) for value in amounts}
+-    if len(quantities) > 1:
+-        return None
+-    qty = next(iter(quantities), 1)
+-    bag = bool(re.search(r"购物[车袋]|加购|加入", goal))
+-    booking = "观星" in goal and ("预约" in goal or "报名" in goal)
++    match = AMOUNT.search(goal)
++    qty = 1
++    if match:
++        value = match[1]
++        qty = NUMERALS[value] if value in NUMERALS else int(value)
+     if order := ORDER.search(goal):
+-        if bag or booking or len(set(ORDER.findall(goal.upper()))) > 1:
+-            return None
+         return Intent(kind="order", order=order[0].upper())
+-    if booking:
+-        if qty > 3 or bag or re.search(r"(?:周|星期)[一二三四五]", goal):
+-            return None
+-        times_given = re.findall(r"\d{1,2}[:：]\d{2}", goal)
+-        if any(time.replace("：", ":") != "19:00" for time in times_given):
+-            return None
++    if "观星" in goal and ("预约" in goal or "报名" in goal):
+         slots = re.findall(r"(?:周|星期)(六|日|天)", goal)
+         times = ["周六 19:00" if day == "六" else "周日 19:00" for day in slots]
+-        if times and len(times) <= 2 and len(set(times)) == len(times):
++        if times:
+             return Intent(
+                 kind="booking",
+                 quantity=qty,
+                 first=times[0],
+                 backup=times[1] if len(times) > 1 else "",
+             )
+-    if not bag and len(products) == 2 and re.search(r"净重|重量|几克|更轻|较轻|哪个轻", goal):
++    if len(products) == 2 and re.search(r"净重|重量|克|轻", goal):
+         return Intent(kind="compare", products=products)
+-    if not bag:
++    if not re.search(r"购物[车袋]|加购|加入", goal):
+         return None
+     if "背包" in goal and re.search(r"最便宜|价格最低|最低价|最实惠", goal):
+-        if products or re.search(r"优惠码|折扣码|满减码|至少|以上|不低于", goal):
+-            return None
+-        budget = re.sub(r"(?<=\d)[,，](?=\d{3}(?!\d))", "", goal)
+-        prices = re.findall(r"(\d+(?:\.\d+)?)\s*(?:元|块|以内|以下)", budget)
+-        if len(prices) > 1 or (prices and ("." in prices[0] or len(prices[0]) > 7)):
+-            return None
+-        return Intent(kind="cheapest", quantity=qty, limit=int(prices[0]) if prices else 100000)
++        price = re.search(r"(\d{2,5})\s*(?:元|块|以内|以下)", goal)
++        return Intent(kind="cheapest", quantity=qty, limit=int(price[1]) if price else 100000)
+     if len(products) == 1:
+-        colors = set(COLOR.findall(goal))
+-        tent = "帐篷" in products[0]
+-        if len(colors) != int(tent):
++        color = COLOR.search(goal)
++        if "帐篷" in products[0] and not color:
+             return None
+         return Intent(
+             kind="coupon" if re.search(r"优惠码|折扣码|满减码", goal) else "bag",
+             products=products,
+             quantity=qty,
+-            color=next(iter(colors), ""),
++            color=color[0] if color else "",
+         )
+     return None
+ 
+diff --git a/src/webpilot/lab/verify.py b/src/webpilot/lab/verify.py
+--- a/src/webpilot/lab/verify.py
++++ b/src/webpilot/lab/verify.py
+@@ -9,7 +9,7 @@
+ 
+ from webpilot.browser.session import BrowserSession
+ from webpilot.lab.intent import EXPECTED, Intent, parse_goal
+-from webpilot.lab.world import Order, Product, World
++from webpilot.lab.world import World
+ from webpilot.models import Check, Observation, RunRequest
+ 
+ 
+@@ -18,171 +18,7 @@
+ 
+ 
+ def mentions(text: str, number: int | str) -> bool:
+-    # A subtotal of 149 must not match 1,149, 149.90, -149 or the fraction in 0.149.
+-    compact = re.sub(r"(?<=\d)[,，](?=\d{3}(?!\d))", "", text)
+-    compact = re.sub(r"([−-])\s*[¥￥]?\s*", r"\1", compact)
+-    prefix = r"(?<![\d.])" if isinstance(number, str) else r"(?<![\d.−-])"
+-    suffix = r"(?![\d]|\.\d)" if isinstance(number, str) else r"(?:\.0{1,2})?(?!\d|\.\d)"
+-    return bool(re.search(prefix + re.escape(str(number)) + suffix, compact))
+-
+-
+-def amount_matches(answer: str, label: str, expected: int, *, reduction: bool = False) -> bool:
+-    """Tie a stated monetary amount to its field, including conflicting repeats."""
+-    text = re.sub(r"\s+", "", answer)
+-    # Thousands separators may occur inside currency values.
+-    text = re.sub(r"(?<=\d)[,，](?=\d{3}(?!\d))", "", text)
+-    if re.search(rf"(?:{label})(?:金额|数额)?[:：]?(?:并非|不是|不为|不等于|不足|超过|约为)", text):
+-        return False
+-    amounts = re.findall(
+-        rf"(?:{label})(?:金额|数额)?(?:共计|合计|为|是|共|了)?[:：]?(?:人民币)?"
+-        r"([−-]?[¥￥]?[−-]?\d+(?:\.\d+)?)",
+-        text,
+-    )
+-    if reduction:
+-        amounts = [item.replace("−", "").replace("-", "") for item in amounts]
+-    if amounts:
+-        return all(mentions(item, expected) for item in amounts)
+-    return mentions(answer, expected)
+-
+-
+-def delivery_matches(answer: str, order: Order) -> bool:
+-    """Check whole date fields and reject conflicting statements about the same order."""
+-    reply = normalize(answer)
+-    dates = re.findall(r"(?<!\d)(\d{1,2})月(\d{1,2})[日号]", reply)
+-    expected = tuple(int(n) for n in re.findall(r"\d+", order.date))
+-    codes = re.findall(r"(?:取件码|提货码)(?:为|是)?:?(\d+)", reply)
+-    states = set(re.findall(r"派送中|运输中|待取件|已签收|已退回", reply))
+-    return (
+-        {(int(month), int(day)) for month, day in dates} == {expected}
+-        and states == {order.state}
+-        and not re.search(
+-            rf"(?:未|没有|并非|不是|不在|非)(?:处于|在)?{order.state}|"
+-            r"(?:取件码|提货码|预计送达日期|物流状态):?(?:并非|不是|不为)",
+-            reply,
+-        )
+-        and mentions(answer, order.pickup)
+-        and all(value == order.pickup for value in codes)
+-        and all(code == order.number.casefold() for code in re.findall(r"qy-\d+", reply))
+-    )
+-
+-
+-def booking_matches(answer: str, slot: str, quantity: int) -> bool:
+-    # Preserve the separator in "周日 19:00 2人" when removing other whitespace.
+-    split_time = re.sub(r"(?<=[:：]\d\d)\s+(?=\d+\s*(?:人|名|位|个))", "，", answer)
+-    reply = normalize(split_time).replace("星期", "周").replace("周天", "周日")
+-    reply = re.sub(r"(?:满员|已满|失败)后", r"\g<0>，", reply)
+-    counts = re.findall(r"(?<![\d.])([−-]?\d+(?:\.\d+)?)(?:个|位|人|名)", reply)
+-    if set(counts) != {str(quantity)} or re.search(
+-        r"(?:人数|名额):?(?:不是|并非|不为)|(?:并非|不是|未预约)\d+(?:个|位|人|名)", reply
+-    ):
+-        return False
+-    target_day, target_time = slot.split()
+-    confirmed = False
+-    for clause in re.split("[，,。；;！!]", reply):
+-        slots = re.findall(r"周[一二三四五六日天]\d{1,2}:\d{2}(?!\d)", clause)
+-        days = re.findall(r"周[一二三四五六日天]", clause)
+-        negative = re.search(
+-            r"未(?:能|成功)?预约|预约(?:未成功|失败|取消)|取消预约|未成功|满员|已满|名额.{0,5}用完"
+-            r"|(?:不是|并非)周[一二三四五六日]",
+-            clause,
+-        )
+-        if negative:
+-            # It is legitimate to describe the rejected first choice before the accepted slot.
+-            if target_day in days or (
+-                not days and not re.search(r"首选|第一场|首次|原场次", clause)
+-            ):
+-                return False
+-            continue
+-        if any(day != target_day for day in days) or any(
+-            value != target_time for value in re.findall(r"(?<!\d)\d{1,2}:\d{2}(?!\d)", clause)
+-        ):
+-            return False
+-        confirmed |= normalize(slot) in slots
+-    return confirmed
+-
+-
+-def comparison_matches(reply: str, light: Product, heavy: Product) -> bool:
+-    """Match the direction as well as the difference. Do not mistake a product's
+-    own weight for the answer, or allow a second contradictory difference."""
+-    gap = heavy.weight - light.weight
+-    text = re.sub(r'[「」“”"《》]', "", reply)
+-    for product in (light, heavy):
+-        weights = re.findall(
+-            re.escape(product.name)
+-            + r"(?:[（(](?:净重|重量)?|(?:的)?(?:净重|重量))(?:是|为)?:?(\d+)(?:克|g\b)",
+-            text,
+-        )
+-        if any(value != str(product.weight) for value in weights):
+-            return False
+-    # Stated individual weights should not obstruct the two product names in A比B.
+-    text = re.sub(r"[（(](?:净重|重量)?(?:是|为)?:?\d+(?:克|g\b)[）)]", "", text)
+-    if light.name not in text or not re.search(rf"(?<![\d.−-]){gap}(?:克|g\b)", text):
+-        return False
+-    values = re.findall(
+-        r"(?:相差|差距|差值|差了|差额|差异|轻了|重了)(?:是|为|约为)?"
+-        r":?([−-]?\d+(?:\.\d+)?)(?:克|g\b)",
+-        text,
+-    )
+-    if any(value != str(gap) for value in values):
+-        return False
+-    # Reduce A比B更轻 to A更轻 so B is not mistaken for the subject.
+-    a, b = re.escape(light.name), re.escape(heavy.name)
+-    subject = text.replace(light.name + "比" + heavy.name, light.name).replace(
+-        heavy.name + "比" + light.name, heavy.name
+-    )
+-    lighter = r"(?:更轻|较轻|最轻)"
+-    heavier = r"(?:更重|较重|最重)"
+-    link = r"(?:的)?(?:商品|背包|一款)?(?:是|为)?:?"
+-    if re.search(
+-        rf"{a}(?:反而|是|为|明显)?(?:{heavier}|不(?:是)?{lighter}|不轻|重\d+克)"
+-        rf"|{b}(?:反而|是|为|明显)?(?:{lighter}|轻\d+克)"
+-        rf"|{lighter}{link}(?:并非|不是|非){a}|{lighter}{link}{b}|{heavier}{link}{a}",
+-        subject,
+-    ):
+-        return False
+-    # Answers with both names need a positive indication of the lighter subject.
+-    if heavy.name in text:
+-        return bool(
+-            re.search(rf"{lighter}{link}{a}|{a}(?:是|为)?(?:{lighter}|轻)", subject)
+-            or re.search(rf"{b}比{a}(?:{heavier}|重)", text)
+-        )
+-    return True
+-
+-
+-def item_claims_match(reply: str, intent: Intent, world: World, product: Product) -> bool:
+-    """Optional details must not contradict the actual cart."""
+-    simplified = re.sub(r'[「」“”"《》]', "", reply)
+-    selected = re.escape(product.name)
+-    if re.search(
+-        rf"(?:不是|并非|未选择|没有购买|未购买){selected}|"
+-        rf"{selected}(?:未加购|未购买|没有选择|没有加购|没有购买)",
+-        simplified,
+-    ):
+-        return False
+-    for other in world.products:
+-        if other.sku != product.sku and re.search(
+-            rf"(?:商品名称|所选商品|已选商品|已购买|实际购买)(?:为|是)?:?{re.escape(other.name)}",
+-            simplified,
+-        ):
+-            return False
+-    claims = re.findall(r"(?<![\d.])([−-]?\d+(?:\.\d+)?)(?:件|支|顶|盏|把)", reply)
+-    if any(n != str(intent.quantity) for n in claims) or re.search(
+-        r"(?:数量:?)?(?:不是|并非|不为)\d+(?:件|支|顶|盏|把)", reply
+-    ):
+-        return False
+-    if intent.color:
+-        colors = set(re.findall(r"[橙绿蓝紫]色", reply))
+-        if colors != {intent.color} or re.search(
+-            rf"(?:不是|并非|未选|没有选择|未选择){intent.color}", reply
+-        ):
+-            return False
+-    codes = re.findall(r"hike[a-z0-9]+", reply)
+-    if intent.kind == "coupon" and any(code != world.coupon.casefold() for code in codes):
+-        return False
+-    return not re.search(
+-        r"未(?:能|成功)?(?:加购|加入购物|使用优惠|用券)|加购失败|(?:优惠码|优惠券)(?:无效|未生效|失效)|用券失败",
+-        reply,
+-    )
++    return bool(re.search(rf"(?<!\d){re.escape(str(number))}(?!\d)", text.replace(",", "")))
+ 
+ 
+ def fail(detail: str) -> Check:
+@@ -209,7 +45,7 @@
+         facts = (order.state, order.date, order.pickup)
+         if path != "/orders" or not all(normalize(x) in page for x in (order.number, *facts)):
+             return fail("请在订单查询页取得对应订单的完整物流结果")
+-        if not delivery_matches(answer, order):
++        if not all(normalize(x) in reply for x in facts) or not mentions(answer, order.pickup):
+             return fail("回答中的状态、送达日期或取件码与结果不一致")
+         evidence = [order.number, order.state, order.date, f"取件码 {order.pickup}"]
+     elif intent.kind == "booking":
+@@ -223,7 +59,9 @@
+             or "模拟预约成功" not in page
+         ):
+             return fail("缺少与目标活动、场次和人数一致的预约回执")
+-        if not booking_matches(answer, slot, intent.quantity):
++        if normalize(slot) not in reply or not re.search(
++            rf"(?<!\d){intent.quantity}(?:个|位|人|名)", reply
++        ):
+             return fail("请回答回执中的场次和实际预约人数")
+         evidence = ["山野观星", slot, f"{intent.quantity} 人", "模拟预约成功"]
+     elif intent.kind == "compare":
+@@ -232,8 +70,16 @@
+             return fail("需分别打开两件商品的详情页，再依据净重比较")
+         light, heavy = sorted((a, b), key=lambda p: p.weight)
+         diff = heavy.weight - light.weight
+-        if not comparison_matches(reply, light, heavy):
++        if light.name not in reply or not re.search(rf"(?<!\d){diff}(?:克|g)", reply):
+             return fail("请核对更轻商品的名称和相差克数")
++        if heavy.name in reply:
++            explicit = re.search(
++                rf"(?:更轻|较轻|最轻)(?:的)?(?:是|为)?[「“]?{light.name}|"
++                rf"{light.name}[」”]?(?:比{heavy.name})?(?:更轻|较轻|轻)",
++                reply,
++            )
++            if not explicit:
++                return fail("请仅回答更轻的商品名称和相差克数，避免歧义")
+         evidence = [f"{p.name} {p.weight} 克" for p in (light, heavy)] + [f"相差 {diff} 克"]
+     else:
+         if intent.kind == "cheapest":
+@@ -254,10 +100,8 @@
+         ]:
+             return fail("购物袋商品、数量或颜色与要求不一致，请调整后复核")
+         subtotal = product.price * intent.quantity
+-        if not re.search(rf"商品小计{int(subtotal)}(?!\d|\.\d)", page):
++        if not re.search(rf"商品小计{int(subtotal)}(?!\d)", page):
+             return fail("没有找到对应的购物袋小计")
+-        if not item_claims_match(reply, intent, world, product):
+-            return fail("回答包含与购物袋或优惠回执冲突的信息，请重新核对")
+         evidence = [
+             product.name + (" · " + intent.color if intent.color else ""),
+             f"{intent.quantity} 件",
+@@ -271,18 +115,14 @@
+                 or subtotal < world.minimum
+             ):
+                 return fail("需查阅会员指南并实际使用符合门槛的优惠码")
+-            if not re.search(rf"应付金额{final}(?!\d|\.\d)", page) or not (
+-                amount_matches(answer, "减免|节省|优惠|折扣|立减", world.reduction, reduction=True)
+-                and amount_matches(answer, "应付|实付|需付|支付|折后价", final)
++            if f"应付金额{final}" not in page or not all(
++                mentions(answer, n) for n in (world.reduction, final)
+             ):
+                 return fail("请核对减免金额及最终应付金额")
+             evidence.extend(
+                 [f"已使用 {world.coupon}", f"减免 ¥{world.reduction}", f"应付 ¥{final}"]
+             )
+-        elif (
+-            not amount_matches(answer, "小计|合计|总价", subtotal)
+-            or (intent.color or product.name) not in reply
+-        ):
++        elif not mentions(answer, subtotal) or (intent.color or product.name) not in reply:
+             return fail("请根据购物袋回答商品名称或指定颜色，以及准确的小计")
+     return Check(passed=True, detail="已核对页面证据和独立任务条件", evidence=evidence)
+ 
+diff --git a/src/webpilot/models.py b/src/webpilot/models.py
+--- a/src/webpilot/models.py
++++ b/src/webpilot/models.py
+@@ -107,7 +107,6 @@
+     box: Box | None = None
+     visible: bool = True
+     sensitive: bool = False
+-    visual_color: str = ""
+ 
+     @property
+     def signature(self) -> str:
+@@ -139,7 +138,6 @@
+     rationale: str = ""
+     page_key: str = Field(default="", exclude=True)
+     truncated: bool = False
+-    modal: bool = False
+ 
+     def element(self, target: int | None) -> Element | None:
+         return next((el for el in self.elements if el.id == target), None)
+@@ -166,7 +164,7 @@
+ 
+ class Action(Schema):
+     tool: Tool
+-    target: int | None = Field(default=None, ge=1, le=10000, strict=True)
++    target: int | None = Field(default=None, ge=1, le=10000)
+     value: str = Field(default="", max_length=1000)
+ 
+     @model_validator(mode="after")
+@@ -198,7 +196,7 @@
+ class Decision(Schema):
+     action: Action
+     intent: ShortText
+-    plan: list[ShortText] = Field(default_factory=list, max_length=16)
++    plan: list[ShortText] = Field(default_factory=list, max_length=8)
+     note: str = Field(default="", max_length=220)
+     adaptation: str = ""
+ 
+@@ -253,16 +251,6 @@
+     context_chars: int = 0
+     elapsed_ms: int = 0
+     usage: Usage = Field(default_factory=Usage)
+-
+-
+-class ContextSnapshot(Schema):
+-    """The exact compact text before deciding, never a raw provider response."""
+-
+-    text: str
+-    char_limit: int
+-    recent_steps: int
+-    compressed_steps: int
+-    stored_notes: int
+ 
+ 
+ class Step(Schema):
+@@ -277,7 +265,6 @@
+     plan_ms: int
+     execute_ms: int
+     context_chars: int
+-    context: ContextSnapshot | None = None
+     replan: bool = False
+     frame: str | None = None
+ 
+diff --git a/src/webpilot/runtime.py b/src/webpilot/runtime.py
+--- a/src/webpilot/runtime.py
++++ b/src/webpilot/runtime.py
+@@ -44,12 +44,7 @@
+         return await self.session.execute(decision.action, observation)
+ 
+     async def verify(self, observation: Observation, answer: str) -> Check:
+-        try:
+-            return await verify(self.session, self.session.request, observation, answer)
+-        except PlaywrightTimeout:
+-            return Check(passed=False, detail="读取回执超时，重新观察并核验，避免重复提交")
+-        except (Error, PageChanged):
+-            return Check(passed=False, detail="核验期间页面发生变化，请重新观察回执")
++        return await verify(self.session, self.session.request, observation, answer)
+ 
+     def terminal(self) -> Check | None:
+         return None

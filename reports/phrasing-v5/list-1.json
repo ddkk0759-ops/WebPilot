@@ -1,0 +1,90 @@
+{
+  "url": "https://schedule.webpilot.test/hours",
+  "title": "自提站服务时间",
+  "tabs": [],
+  "text": "自提站服务时间\n新月站\n正常开放\n查询时间\n南苑站\n正常开放\n查询时间\n长桥站\n暂停服务\n查询时间\n春江站\n正常开放\n查询时间",
+  "ax": "heading: 自提站服务时间\nstrong: 新月站\n正常开放\n[1] link 查询时间\n新月站 正常开放 查询时间\nstrong: 南苑站\n正常开放\n[2] link 查询时间\n南苑站 正常开放 查询时间\nstrong: 长桥站\n暂停服务\n查询时间\nstrong: 春江站\n正常开放\n[3] link 查询时间\n春江站 正常开放 查询时间",
+  "elements": [
+    {
+      "id": 1,
+      "role": "link",
+      "name": "查询时间",
+      "text": "查询时间",
+      "context": "新月站 正常开放 查询时间",
+      "value": "",
+      "href": "https://schedule.webpilot.test/point/3",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 625.0,
+        "y": 110.0,
+        "width": 72.0,
+        "height": 25.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    },
+    {
+      "id": 2,
+      "role": "link",
+      "name": "查询时间",
+      "text": "查询时间",
+      "context": "南苑站 正常开放 查询时间",
+      "value": "",
+      "href": "https://schedule.webpilot.test/point/2",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 625.0,
+        "y": 172.0,
+        "width": 72.0,
+        "height": 25.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    },
+    {
+      "id": 3,
+      "role": "link",
+      "name": "查询时间",
+      "text": "查询时间",
+      "context": "春江站 正常开放 查询时间",
+      "value": "",
+      "href": "https://schedule.webpilot.test/point/0",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 625.0,
+        "y": 296.0,
+        "width": 72.0,
+        "height": 25.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    }
+  ],
+  "unnumbered": [
+    {
+      "name": "查询时间",
+      "row": "长桥站 暂停服务 查询时间"
+    }
+  ],
+  "width": 780,
+  "height": 460,
+  "scroll_y": 0,
+  "document_height": 460,
+  "fingerprint": "17ec33aaa6b9b6212cb1c8b3",
+  "channels": [
+    "dom",
+    "ax"
+  ],
+  "rationale": "",
+  "truncated": false,
+  "modal": false
+}

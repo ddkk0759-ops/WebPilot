@@ -1,0 +1,35 @@
+{
+  "source": "10ba566a591f9f89c1ee106a57ddc28a0b49658f5ec58e85c9e6156dd9583544",
+  "runner": "ff6fff82d9efbed18c1d022990bae406c886cd45f673427d91ab2a48364751a9",
+  "policy": "model",
+  "seeds": [
+    4211,
+    4217,
+    4229
+  ],
+  "budget": {
+    "steps": 16,
+    "seconds": 180.0,
+    "tokens": 80000,
+    "replans": 4,
+    "action_ms": 2500,
+    "context_chars": 6200
+  },
+  "runtime": {
+    "python": "3.11.18",
+    "os": "Darwin 25.6.0",
+    "machine": "arm64",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4",
+    "webpilot": "0.1.0",
+    "model": "qwen3-vl-4b",
+    "backend": "local",
+    "temperature": "0",
+    "response_format": "json_object",
+    "model_timeout": "45.0",
+    "max_output": "380",
+    "context_window": "5120",
+    "input_price": "None",
+    "output_price": "None"
+  }
+}

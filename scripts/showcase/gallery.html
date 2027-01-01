@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-%%DIGEST%%'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="%%BRAND%%">
+  <title>任务回放 · WebPilot</title>
+  <style>%%CSS%%</style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="index.html"><img src="%%BRAND%%" alt="" width="33" height="33">WebPilot</a>
+      <nav aria-label="演示导航">
+        <a href="index.html">80 秒导览</a>
+        <a href="targets.html">控件定位实验</a>
+        <a href="verification.html">回答核验实验</a>
+        <a href="report.html#reports/lab-optimized">评测报告</a>
+        <a href="brief.html">一页简介</a>
+      </nav>
+    </header>
+    <main>
+      <h1>任务回放</h1>
+      <p class="intro">从真实浏览器记录中选一个任务，逐步查看网页、决策、用量和验收依据。</p>
+      <div class="tools" hidden>
+        <div id="filters" role="group" aria-label="按运行特征筛选">
+          <button type="button" data-filter="all">全部</button>
+          <button type="button" data-filter="model">模型决策</button>
+          <button type="button" data-filter="image">有图像输入</button>
+          <button type="button" data-filter="replan">发生过重规划</button>
+          <button type="button" data-filter="local">规则演练</button>
+          <button type="button" data-filter="failed">未通过</button>
+        </div>
+        <div role="status" aria-live="polite" id="count">共 %%COUNT%% 个任务</div>
+      </div>
+      <div class="grid">%%CARDS%%</div>
+    </main>
+    <footer>
+      <p>回放显示每步动作前的页面。模型输入图像数只计算发送给模型的截图，可能少于回放画面数。</p>
+      <p>这里的样例单独录制，不计入正式评测。完整的对照实验和失败记录见<a href="report.html#reports/lab-optimized">评测报告</a>。</p>
+    </footer>
+  </div>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>

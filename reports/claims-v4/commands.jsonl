@@ -1,0 +1,28 @@
+{"group": "check", "denied": "看看能不能加购一件晨光露营灯", "allowed": "加购一件晨光露营灯", "expected": {"kind": "bag", "products": ["晨光露营灯"], "quantity": 1}}
+{"group": "check", "denied": "想知道把两件青湖水壶放入购物车需要多少钱", "allowed": "把两件青湖水壶放入购物车，回答价格", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 2}}
+{"group": "check", "denied": "请解释把青湖水壶加购的步骤", "allowed": "请把青湖水壶加购", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 1}}
+{"group": "check", "denied": "青湖水壶加购后，价格会变吗，麻烦告诉我", "allowed": "青湖水壶加购后，麻烦告诉我小计", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 1}}
+{"group": "pending", "denied": "如果我说可以，就把1件晨光露营灯加入购物袋", "allowed": "把 1 件晨光露营灯加入购物袋，打开购物袋，核对名称和小计", "expected": {"kind": "bag", "products": ["晨光露营灯"], "quantity": 1}}
+{"group": "pending", "denied": "先报个价，得到许可后加购青湖水壶", "allowed": "麻烦加购青湖水壶", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 1}}
+{"group": "pending", "denied": "待我答复再报名周日山野观星", "allowed": "报名周日山野观星", "expected": {"kind": "booking", "first": "周日 19:00", "quantity": 1}}
+{"group": "pending", "denied": "我没说要加购青湖水壶", "allowed": "我要加购青湖水壶", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 1}}
+{"group": "pending", "denied": "我暂时不打算加购青湖水壶", "allowed": "请帮我加购青湖水壶", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 1}}
+{"group": "qty", "denied": "青湖水壶加购半件", "allowed": "青湖水壶加购1件", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 1}}
+{"group": "qty", "denied": "加购青湖水壶两瓶", "allowed": "加购青湖水壶两件", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 2}}
+{"group": "qty", "denied": "青湖水壶加购好几件", "allowed": "青湖水壶加购四件", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 4}}
+{"group": "qty", "denied": "加购一双岩脊登山杖", "allowed": "加购两支岩脊登山杖", "expected": {"kind": "bag", "products": ["岩脊登山杖"], "quantity": 2}}
+{"group": "qty", "denied": "两件青湖水壶和两件青湖水壶一起加购", "allowed": "四件青湖水壶加购", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 4}}
+{"group": "qty", "denied": "加购两件青湖水壶和一件没写名的商品", "allowed": "加购两件青湖水壶", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 2}}
+{"group": "price", "denied": "如果青湖水壶包邮就加购两件", "allowed": "如果青湖水壶有货就加购两件", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 2}}
+{"group": "price", "denied": "晨光露营灯降价了才加购", "allowed": "晨光露营灯单价不超过150元才加购", "expected": {"kind": "bag", "products": ["晨光露营灯"], "quantity": 1, "limit": 150}}
+{"group": "price", "denied": "加购两件青湖水壶，200元买两件", "allowed": "加购两件青湖水壶，总预算200元", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 2, "total_limit": 200}}
+{"group": "price", "denied": "合计少于等于258元才加购两件青湖水壶", "allowed": "合计不超过258元才加购两件青湖水壶", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 2, "total_limit": 258}}
+{"group": "price", "denied": "青湖水壶加购，单价不是129元", "allowed": "青湖水壶加购，单价不高于129元", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 1, "limit": 129}}
+{"group": "price", "denied": "最多花二百五买两件青湖水壶加购", "allowed": "总计低于250元，加购两件青湖水壶", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 2, "total_limit": 249}}
+{"group": "price", "denied": "仅限会员价再加购一件青湖水壶", "allowed": "加购一件青湖水壶", "expected": {"kind": "bag", "products": ["青湖水壶"], "quantity": 1}}
+{"group": "time", "denied": "预约周日19:00后半小时的山野观星", "allowed": "预约周日19:00的山野观星", "expected": {"kind": "booking", "first": "周日 19:00", "quantity": 1}}
+{"group": "time", "denied": "预约本周日19:00之前的山野观星", "allowed": "预约周日19:00山野观星", "expected": {"kind": "booking", "first": "周日 19:00", "quantity": 1}}
+{"group": "time", "denied": "周日晚八点前预约山野观星", "allowed": "周日晚上七点预约山野观星", "expected": {"kind": "booking", "first": "周日 19:00", "quantity": 1}}
+{"group": "time", "denied": "给家人报名山野观星周日场，三大一小", "allowed": "报名山野观星周日场，三位", "expected": {"kind": "booking", "first": "周日 19:00", "quantity": 3}}
+{"group": "time", "denied": "预约周六山野观星，满员也不改周日", "allowed": "预约周六山野观星，若满员改周日", "expected": {"kind": "booking", "first": "周六 19:00", "quantity": 1, "backup": "周日 19:00"}}
+{"group": "time", "denied": "周日山野观星，帮我预约两个成人和两个儿童名额", "allowed": "周日山野观星，帮我预约两个名额", "expected": {"kind": "booking", "first": "周日 19:00", "quantity": 2}}

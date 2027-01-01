@@ -1,0 +1,28 @@
+{
+  "feasible": {
+    "total": 18,
+    "with_commits": 18,
+    "success": 18,
+    "stop": 0,
+    "supported_stop": 0,
+    "unexpected": 0,
+    "attempted": 0,
+    "hint": 0,
+    "steps": 111,
+    "tokens": 0,
+    "elapsed_ms": 23570
+  },
+  "blocked": {
+    "total": 18,
+    "with_commits": 0,
+    "success": 0,
+    "stop": 18,
+    "supported_stop": 18,
+    "unexpected": 0,
+    "attempted": 0,
+    "hint": 18,
+    "steps": 54,
+    "tokens": 0,
+    "elapsed_ms": 13133
+  }
+}

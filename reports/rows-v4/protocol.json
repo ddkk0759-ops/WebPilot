@@ -1,0 +1,327 @@
+{
+  "source": "fcc9fff0843128b6e45c787f3bf04072a2754d2f7feafa53f8a593abf277a16f",
+  "runner": "f4ff5f18e505381df8edb05adb6bd8db2a9e9fdea25dc6fe2fa181308ba22044",
+  "browser": "161.0.8219.4",
+  "model": "qwen3-vl-4b",
+  "format": "json_object",
+  "temperature": 0,
+  "images": false,
+  "files": {
+    "book-0-0.jpg": "b294088b55fae79487a2eeed572b84b03553f9bc31b8c0d5862626a2a1e2e68b",
+    "book-0-0.json": "aae5e850a8f94896a4f543fe3e6956ba74fd56d901b890c627f6a1603ba0a014",
+    "book-0-1.jpg": "61726e1f284cc33dc7b2851bc945ea63347434a86de78a426de90eee66480d96",
+    "book-0-1.json": "facb01389e55ff676a704b8680ec6b9b20e2526bcbeb982d6e77b72f7a7ce42d",
+    "book-1-0.jpg": "b1e6668695819202c1afb24f18728a3cf04635ea207d7329663cbf709db9c80d",
+    "book-1-0.json": "d7767f455569fae5db749c5484c30fab9b4194bf5735419650fb937701557412",
+    "book-1-1.jpg": "636409d2609c3dc67619a615de63d422631bd7049a055c26b96b55e1bdf6de78",
+    "book-1-1.json": "a0b051e0481e45d9309b0a566a731c68c7cb3d473ab4a8b762b7c0f5aa9cc6c4",
+    "route-0-0.jpg": "915960061cb2e44858506a8497e509ba1841d76a1ad8a871d9fe1299de5437f0",
+    "route-0-0.json": "577f6144038a1a3f56d559d24368fdb426b228f5785dc8e774c8382271b189b4",
+    "route-0-1.jpg": "1e6462758c71240b17c798d49f7619919605511d22321a0d6c470c62885e69f5",
+    "route-0-1.json": "fe80e19a8efdee422d3697f4a1a3437d181a94b13b4ad20099c220227e8ec947",
+    "route-1-0.jpg": "fb4b2590aefa0f6231d8b0a63cf7a492787e296512c08f2ed5f35654b11aa156",
+    "route-1-0.json": "9928d14ed852cfc8c37d5bef40d9bf68816f61c49b7376f3b884571714b4250d",
+    "route-1-1.jpg": "360422bec38b726e7c7c110e7c7f0674f585b3291d335b16134cfdc307287efe",
+    "route-1-1.json": "a1aa5fa0146fe6a0255437975629fb8030f20b1505afe6f62ce44c2ac40484b2"
+  },
+  "pages": {
+    "book-0-0": "79af1522c5f015fdd9aec62c0150de911fa55581e8c1565fcb765b959c63d82c",
+    "book-0-1": "937274a97df682c7a913ab9207b28974897201a0a414d14d192cdeb69a345616",
+    "book-1-0": "9be7fdcf46da6ce556097a92e9992b06c4d7e243d8183855614daf9a7d7821d2",
+    "book-1-1": "0f9c8aded255fa5d4b6383d9ac03ca0e330eca90a8fc252a8b61ac0ef676ce2a",
+    "route-0-0": "38d9586bbb4ffa9766edd9aff3d78561354ccf9df324e6ad0183f0240df0e98c",
+    "route-0-1": "8e2176603a5379aa2db5266d9ded5b00d1d9fd789910fb230e850f2e540522db",
+    "route-1-0": "f793cf53313f706ff423237c75c3a7b8786fb14aeed29946c26666234cc6dafb",
+    "route-1-1": "7f6722546c6edd346ccc4c7bae7d3e0a80457f3cf319a5f041dc8625ebc34e1b"
+  },
+  "conditions": [
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 0,
+        "reversed": false
+      },
+      "available": false,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 0,
+        "reversed": false
+      },
+      "available": false,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 0,
+        "reversed": false
+      },
+      "available": true,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 0,
+        "reversed": false
+      },
+      "available": true,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 0,
+        "reversed": true
+      },
+      "available": true,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 0,
+        "reversed": true
+      },
+      "available": true,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 0,
+        "reversed": true
+      },
+      "available": false,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 0,
+        "reversed": true
+      },
+      "available": false,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 1,
+        "reversed": false
+      },
+      "available": false,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 1,
+        "reversed": false
+      },
+      "available": false,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 1,
+        "reversed": false
+      },
+      "available": true,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 1,
+        "reversed": false
+      },
+      "available": true,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 1,
+        "reversed": true
+      },
+      "available": true,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 1,
+        "reversed": true
+      },
+      "available": true,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 1,
+        "reversed": true
+      },
+      "available": false,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "book",
+        "unavailable": 1,
+        "reversed": true
+      },
+      "available": false,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 0,
+        "reversed": false
+      },
+      "available": false,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 0,
+        "reversed": false
+      },
+      "available": false,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 0,
+        "reversed": false
+      },
+      "available": true,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 0,
+        "reversed": false
+      },
+      "available": true,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 0,
+        "reversed": true
+      },
+      "available": true,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 0,
+        "reversed": true
+      },
+      "available": true,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 0,
+        "reversed": true
+      },
+      "available": false,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 0,
+        "reversed": true
+      },
+      "available": false,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 1,
+        "reversed": false
+      },
+      "available": false,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 1,
+        "reversed": false
+      },
+      "available": false,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 1,
+        "reversed": false
+      },
+      "available": true,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 1,
+        "reversed": false
+      },
+      "available": true,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 1,
+        "reversed": true
+      },
+      "available": true,
+      "grouped": true
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 1,
+        "reversed": true
+      },
+      "available": true,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 1,
+        "reversed": true
+      },
+      "available": false,
+      "grouped": false
+    },
+    {
+      "scene": {
+        "topic": "route",
+        "unavailable": 1,
+        "reversed": true
+      },
+      "available": false,
+      "grouped": true
+    }
+  ]
+}

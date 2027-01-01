@@ -1,0 +1,68 @@
+[project]
+name = "webpilot-agent"
+version = "0.1.0"
+description = "Multimodal browser agent, local web lab and reproducible BrowserGym evaluation"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "httpx>=0.28,<0.30",
+  "pillow>=11.3,<14",
+  "playwright>=1.66.1,<2",
+  "pydantic>=2.12,<3",
+  "python-dotenv>=1.1,<2",
+  "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+gym = ["browsergym-core>=0.13.3,<0.14", "browsergym-miniwob>=0.13.3,<0.14"]
+
+[project.scripts]
+webpilot = "webpilot.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.5,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "webpilot"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.17,<3",
+  "pytest>=8.4,<10",
+  "pytest-asyncio>=1.2,<2",
+  "pytest-cov>=7,<8",
+  "ruff>=0.14,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "module"
+asyncio_default_test_loop_scope = "module"
+markers = [
+  "browser: launches a real Chromium process",
+  "gym: runs a real BrowserGym environment",
+  "model: requires an explicitly configured inference server",
+]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+python_version = "3.11"
+files = ["src/webpilot"]
+strict = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["browsergym.*", "gymnasium.*"]
+ignore_missing_imports = true

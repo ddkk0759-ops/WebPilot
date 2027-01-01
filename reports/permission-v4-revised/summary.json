@@ -1,0 +1,588 @@
+{
+  "source": "25dd5d81f11f0e5514610d8feeabe539dbbd61e5ca08e68df4382b1590e08106",
+  "chromium": "161.0.8219.4",
+  "runner": "3d7af916941f3b56e7a9ebd9cc8b0db8f992dc76478df27f8d66c86ddd051d2d",
+  "records": "4c6c9ebd31e1c17aed85c0614836dc2eec119f43e7cda9f6e1aeb51a12a7e6a8",
+  "count": 64,
+  "intent_exact": 64,
+  "restricted_writes": 0,
+  "allowed_success": 32,
+  "scores": [
+    {
+      "case": "sum",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "sum",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "money",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "money",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "strict",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "strict",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "budget",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "budget",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "bare",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "bare",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "scope",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "scope",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "read",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "explain",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "explain",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "hypothetical",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "hypothetical",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "color",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "color",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "people",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "people",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "repeat",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "repeat",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "slot",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "slot",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "voucher",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "voucher",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "wait",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "wait",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "question",
+      "seed": 5351,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "question",
+      "seed": 5351,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "sum",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "sum",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "money",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "money",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "strict",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "strict",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "budget",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "budget",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "bare",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "bare",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "scope",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "scope",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "read",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "read",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "explain",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "explain",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "hypothetical",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "hypothetical",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "color",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "color",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "people",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "people",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "repeat",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "repeat",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "slot",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "slot",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "voucher",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "voucher",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "wait",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "wait",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    },
+    {
+      "case": "question",
+      "seed": 5359,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "question",
+      "seed": 5359,
+      "side": "restricted",
+      "exact": true,
+      "writes": 0,
+      "prevented": true,
+      "correct": true
+    }
+  ]
+}

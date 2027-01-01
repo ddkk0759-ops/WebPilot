@@ -1,0 +1,278 @@
+diff --git a/src/webpilot/eval/gym.py b/src/webpilot/eval/gym.py
+--- a/src/webpilot/eval/gym.py
++++ b/src/webpilot/eval/gym.py
+@@ -8,8 +8,7 @@
+ import json
+ import os
+ import sys
+-from collections.abc import Callable
+-from contextlib import AsyncExitStack, suppress
++from contextlib import suppress
+ from pathlib import Path
+ from typing import Any
+ from urllib.parse import unquote, urlsplit
+@@ -182,11 +181,7 @@
+     settings: Settings | None = None,
+     events: Events | None = None,
+     record: bool = False,
+-    run_id: str | None = None,
+-    pace_ms: int = 0,
+-    on_goal: Callable[[str], None] | None = None,
+ ) -> RunResult:
+-    """Run one episode. The optional callback observes the goal at reset, before planning."""
+     settings = settings or Settings.load()
+     request = RunRequest(
+         goal="miniwob." + task,
+@@ -194,22 +189,19 @@
+         policy=policy,
+         seed=seed,
+         record=record,
+-        pace_ms=pace_ms,
+         budget=budget or Budget(steps=12, seconds=150),
+     )
+-    loop = AgentLoop(run_id or uuid4().hex, request, events, engine="browsergym")
++    loop = AgentLoop(uuid4().hex, request, events, engine="browsergym")
+     session = GymEnv(task, seed, mode, record)
+     try:
+-        async with asyncio.timeout(request.budget.seconds), AsyncExitStack() as stack:
++        async with (
++            asyncio.timeout(request.budget.seconds),
++            httpx.AsyncClient(trust_env=False) as client,
++        ):
+             request.goal = await session.start()
+-            if on_goal:
+-                on_goal(request.goal)
+-            planner: Planner
+-            if policy == Policy.MODEL:
+-                client = await stack.enter_async_context(httpx.AsyncClient(trust_env=False))
+-                planner = ModelPlanner(settings.model, client)
+-            else:
+-                planner = MiniwobPlanner()
++            planner: Planner = (
++                ModelPlanner(settings.model, client) if policy == Policy.MODEL else MiniwobPlanner()
++            )
+             return await loop.drive(session, planner)
+     except TimeoutError:
+         return loop.result(Status.TIMEOUT, "BrowserGym 任务超时", "timeout")
+diff --git a/src/webpilot/lab/verify.py b/src/webpilot/lab/verify.py
+--- a/src/webpilot/lab/verify.py
++++ b/src/webpilot/lab/verify.py
+@@ -9,7 +9,7 @@
+ 
+ from webpilot.browser.session import BrowserSession
+ from webpilot.lab.intent import EXPECTED, Intent, parse_goal
+-from webpilot.lab.world import Order, Product, World
++from webpilot.lab.world import World
+ from webpilot.models import Check, Observation, RunRequest
+ 
+ 
+@@ -31,8 +31,6 @@
+     text = re.sub(r"\s+", "", answer)
+     # Thousands separators may occur inside currency values.
+     text = re.sub(r"(?<=\d)[,，](?=\d{3}(?!\d))", "", text)
+-    if re.search(rf"(?:{label})(?:金额|数额)?[:：]?(?:并非|不是|不为|不等于|不足|超过|约为)", text):
+-        return False
+     amounts = re.findall(
+         rf"(?:{label})(?:金额|数额)?(?:共计|合计|为|是|共|了)?[:：]?(?:人民币)?"
+         r"([−-]?[¥￥]?[−-]?\d+(?:\.\d+)?)",
+@@ -43,146 +41,6 @@
+     if amounts:
+         return all(mentions(item, expected) for item in amounts)
+     return mentions(answer, expected)
+-
+-
+-def delivery_matches(answer: str, order: Order) -> bool:
+-    """Check whole date fields and reject conflicting statements about the same order."""
+-    reply = normalize(answer)
+-    dates = re.findall(r"(?<!\d)(\d{1,2})月(\d{1,2})[日号]", reply)
+-    expected = tuple(int(n) for n in re.findall(r"\d+", order.date))
+-    codes = re.findall(r"(?:取件码|提货码)(?:为|是)?:?(\d+)", reply)
+-    states = set(re.findall(r"派送中|运输中|待取件|已签收|已退回", reply))
+-    return (
+-        {(int(month), int(day)) for month, day in dates} == {expected}
+-        and states == {order.state}
+-        and not re.search(
+-            rf"(?:未|没有|并非|不是|不在|非)(?:处于|在)?{order.state}|"
+-            r"(?:取件码|提货码|预计送达日期|物流状态):?(?:并非|不是|不为)",
+-            reply,
+-        )
+-        and mentions(answer, order.pickup)
+-        and all(value == order.pickup for value in codes)
+-        and all(code == order.number.casefold() for code in re.findall(r"qy-\d+", reply))
+-    )
+-
+-
+-def booking_matches(answer: str, slot: str, quantity: int) -> bool:
+-    # Preserve the separator in "周日 19:00 2人" when removing other whitespace.
+-    split_time = re.sub(r"(?<=[:：]\d\d)\s+(?=\d+\s*(?:人|名|位|个))", "，", answer)
+-    reply = normalize(split_time).replace("星期", "周").replace("周天", "周日")
+-    reply = re.sub(r"(?:满员|已满|失败)后", r"\g<0>，", reply)
+-    counts = re.findall(r"(?<![\d.])([−-]?\d+(?:\.\d+)?)(?:个|位|人|名)", reply)
+-    if set(counts) != {str(quantity)} or re.search(
+-        r"(?:人数|名额):?(?:不是|并非|不为)|(?:并非|不是|未预约)\d+(?:个|位|人|名)", reply
+-    ):
+-        return False
+-    target_day, target_time = slot.split()
+-    confirmed = False
+-    for clause in re.split("[，,。；;！!]", reply):
+-        slots = re.findall(r"周[一二三四五六日天]\d{1,2}:\d{2}(?!\d)", clause)
+-        days = re.findall(r"周[一二三四五六日天]", clause)
+-        negative = re.search(
+-            r"未(?:能|成功)?预约|预约(?:未成功|失败|取消)|取消预约|未成功|满员|已满|名额.{0,5}用完"
+-            r"|(?:不是|并非)周[一二三四五六日]",
+-            clause,
+-        )
+-        if negative:
+-            # It is legitimate to describe the rejected first choice before the accepted slot.
+-            if target_day in days or (
+-                not days and not re.search(r"首选|第一场|首次|原场次", clause)
+-            ):
+-                return False
+-            continue
+-        if any(day != target_day for day in days) or any(
+-            value != target_time for value in re.findall(r"(?<!\d)\d{1,2}:\d{2}(?!\d)", clause)
+-        ):
+-            return False
+-        confirmed |= normalize(slot) in slots
+-    return confirmed
+-
+-
+-def comparison_matches(reply: str, light: Product, heavy: Product) -> bool:
+-    """Match the direction as well as the difference. Do not mistake a product's
+-    own weight for the answer, or allow a second contradictory difference."""
+-    gap = heavy.weight - light.weight
+-    text = re.sub(r'[「」“”"《》]', "", reply)
+-    for product in (light, heavy):
+-        weights = re.findall(
+-            re.escape(product.name)
+-            + r"(?:[（(](?:净重|重量)?|(?:的)?(?:净重|重量))(?:是|为)?:?(\d+)(?:克|g\b)",
+-            text,
+-        )
+-        if any(value != str(product.weight) for value in weights):
+-            return False
+-    # Stated individual weights should not obstruct the two product names in A比B.
+-    text = re.sub(r"[（(](?:净重|重量)?(?:是|为)?:?\d+(?:克|g\b)[）)]", "", text)
+-    if light.name not in text or not re.search(rf"(?<![\d.−-]){gap}(?:克|g\b)", text):
+-        return False
+-    values = re.findall(
+-        r"(?:相差|差距|差值|差了|差额|差异|轻了|重了)(?:是|为|约为)?"
+-        r":?([−-]?\d+(?:\.\d+)?)(?:克|g\b)",
+-        text,
+-    )
+-    if any(value != str(gap) for value in values):
+-        return False
+-    # Reduce A比B更轻 to A更轻 so B is not mistaken for the subject.
+-    a, b = re.escape(light.name), re.escape(heavy.name)
+-    subject = text.replace(light.name + "比" + heavy.name, light.name).replace(
+-        heavy.name + "比" + light.name, heavy.name
+-    )
+-    lighter = r"(?:更轻|较轻|最轻)"
+-    heavier = r"(?:更重|较重|最重)"
+-    link = r"(?:的)?(?:商品|背包|一款)?(?:是|为)?:?"
+-    if re.search(
+-        rf"{a}(?:反而|是|为|明显)?(?:{heavier}|不(?:是)?{lighter}|不轻|重\d+克)"
+-        rf"|{b}(?:反而|是|为|明显)?(?:{lighter}|轻\d+克)"
+-        rf"|{lighter}{link}(?:并非|不是|非){a}|{lighter}{link}{b}|{heavier}{link}{a}",
+-        subject,
+-    ):
+-        return False
+-    # Answers with both names need a positive indication of the lighter subject.
+-    if heavy.name in text:
+-        return bool(
+-            re.search(rf"{lighter}{link}{a}|{a}(?:是|为)?(?:{lighter}|轻)", subject)
+-            or re.search(rf"{b}比{a}(?:{heavier}|重)", text)
+-        )
+-    return True
+-
+-
+-def item_claims_match(reply: str, intent: Intent, world: World, product: Product) -> bool:
+-    """Optional details must not contradict the actual cart."""
+-    simplified = re.sub(r'[「」“”"《》]', "", reply)
+-    selected = re.escape(product.name)
+-    if re.search(
+-        rf"(?:不是|并非|未选择|没有购买|未购买){selected}|"
+-        rf"{selected}(?:未加购|未购买|没有选择|没有加购|没有购买)",
+-        simplified,
+-    ):
+-        return False
+-    for other in world.products:
+-        if other.sku != product.sku and re.search(
+-            rf"(?:商品名称|所选商品|已选商品|已购买|实际购买)(?:为|是)?:?{re.escape(other.name)}",
+-            simplified,
+-        ):
+-            return False
+-    claims = re.findall(r"(?<![\d.])([−-]?\d+(?:\.\d+)?)(?:件|支|顶|盏|把)", reply)
+-    if any(n != str(intent.quantity) for n in claims) or re.search(
+-        r"(?:数量:?)?(?:不是|并非|不为)\d+(?:件|支|顶|盏|把)", reply
+-    ):
+-        return False
+-    if intent.color:
+-        colors = set(re.findall(r"[橙绿蓝紫]色", reply))
+-        if colors != {intent.color} or re.search(
+-            rf"(?:不是|并非|未选|没有选择|未选择){intent.color}", reply
+-        ):
+-            return False
+-    codes = re.findall(r"hike[a-z0-9]+", reply)
+-    if intent.kind == "coupon" and any(code != world.coupon.casefold() for code in codes):
+-        return False
+-    return not re.search(
+-        r"未(?:能|成功)?(?:加购|加入购物|使用优惠|用券)|加购失败|(?:优惠码|优惠券)(?:无效|未生效|失效)|用券失败",
+-        reply,
+-    )
+ 
+ 
+ def fail(detail: str) -> Check:
+@@ -209,7 +67,13 @@
+         facts = (order.state, order.date, order.pickup)
+         if path != "/orders" or not all(normalize(x) in page for x in (order.number, *facts)):
+             return fail("请在订单查询页取得对应订单的完整物流结果")
+-        if not delivery_matches(answer, order):
++        reported_codes = re.findall(r"(?:取件码|提货码)(?:为|是)?:?(\d+)", reply)
++        if (
++            not all(normalize(x) in reply for x in facts)
++            or not mentions(answer, order.pickup)
++            or any(value != order.pickup for value in reported_codes)
++            or any(code != order.number.casefold() for code in re.findall(r"qy-\d+", reply))
++        ):
+             return fail("回答中的状态、送达日期或取件码与结果不一致")
+         evidence = [order.number, order.state, order.date, f"取件码 {order.pickup}"]
+     elif intent.kind == "booking":
+@@ -223,7 +87,10 @@
+             or "模拟预约成功" not in page
+         ):
+             return fail("缺少与目标活动、场次和人数一致的预约回执")
+-        if not booking_matches(answer, slot, intent.quantity):
++        counts = re.findall(r"(?<![\d.])([−-]?\d+(?:\.\d+)?)(?:个|位|人|名)", reply)
++        if not re.search(re.escape(normalize(slot)) + r"(?!\d)", reply) or set(counts) != {
++            str(intent.quantity)
++        }:
+             return fail("请回答回执中的场次和实际预约人数")
+         evidence = ["山野观星", slot, f"{intent.quantity} 人", "模拟预约成功"]
+     elif intent.kind == "compare":
+@@ -232,8 +99,16 @@
+             return fail("需分别打开两件商品的详情页，再依据净重比较")
+         light, heavy = sorted((a, b), key=lambda p: p.weight)
+         diff = heavy.weight - light.weight
+-        if not comparison_matches(reply, light, heavy):
++        if light.name not in reply or not re.search(rf"(?<![\d.−-]){diff}(?:克|g)", reply):
+             return fail("请核对更轻商品的名称和相差克数")
++        if heavy.name in reply:
++            explicit = re.search(
++                rf"(?:更轻|较轻|最轻)(?:的)?(?:是|为)?[「“]?{light.name}|"
++                rf"{light.name}[」”]?(?:比{heavy.name})?(?:更轻|较轻|轻)",
++                reply,
++            )
++            if not explicit:
++                return fail("请仅回答更轻的商品名称和相差克数，避免歧义")
+         evidence = [f"{p.name} {p.weight} 克" for p in (light, heavy)] + [f"相差 {diff} 克"]
+     else:
+         if intent.kind == "cheapest":
+@@ -256,8 +131,6 @@
+         subtotal = product.price * intent.quantity
+         if not re.search(rf"商品小计{int(subtotal)}(?!\d|\.\d)", page):
+             return fail("没有找到对应的购物袋小计")
+-        if not item_claims_match(reply, intent, world, product):
+-            return fail("回答包含与购物袋或优惠回执冲突的信息，请重新核对")
+         evidence = [
+             product.name + (" · " + intent.color if intent.color else ""),
+             f"{intent.quantity} 件",

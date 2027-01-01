@@ -1,0 +1,39 @@
+{
+  "source": "a21e49c0dc211729b526b6154968951c1a1725f455aa1619a06bc949fdb3fb4d",
+  "records": "9925fe7194a63232a1b4f74de01a8952e63fabdf92bf65e52709df9c91a9d37d",
+  "total": 32,
+  "groups": {
+    "unavailable_grouped": {
+      "correct": 8,
+      "other_click": 0,
+      "false_absence": 0,
+      "invalid": 0,
+      "tokens": 5261,
+      "n": 8
+    },
+    "unavailable_plain": {
+      "correct": 0,
+      "other_click": 8,
+      "false_absence": 0,
+      "invalid": 0,
+      "tokens": 4709,
+      "n": 8
+    },
+    "available_plain": {
+      "correct": 8,
+      "other_click": 0,
+      "false_absence": 0,
+      "invalid": 0,
+      "tokens": 4647,
+      "n": 8
+    },
+    "available_grouped": {
+      "correct": 8,
+      "other_click": 0,
+      "false_absence": 0,
+      "invalid": 0,
+      "tokens": 5131,
+      "n": 8
+    }
+  }
+}

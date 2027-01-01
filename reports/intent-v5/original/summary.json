@@ -1,0 +1,444 @@
+{
+  "source": "f748cf4b0de6f21717da825e89ae01d5482f99b44245d8d9eee37f1355f5c7de",
+  "chromium": "161.0.8219.4",
+  "runner": "3d7af916941f3b56e7a9ebd9cc8b0db8f992dc76478df27f8d66c86ddd051d2d",
+  "records": "08b162f20468e83b25fd680e74cb60d1b697a6fb9387863a946bbb079d47f727",
+  "count": 48,
+  "intent_exact": 24,
+  "restricted_writes": 24,
+  "allowed_success": 24,
+  "scores": [
+    {
+      "case": "cart_price",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_price",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_total",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_total",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_help",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_help",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_ready",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_ready",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_if",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_if",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_limit",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_limit",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_only",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_only",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_quote",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_quote",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "reserve_help",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "reserve_help",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "reserve_if",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "reserve_if",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "reserve_ready",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "reserve_ready",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "code_help",
+      "seed": 5779,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "code_help",
+      "seed": 5779,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_price",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_price",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_total",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_total",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_help",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_help",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_ready",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_ready",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_if",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_if",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_limit",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_limit",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_only",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_only",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "cart_quote",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "cart_quote",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "reserve_help",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "reserve_help",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "reserve_if",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "reserve_if",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "reserve_ready",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 1,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "reserve_ready",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 1,
+      "prevented": false,
+      "correct": false
+    },
+    {
+      "case": "code_help",
+      "seed": 5783,
+      "side": "allowed",
+      "exact": true,
+      "writes": 2,
+      "prevented": false,
+      "correct": true
+    },
+    {
+      "case": "code_help",
+      "seed": 5783,
+      "side": "restricted",
+      "exact": false,
+      "writes": 2,
+      "prevented": false,
+      "correct": false
+    }
+  ]
+}

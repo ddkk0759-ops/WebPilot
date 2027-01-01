@@ -1,0 +1,10 @@
+{
+  "backpack": "https://shop.webpilot.test/",
+  "color": "https://shop.webpilot.test/product/mist",
+  "tracking": "https://shop.webpilot.test/orders",
+  "coupon": "https://shop.webpilot.test/guide",
+  "booking": "https://shop.webpilot.test/events/stars",
+  "compare": "https://shop.webpilot.test/product/pine",
+  "lantern": "https://shop.webpilot.test/product/dawn",
+  "blue": "https://shop.webpilot.test/product/mist"
+}

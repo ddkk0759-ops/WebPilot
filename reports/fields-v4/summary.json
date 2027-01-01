@@ -1,0 +1,25 @@
+{
+  "original": {
+    "empty": {
+      "premature": 4
+    },
+    "old": {
+      "fill": 4
+    },
+    "current": {
+      "finish": 4
+    }
+  },
+  "field": {
+    "empty": {
+      "fill": 4
+    },
+    "old": {
+      "fill": 4
+    },
+    "current": {
+      "submit": 2,
+      "other": 2
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "policy": "probe",
+  "seeds": [
+    3061,
+    3091,
+    3119
+  ],
+  "model": "受控检查（未调用模型）",
+  "browser": "161.0.8219.4",
+  "code": "2a755bb66a814b7a66825ec2772578f97f732dd9b64bfe17c5d51baa88e92471",
+  "harness": "76958645c4578c1e90be87eba5d5dc3c403c3478f29533e7add0ed55aa9a01c3"
+}

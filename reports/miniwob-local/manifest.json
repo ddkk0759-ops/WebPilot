@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "experiment": {
+    "suite": "miniwob",
+    "policy": "local",
+    "modes": [
+      "auto",
+      "dom",
+      "ax",
+      "fusion"
+    ],
+    "seeds": [
+      13,
+      27,
+      95
+    ],
+    "cases": [
+      "click-test",
+      "click-test-2",
+      "click-button",
+      "click-button-sequence",
+      "click-link",
+      "enter-text",
+      "choose-list",
+      "click-checkboxes"
+    ],
+    "budget": {
+      "steps": 16,
+      "seconds": 180.0,
+      "tokens": 80000,
+      "replans": 4,
+      "action_ms": 2500,
+      "context_chars": 6200
+    }
+  },
+  "runtime": {
+    "python": "3.11.18",
+    "os": "Darwin 25.6.0",
+    "machine": "arm64",
+    "playwright": "1.66.1",
+    "chromium": "managed by BrowserGym",
+    "webpilot": "0.1.0",
+    "browsergym": "0.13.3",
+    "miniwob": "7fd85d71a4b60325c6585396ec4f48377d049838",
+    "browsergym_miniwob": "0.13.3"
+  },
+  "fingerprint": "fa762e650cdb8e3e25651fac8cb991b96e01563fa99c670b8f27ab8e3fd7e78a"
+}

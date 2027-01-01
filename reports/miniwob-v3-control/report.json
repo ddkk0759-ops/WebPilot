@@ -1,0 +1,3352 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "experiment": {
+      "suite": "miniwob",
+      "policy": "model",
+      "modes": [
+        "auto"
+      ],
+      "seeds": [
+        7307,
+        7313,
+        7321,
+        7331,
+        7333
+      ],
+      "cases": [
+        "click-test",
+        "click-test-2",
+        "click-button",
+        "click-button-sequence",
+        "click-link",
+        "enter-text",
+        "choose-list",
+        "click-checkboxes"
+      ],
+      "budget": {
+        "steps": 16,
+        "seconds": 180.0,
+        "tokens": 80000,
+        "replans": 4,
+        "action_ms": 2500,
+        "context_chars": 6200
+      }
+    },
+    "runtime": {
+      "python": "3.11.18",
+      "os": "Darwin 25.6.0",
+      "machine": "arm64",
+      "playwright": "1.66.1",
+      "chromium": "managed by BrowserGym",
+      "webpilot": "0.1.0",
+      "browsergym": "0.13.3",
+      "miniwob": "7fd85d71a4b60325c6585396ec4f48377d049838",
+      "miniwob_sha256": "bcaae054aace49a97d57caaafaa2c57d0fd1d3f5a1d9ab87c0912b483e5cd74b",
+      "browsergym_miniwob": "0.13.3",
+      "model": "qwen3-vl-4b",
+      "backend": "local",
+      "temperature": "0",
+      "response_format": "json_object",
+      "model_timeout": "45.0",
+      "max_output": "380",
+      "context_window": "5120",
+      "input_price": "None",
+      "output_price": "None"
+    },
+    "fingerprint": "ecf0039c349634529934e29ac53a2ac24ce4bdeb735d84fa1ea1b8345e00222d"
+  },
+  "finished_at": "2026-12-30T12:16:41.569245Z",
+  "summaries": [
+    {
+      "mode": "auto",
+      "total": 40,
+      "passed": 37,
+      "success_rate": 0.925,
+      "mean_steps": 1.75,
+      "mean_actions": 1.6,
+      "success_steps": 1.595,
+      "mean_ms": 5463.77,
+      "p50_ms": 4407,
+      "p95_ms": 12006,
+      "replans": 8,
+      "loops": 5,
+      "relocations": 0,
+      "compressions": 0,
+      "vision_steps": 5,
+      "steps": 70,
+      "model_calls": 70,
+      "images": 5,
+      "input_tokens": 36524,
+      "output_tokens": 2588,
+      "mean_tokens": 977.8,
+      "estimated": false,
+      "total_cost_usd": 0.0,
+      "mean_cost_usd": 0.0,
+      "failures": {
+        "no_reward": 1,
+        "loop": 1,
+        "invalid_decision": 1
+      }
+    }
+  ],
+  "trials": [
+    {
+      "seed": 7307,
+      "case": "click-test",
+      "mode": "auto",
+      "result": {
+        "id": "336fbfa19e4847b1b26837ccd02db9c4",
+        "status": "succeeded",
+        "goal": "Click the button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test",
+            "seed=7307",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 83,
+          "elapsed_ms": 9047,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 434,
+            "output_tokens": 33,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "Click Me!",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 4208,
+          "observe_ms": 3,
+          "plan_ms": 3169,
+          "execute_ms": 1029,
+          "tokens": 467
+        }
+      ]
+    },
+    {
+      "seed": 7307,
+      "case": "click-test-2",
+      "mode": "auto",
+      "result": {
+        "id": "cbd3cbe64854498ba2b6ee0f26c865d3",
+        "status": "succeeded",
+        "goal": "Click button ONE.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test-2",
+            "seed=7307",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 94,
+          "elapsed_ms": 8992,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 440,
+            "output_tokens": 30,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 3382,
+          "observe_ms": 4,
+          "plan_ms": 2334,
+          "execute_ms": 1039,
+          "tokens": 470
+        }
+      ]
+    },
+    {
+      "seed": 7307,
+      "case": "click-button",
+      "mode": "auto",
+      "result": {
+        "id": "0b372586f329480a88b011042c3144c8",
+        "status": "failed",
+        "goal": "Click on the \"previous\" button.",
+        "answer": "",
+        "reason": "MiniWoB++ 环境已终止，奖励 0",
+        "check": {
+          "passed": false,
+          "detail": "MiniWoB++ 环境已终止，奖励 0",
+          "evidence": [
+            "browsergym/miniwob.click-button",
+            "seed=7307",
+            "reward=0"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 205,
+          "elapsed_ms": 13621,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 472,
+            "output_tokens": 32,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": "no_reward",
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击上一页按钮",
+          "tool": "click",
+          "element": "Previous",
+          "value": "",
+          "outcome": "no_reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 0",
+          "adapted": "",
+          "elapsed_ms": 6809,
+          "observe_ms": 5,
+          "plan_ms": 5547,
+          "execute_ms": 1249,
+          "tokens": 504
+        }
+      ]
+    },
+    {
+      "seed": 7307,
+      "case": "click-button-sequence",
+      "mode": "auto",
+      "result": {
+        "id": "ad0e2a49fd264910817b50a2c7a7ab11",
+        "status": "succeeded",
+        "goal": "Click button ONE, then click button TWO.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-button-sequence",
+            "seed=7307",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 398,
+          "elapsed_ms": 13679,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 982,
+            "output_tokens": 58,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3794,
+          "observe_ms": 8,
+          "plan_ms": 2794,
+          "execute_ms": 990,
+          "tokens": 500
+        },
+        {
+          "index": 2,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 TWO",
+          "tool": "click",
+          "element": "TWO",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2934,
+          "observe_ms": 1,
+          "plan_ms": 2070,
+          "execute_ms": 862,
+          "tokens": 540
+        }
+      ]
+    },
+    {
+      "seed": 7307,
+      "case": "click-link",
+      "mode": "auto",
+      "result": {
+        "id": "efffc586879240af9ea1289c7616c097",
+        "status": "succeeded",
+        "goal": "Click on the link \"ante\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-link",
+            "seed=7307",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 246,
+          "elapsed_ms": 8952,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 491,
+            "output_tokens": 29,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Link Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击链接",
+          "tool": "click",
+          "element": "ante",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2785,
+          "observe_ms": 5,
+          "plan_ms": 1915,
+          "execute_ms": 861,
+          "tokens": 520
+        }
+      ]
+    },
+    {
+      "seed": 7307,
+      "case": "enter-text",
+      "mode": "auto",
+      "result": {
+        "id": "91869fbc3e3e41f88ea75831eb74065f",
+        "status": "succeeded",
+        "goal": "Enter \"Kanesha\" into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.enter-text",
+            "seed=7307",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 356,
+          "elapsed_ms": 5793,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 997,
+            "output_tokens": 76,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "输入原文",
+          "tool": "fill",
+          "element": "",
+          "value": "Kanesha",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2208,
+          "observe_ms": 1,
+          "plan_ms": 1213,
+          "execute_ms": 993,
+          "tokens": 519
+        },
+        {
+          "index": 2,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2437,
+          "observe_ms": 7,
+          "plan_ms": 1638,
+          "execute_ms": 791,
+          "tokens": 554
+        }
+      ]
+    },
+    {
+      "seed": 7307,
+      "case": "choose-list",
+      "mode": "auto",
+      "result": {
+        "id": "f35f822a2e5f4839ae8cfcba7f7a5a83",
+        "status": "succeeded",
+        "goal": "Select Gwynne from the list and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.choose-list",
+            "seed=7307",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 489,
+          "elapsed_ms": 6221,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1055,
+            "output_tokens": 77,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择选项",
+          "tool": "select",
+          "element": "",
+          "value": "Gwynne",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2511,
+          "observe_ms": 1,
+          "plan_ms": 1713,
+          "execute_ms": 796,
+          "tokens": 548
+        },
+        {
+          "index": 2,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2585,
+          "observe_ms": 0,
+          "plan_ms": 1711,
+          "execute_ms": 873,
+          "tokens": 584
+        }
+      ]
+    },
+    {
+      "seed": 7307,
+      "case": "click-checkboxes",
+      "mode": "auto",
+      "result": {
+        "id": "dd183288492045a8b48a8baee4c55834",
+        "status": "succeeded",
+        "goal": "Select 7e and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-checkboxes",
+            "seed=7307",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 419,
+          "elapsed_ms": 7168,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1017,
+            "output_tokens": 96,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "勾选选项",
+          "tool": "check",
+          "element": "7e",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2928,
+          "observe_ms": 3,
+          "plan_ms": 2140,
+          "execute_ms": 784,
+          "tokens": 547
+        },
+        {
+          "index": 2,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2523,
+          "observe_ms": 0,
+          "plan_ms": 1754,
+          "execute_ms": 769,
+          "tokens": 566
+        }
+      ]
+    },
+    {
+      "seed": 7313,
+      "case": "click-test",
+      "mode": "auto",
+      "result": {
+        "id": "dd3c9cb19df2426aaf2537f54dab09fc",
+        "status": "succeeded",
+        "goal": "Click the button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test",
+            "seed=7313",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 83,
+          "elapsed_ms": 2732,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 434,
+            "output_tokens": 33,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "Click Me!",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1696,
+          "observe_ms": 0,
+          "plan_ms": 964,
+          "execute_ms": 731,
+          "tokens": 467
+        }
+      ]
+    },
+    {
+      "seed": 7313,
+      "case": "click-test-2",
+      "mode": "auto",
+      "result": {
+        "id": "37c7a7a0fd5246f9a3331543422a765a",
+        "status": "failed",
+        "goal": "Click button ONE.",
+        "answer": "",
+        "reason": "检测到长度为 1 的重复操作，请更换策略",
+        "check": null,
+        "metrics": {
+          "steps": 5,
+          "actions": 2,
+          "replans": 4,
+          "relocations": 0,
+          "loops": 3,
+          "compressions": 0,
+          "vision_steps": 1,
+          "context_chars": 1369,
+          "elapsed_ms": 12006,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 2791,
+            "output_tokens": 204,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": "loop",
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "gym_action",
+          "detail": "BrowserGym 操作执行失败",
+          "adapted": "",
+          "elapsed_ms": 2178,
+          "observe_ms": 1,
+          "plan_ms": 983,
+          "execute_ms": 1193,
+          "tokens": 470
+        },
+        {
+          "index": 2,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "gym_action",
+          "detail": "BrowserGym 操作执行失败",
+          "adapted": "",
+          "elapsed_ms": 2796,
+          "observe_ms": 0,
+          "plan_ms": 1611,
+          "execute_ms": 1184,
+          "tokens": 548
+        },
+        {
+          "index": 3,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "loop",
+          "detail": "检测到长度为 1 的重复操作，请更换策略",
+          "adapted": "",
+          "elapsed_ms": 1421,
+          "observe_ms": 0,
+          "plan_ms": 1420,
+          "execute_ms": 0,
+          "tokens": 568
+        },
+        {
+          "index": 4,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "上一步遇到歧义，补充截图",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "loop",
+          "detail": "检测到长度为 1 的重复操作，请更换策略",
+          "adapted": "",
+          "elapsed_ms": 2832,
+          "observe_ms": 36,
+          "plan_ms": 2796,
+          "execute_ms": 0,
+          "tokens": 785
+        },
+        {
+          "index": 5,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "loop",
+          "detail": "检测到长度为 1 的重复操作，请更换策略",
+          "adapted": "",
+          "elapsed_ms": 1692,
+          "observe_ms": 0,
+          "plan_ms": 1691,
+          "execute_ms": 0,
+          "tokens": 624
+        }
+      ]
+    },
+    {
+      "seed": 7313,
+      "case": "click-button",
+      "mode": "auto",
+      "result": {
+        "id": "212aa6184530404bbe6d66047b255d50",
+        "status": "succeeded",
+        "goal": "Click on the \"No\" button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-button",
+            "seed=7313",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 189,
+          "elapsed_ms": 2991,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 479,
+            "output_tokens": 37,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击否按钮",
+          "tool": "click",
+          "element": "No",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1912,
+          "observe_ms": 1,
+          "plan_ms": 1155,
+          "execute_ms": 756,
+          "tokens": 516
+        }
+      ]
+    },
+    {
+      "seed": 7313,
+      "case": "click-button-sequence",
+      "mode": "auto",
+      "result": {
+        "id": "d889214bb33243fa8c7418a0ae0c1479",
+        "status": "failed",
+        "goal": "Click button ONE, then click button TWO.",
+        "answer": "",
+        "reason": "模型未返回有效动作。click 必须带编号且 value 为空。设置下拉框请用 select，完成请用 finish",
+        "check": null,
+        "metrics": {
+          "steps": 5,
+          "actions": 2,
+          "replans": 4,
+          "relocations": 0,
+          "loops": 2,
+          "compressions": 0,
+          "vision_steps": 1,
+          "context_chars": 1737,
+          "elapsed_ms": 11364,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 2960,
+            "output_tokens": 184,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": "invalid_decision",
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "gym_action",
+          "detail": "BrowserGym 操作执行失败",
+          "adapted": "",
+          "elapsed_ms": 2176,
+          "observe_ms": 1,
+          "plan_ms": 994,
+          "execute_ms": 1181,
+          "tokens": 500
+        },
+        {
+          "index": 2,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "gym_action",
+          "detail": "BrowserGym 操作执行失败",
+          "adapted": "",
+          "elapsed_ms": 2315,
+          "observe_ms": 0,
+          "plan_ms": 1139,
+          "execute_ms": 1176,
+          "tokens": 571
+        },
+        {
+          "index": 3,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "loop",
+          "detail": "检测到长度为 1 的重复操作，请更换策略",
+          "adapted": "",
+          "elapsed_ms": 1289,
+          "observe_ms": 0,
+          "plan_ms": 1289,
+          "execute_ms": 0,
+          "tokens": 589
+        },
+        {
+          "index": 4,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "上一步遇到歧义，补充截图",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "loop",
+          "detail": "检测到长度为 1 的重复操作，请更换策略",
+          "adapted": "",
+          "elapsed_ms": 2721,
+          "observe_ms": 35,
+          "plan_ms": 2685,
+          "execute_ms": 0,
+          "tokens": 818
+        },
+        {
+          "index": 5,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "",
+          "tool": "",
+          "element": "",
+          "value": "",
+          "outcome": "invalid_decision",
+          "detail": "模型未返回有效动作。click 必须带编号且 value 为空。设置下拉框请用 select，完成请用 finish",
+          "adapted": "",
+          "elapsed_ms": 1802,
+          "observe_ms": 1,
+          "plan_ms": 1800,
+          "execute_ms": 0,
+          "tokens": 666
+        }
+      ]
+    },
+    {
+      "seed": 7313,
+      "case": "click-link",
+      "mode": "auto",
+      "result": {
+        "id": "0e075de0e27b42aeb017381efa8e2bb3",
+        "status": "succeeded",
+        "goal": "Click on the link \"massa\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-link",
+            "seed=7313",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 261,
+          "elapsed_ms": 3356,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 502,
+            "output_tokens": 30,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Link Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击链接",
+          "tool": "click",
+          "element": "massa",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2014,
+          "observe_ms": 1,
+          "plan_ms": 968,
+          "execute_ms": 1045,
+          "tokens": 532
+        }
+      ]
+    },
+    {
+      "seed": 7313,
+      "case": "enter-text",
+      "mode": "auto",
+      "result": {
+        "id": "1691f417e1444e2c81c5f63297e013d5",
+        "status": "succeeded",
+        "goal": "Enter \"Lyda\" into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.enter-text",
+            "seed=7313",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 347,
+          "elapsed_ms": 5232,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 990,
+            "output_tokens": 79,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "输入文本",
+          "tool": "fill",
+          "element": "",
+          "value": "Lyda",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2208,
+          "observe_ms": 1,
+          "plan_ms": 1456,
+          "execute_ms": 751,
+          "tokens": 520
+        },
+        {
+          "index": 2,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1944,
+          "observe_ms": 0,
+          "plan_ms": 1222,
+          "execute_ms": 721,
+          "tokens": 549
+        }
+      ]
+    },
+    {
+      "seed": 7313,
+      "case": "choose-list",
+      "mode": "auto",
+      "result": {
+        "id": "028f57e43dc4497384f4f7f3bdcde39f",
+        "status": "succeeded",
+        "goal": "Select Ciel from the list and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.choose-list",
+            "seed=7313",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 520,
+          "elapsed_ms": 5403,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1076,
+            "output_tokens": 78,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择选项",
+          "tool": "select",
+          "element": "",
+          "value": "Ciel",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2389,
+          "observe_ms": 1,
+          "plan_ms": 1696,
+          "execute_ms": 690,
+          "tokens": 575
+        },
+        {
+          "index": 2,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1884,
+          "observe_ms": 0,
+          "plan_ms": 1145,
+          "execute_ms": 739,
+          "tokens": 579
+        }
+      ]
+    },
+    {
+      "seed": 7313,
+      "case": "click-checkboxes",
+      "mode": "auto",
+      "result": {
+        "id": "52381835119d4e3489ea75447d7102ed",
+        "status": "succeeded",
+        "goal": "Select kQ2YT and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-checkboxes",
+            "seed=7313",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 420,
+          "elapsed_ms": 5323,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1019,
+            "output_tokens": 98,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "勾选选项",
+          "tool": "check",
+          "element": "kQ2YT",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2310,
+          "observe_ms": 0,
+          "plan_ms": 1601,
+          "execute_ms": 708,
+          "tokens": 548
+        },
+        {
+          "index": 2,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2081,
+          "observe_ms": 0,
+          "plan_ms": 1398,
+          "execute_ms": 682,
+          "tokens": 569
+        }
+      ]
+    },
+    {
+      "seed": 7321,
+      "case": "click-test",
+      "mode": "auto",
+      "result": {
+        "id": "737bc8e4f999419db26ace9dd98adf81",
+        "status": "succeeded",
+        "goal": "Click the button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test",
+            "seed=7321",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 83,
+          "elapsed_ms": 2544,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 434,
+            "output_tokens": 33,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "Click Me!",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1593,
+          "observe_ms": 0,
+          "plan_ms": 886,
+          "execute_ms": 706,
+          "tokens": 467
+        }
+      ]
+    },
+    {
+      "seed": 7321,
+      "case": "click-test-2",
+      "mode": "auto",
+      "result": {
+        "id": "33627ffaaa874717a15edd2ec458108d",
+        "status": "succeeded",
+        "goal": "Click button ONE.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test-2",
+            "seed=7321",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 94,
+          "elapsed_ms": 2356,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 440,
+            "output_tokens": 30,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1541,
+          "observe_ms": 1,
+          "plan_ms": 834,
+          "execute_ms": 706,
+          "tokens": 470
+        }
+      ]
+    },
+    {
+      "seed": 7321,
+      "case": "click-button",
+      "mode": "auto",
+      "result": {
+        "id": "770308ac58e04ea4b0ed2453cc485e79",
+        "status": "succeeded",
+        "goal": "Click on the \"No\" button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-button",
+            "seed=7321",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 1,
+          "context_chars": 220,
+          "elapsed_ms": 3131,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 660,
+            "output_tokens": 35,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Task",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "存在多个无标签或同名控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "No",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2360,
+          "observe_ms": 25,
+          "plan_ms": 1633,
+          "execute_ms": 701,
+          "tokens": 695
+        }
+      ]
+    },
+    {
+      "seed": 7321,
+      "case": "click-button-sequence",
+      "mode": "auto",
+      "result": {
+        "id": "ade7da8480d74795b960073db7f9ba5c",
+        "status": "succeeded",
+        "goal": "Click button ONE, then click button TWO.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-button-sequence",
+            "seed=7321",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 398,
+          "elapsed_ms": 3982,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 982,
+            "output_tokens": 58,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 1527,
+          "observe_ms": 1,
+          "plan_ms": 829,
+          "execute_ms": 697,
+          "tokens": 500
+        },
+        {
+          "index": 2,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 TWO",
+          "tool": "click",
+          "element": "TWO",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1670,
+          "observe_ms": 0,
+          "plan_ms": 964,
+          "execute_ms": 705,
+          "tokens": 540
+        }
+      ]
+    },
+    {
+      "seed": 7321,
+      "case": "click-link",
+      "mode": "auto",
+      "result": {
+        "id": "4dc96c9e25954f5caca641a98f661664",
+        "status": "succeeded",
+        "goal": "Click on the link \"Consequat,\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-link",
+            "seed=7321",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 252,
+          "elapsed_ms": 2687,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 498,
+            "output_tokens": 34,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Link Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击链接",
+          "tool": "click",
+          "element": "Consequat,",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1725,
+          "observe_ms": 1,
+          "plan_ms": 991,
+          "execute_ms": 733,
+          "tokens": 532
+        }
+      ]
+    },
+    {
+      "seed": 7321,
+      "case": "enter-text",
+      "mode": "auto",
+      "result": {
+        "id": "0ab87130229e49a09dc9f318e69a3910",
+        "status": "succeeded",
+        "goal": "Enter \"Briana\" into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.enter-text",
+            "seed=7321",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 351,
+          "elapsed_ms": 4887,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 993,
+            "output_tokens": 76,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "输入文本",
+          "tool": "fill",
+          "element": "",
+          "value": "Briana",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 1803,
+          "observe_ms": 1,
+          "plan_ms": 1094,
+          "execute_ms": 707,
+          "tokens": 517
+        },
+        {
+          "index": 2,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2077,
+          "observe_ms": 0,
+          "plan_ms": 1332,
+          "execute_ms": 743,
+          "tokens": 552
+        }
+      ]
+    },
+    {
+      "seed": 7321,
+      "case": "choose-list",
+      "mode": "auto",
+      "result": {
+        "id": "7e168692152a4199b3b7544672137708",
+        "status": "succeeded",
+        "goal": "Select Azerbaijan from the list and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.choose-list",
+            "seed=7321",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 685,
+          "elapsed_ms": 4653,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1085,
+            "output_tokens": 66,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置选项",
+          "tool": "select",
+          "element": "",
+          "value": "Azerbaijan",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 1875,
+          "observe_ms": 1,
+          "plan_ms": 1195,
+          "execute_ms": 677,
+          "tokens": 566
+        },
+        {
+          "index": 2,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交选择",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1766,
+          "observe_ms": 0,
+          "plan_ms": 1062,
+          "execute_ms": 704,
+          "tokens": 585
+        }
+      ]
+    },
+    {
+      "seed": 7321,
+      "case": "click-checkboxes",
+      "mode": "auto",
+      "result": {
+        "id": "13d2b53e2ed140ebb400a56dee1b343a",
+        "status": "succeeded",
+        "goal": "Select fisA, 3n and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-checkboxes",
+            "seed=7321",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 827,
+          "elapsed_ms": 7857,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1639,
+            "output_tokens": 143,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "勾选 fisA",
+          "tool": "check",
+          "element": "fisA",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2376,
+          "observe_ms": 1,
+          "plan_ms": 1661,
+          "execute_ms": 714,
+          "tokens": 567
+        },
+        {
+          "index": 2,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "勾选 3n",
+          "tool": "check",
+          "element": "3n",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2181,
+          "observe_ms": 0,
+          "plan_ms": 1502,
+          "execute_ms": 678,
+          "tokens": 609
+        },
+        {
+          "index": 3,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2466,
+          "observe_ms": 0,
+          "plan_ms": 1783,
+          "execute_ms": 683,
+          "tokens": 606
+        }
+      ]
+    },
+    {
+      "seed": 7331,
+      "case": "click-test",
+      "mode": "auto",
+      "result": {
+        "id": "abbf06c4f5e14afabf1e8ab971fb8f8f",
+        "status": "succeeded",
+        "goal": "Click the button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test",
+            "seed=7331",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 83,
+          "elapsed_ms": 2342,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 434,
+            "output_tokens": 33,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "Click Me!",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1576,
+          "observe_ms": 0,
+          "plan_ms": 876,
+          "execute_ms": 699,
+          "tokens": 467
+        }
+      ]
+    },
+    {
+      "seed": 7331,
+      "case": "click-test-2",
+      "mode": "auto",
+      "result": {
+        "id": "a845c35285b14543869706a42f79e4d2",
+        "status": "succeeded",
+        "goal": "Click button ONE.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test-2",
+            "seed=7331",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 94,
+          "elapsed_ms": 2324,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 440,
+            "output_tokens": 30,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1528,
+          "observe_ms": 0,
+          "plan_ms": 829,
+          "execute_ms": 698,
+          "tokens": 470
+        }
+      ]
+    },
+    {
+      "seed": 7331,
+      "case": "click-button",
+      "mode": "auto",
+      "result": {
+        "id": "ced00aa7c3704c14a5662687a2cbb03f",
+        "status": "succeeded",
+        "goal": "Click on the \"submit\" button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-button",
+            "seed=7331",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 1,
+          "context_chars": 248,
+          "elapsed_ms": 3759,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 668,
+            "output_tokens": 38,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Task",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "存在多个无标签或同名控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2814,
+          "observe_ms": 24,
+          "plan_ms": 1887,
+          "execute_ms": 902,
+          "tokens": 706
+        }
+      ]
+    },
+    {
+      "seed": 7331,
+      "case": "click-button-sequence",
+      "mode": "auto",
+      "result": {
+        "id": "a16b07710a30416683da400679002e96",
+        "status": "succeeded",
+        "goal": "Click button ONE, then click button TWO.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-button-sequence",
+            "seed=7331",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 398,
+          "elapsed_ms": 4407,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 982,
+            "output_tokens": 58,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 1677,
+          "observe_ms": 1,
+          "plan_ms": 937,
+          "execute_ms": 739,
+          "tokens": 500
+        },
+        {
+          "index": 2,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 TWO",
+          "tool": "click",
+          "element": "TWO",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1649,
+          "observe_ms": 0,
+          "plan_ms": 935,
+          "execute_ms": 713,
+          "tokens": 540
+        }
+      ]
+    },
+    {
+      "seed": 7331,
+      "case": "click-link",
+      "mode": "auto",
+      "result": {
+        "id": "47232998503b439ba8a85ac0128785c3",
+        "status": "succeeded",
+        "goal": "Click on the link \"ornare\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-link",
+            "seed=7331",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 288,
+          "elapsed_ms": 2529,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 512,
+            "output_tokens": 30,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Link Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击链接",
+          "tool": "click",
+          "element": "ornare",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1575,
+          "observe_ms": 1,
+          "plan_ms": 860,
+          "execute_ms": 714,
+          "tokens": 542
+        }
+      ]
+    },
+    {
+      "seed": 7331,
+      "case": "enter-text",
+      "mode": "auto",
+      "result": {
+        "id": "e9b31a1b12634a76b659fffec826f16e",
+        "status": "succeeded",
+        "goal": "Enter \"Cheree\" into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.enter-text",
+            "seed=7331",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 351,
+          "elapsed_ms": 5407,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 990,
+            "output_tokens": 77,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "输入文本",
+          "tool": "fill",
+          "element": "",
+          "value": "Cheree",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2854,
+          "observe_ms": 2,
+          "plan_ms": 1949,
+          "execute_ms": 902,
+          "tokens": 520
+        },
+        {
+          "index": 2,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1683,
+          "observe_ms": 0,
+          "plan_ms": 997,
+          "execute_ms": 685,
+          "tokens": 547
+        }
+      ]
+    },
+    {
+      "seed": 7331,
+      "case": "choose-list",
+      "mode": "auto",
+      "result": {
+        "id": "e11ad8bc12214d67886f0a25c319fd6d",
+        "status": "succeeded",
+        "goal": "Select Comoros from the list and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.choose-list",
+            "seed=7331",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 488,
+          "elapsed_ms": 4725,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1055,
+            "output_tokens": 67,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择选项",
+          "tool": "select",
+          "element": "",
+          "value": "Comoros",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2079,
+          "observe_ms": 1,
+          "plan_ms": 1359,
+          "execute_ms": 718,
+          "tokens": 548
+        },
+        {
+          "index": 2,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1814,
+          "observe_ms": 0,
+          "plan_ms": 1110,
+          "execute_ms": 704,
+          "tokens": 574
+        }
+      ]
+    },
+    {
+      "seed": 7331,
+      "case": "click-checkboxes",
+      "mode": "auto",
+      "result": {
+        "id": "cce63899350d48448db1f9fb1c2d2fb4",
+        "status": "succeeded",
+        "goal": "Select 7rde4n, fS and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-checkboxes",
+            "seed=7331",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 901,
+          "elapsed_ms": 8606,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1715,
+            "output_tokens": 150,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "勾选7rde41n",
+          "tool": "check",
+          "element": "7rde4n",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2994,
+          "observe_ms": 1,
+          "plan_ms": 2274,
+          "execute_ms": 718,
+          "tokens": 595
+        },
+        {
+          "index": 2,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "勾选fS",
+          "tool": "check",
+          "element": "fS",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2266,
+          "observe_ms": 0,
+          "plan_ms": 1577,
+          "execute_ms": 688,
+          "tokens": 640
+        },
+        {
+          "index": 3,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2501,
+          "observe_ms": 0,
+          "plan_ms": 1788,
+          "execute_ms": 712,
+          "tokens": 630
+        }
+      ]
+    },
+    {
+      "seed": 7333,
+      "case": "click-test",
+      "mode": "auto",
+      "result": {
+        "id": "0ba57c24861f4f01b2512d37562b48bd",
+        "status": "succeeded",
+        "goal": "Click the button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test",
+            "seed=7333",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 83,
+          "elapsed_ms": 2407,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 434,
+            "output_tokens": 33,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "Click Me!",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1579,
+          "observe_ms": 0,
+          "plan_ms": 867,
+          "execute_ms": 711,
+          "tokens": 467
+        }
+      ]
+    },
+    {
+      "seed": 7333,
+      "case": "click-test-2",
+      "mode": "auto",
+      "result": {
+        "id": "0ae4539365454a5786fda0b87c5e8962",
+        "status": "succeeded",
+        "goal": "Click button ONE.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-test-2",
+            "seed=7333",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 94,
+          "elapsed_ms": 2378,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 440,
+            "output_tokens": 30,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Test Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1526,
+          "observe_ms": 1,
+          "plan_ms": 823,
+          "execute_ms": 702,
+          "tokens": 470
+        }
+      ]
+    },
+    {
+      "seed": 7333,
+      "case": "click-button",
+      "mode": "auto",
+      "result": {
+        "id": "4d5dba6d3db9486fbede2c604e99bbe6",
+        "status": "succeeded",
+        "goal": "Click on the \"No\" button.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-button",
+            "seed=7333",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 1,
+          "context_chars": 235,
+          "elapsed_ms": 2933,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 675,
+            "output_tokens": 29,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Task",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "存在多个无标签或同名控件",
+          "intent": "点击按钮",
+          "tool": "click",
+          "element": "No",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2176,
+          "observe_ms": 25,
+          "plan_ms": 1440,
+          "execute_ms": 711,
+          "tokens": 704
+        }
+      ]
+    },
+    {
+      "seed": 7333,
+      "case": "click-button-sequence",
+      "mode": "auto",
+      "result": {
+        "id": "4b736523bb5e442087f6cf7f0d250f3c",
+        "status": "succeeded",
+        "goal": "Click button ONE, then click button TWO.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-button-sequence",
+            "seed=7333",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 398,
+          "elapsed_ms": 3890,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 982,
+            "output_tokens": 58,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 ONE",
+          "tool": "click",
+          "element": "ONE",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 1544,
+          "observe_ms": 1,
+          "plan_ms": 843,
+          "execute_ms": 701,
+          "tokens": 500
+        },
+        {
+          "index": 2,
+          "title": "Click Button Sqeuence Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击按钮 TWO",
+          "tool": "click",
+          "element": "TWO",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1566,
+          "observe_ms": 0,
+          "plan_ms": 874,
+          "execute_ms": 692,
+          "tokens": 540
+        }
+      ]
+    },
+    {
+      "seed": 7333,
+      "case": "click-link",
+      "mode": "auto",
+      "result": {
+        "id": "e2c88aa2f96f4c4782882526e41dd633",
+        "status": "succeeded",
+        "goal": "Click on the link \"Sit\".",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-link",
+            "seed=7333",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 1,
+          "actions": 1,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 297,
+          "elapsed_ms": 2497,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 519,
+            "output_tokens": 29,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Link Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击链接",
+          "tool": "click",
+          "element": "Sit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1692,
+          "observe_ms": 1,
+          "plan_ms": 978,
+          "execute_ms": 713,
+          "tokens": 548
+        }
+      ]
+    },
+    {
+      "seed": 7333,
+      "case": "enter-text",
+      "mode": "auto",
+      "result": {
+        "id": "04f75d86aec34fb8ad67d56ca522adee",
+        "status": "succeeded",
+        "goal": "Enter \"Kanesha\" into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.enter-text",
+            "seed=7333",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 356,
+          "elapsed_ms": 4397,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 997,
+            "output_tokens": 76,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "输入原文",
+          "tool": "fill",
+          "element": "",
+          "value": "Kanesha",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 1761,
+          "observe_ms": 0,
+          "plan_ms": 1080,
+          "execute_ms": 680,
+          "tokens": 519
+        },
+        {
+          "index": 2,
+          "title": "Enter Text Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1898,
+          "observe_ms": 0,
+          "plan_ms": 1204,
+          "execute_ms": 694,
+          "tokens": 554
+        }
+      ]
+    },
+    {
+      "seed": 7333,
+      "case": "choose-list",
+      "mode": "auto",
+      "result": {
+        "id": "6a501e4b0ce74905ade8b06782bca49e",
+        "status": "succeeded",
+        "goal": "Select Korea from the list and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.choose-list",
+            "seed=7333",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 550,
+          "elapsed_ms": 4167,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1056,
+            "output_tokens": 63,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择选项",
+          "tool": "select",
+          "element": "",
+          "value": "Korea",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 1659,
+          "observe_ms": 1,
+          "plan_ms": 984,
+          "execute_ms": 673,
+          "tokens": 542
+        },
+        {
+          "index": 2,
+          "title": "Choose List Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 1734,
+          "observe_ms": 0,
+          "plan_ms": 1033,
+          "execute_ms": 701,
+          "tokens": 577
+        }
+      ]
+    },
+    {
+      "seed": 7333,
+      "case": "click-checkboxes",
+      "mode": "auto",
+      "result": {
+        "id": "c373aeb1941846ec99737e39292af468",
+        "status": "succeeded",
+        "goal": "Select mxqf, G8gGjbH and click Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.click-checkboxes",
+            "seed=7333",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 976,
+          "elapsed_ms": 7806,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1755,
+            "output_tokens": 138,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "勾选选项",
+          "tool": "check",
+          "element": "mxqf",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2332,
+          "observe_ms": 1,
+          "plan_ms": 1619,
+          "execute_ms": 711,
+          "tokens": 589
+        },
+        {
+          "index": 2,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "勾选选项",
+          "tool": "check",
+          "element": "G8gGjbH",
+          "value": "",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2178,
+          "observe_ms": 0,
+          "plan_ms": 1493,
+          "execute_ms": 685,
+          "tokens": 646
+        },
+        {
+          "index": 3,
+          "title": "Click Checkboxes Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击提交",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2467,
+          "observe_ms": 0,
+          "plan_ms": 1749,
+          "execute_ms": 718,
+          "tokens": 658
+        }
+      ]
+    }
+  ]
+}

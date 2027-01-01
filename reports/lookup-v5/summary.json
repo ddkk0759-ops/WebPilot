@@ -1,0 +1,82 @@
+{
+  "live-original": {
+    "passed": 9,
+    "direct": 5,
+    "invalid": 25,
+    "retries": 47,
+    "images": 32,
+    "calls": 76,
+    "tokens": 70290,
+    "hinted": 0
+  },
+  "live-revised": {
+    "passed": 14,
+    "direct": 5,
+    "invalid": 19,
+    "retries": 35,
+    "images": 15,
+    "calls": 63,
+    "tokens": 49237,
+    "hinted": 12
+  },
+  "live-evidence": {
+    "passed": 24,
+    "direct": 24,
+    "invalid": 0,
+    "retries": 0,
+    "images": 0,
+    "calls": 24,
+    "tokens": 13595,
+    "hinted": 0
+  },
+  "live-position": {
+    "passed": 24,
+    "direct": 24,
+    "invalid": 0,
+    "retries": 0,
+    "images": 0,
+    "calls": 24,
+    "tokens": 13595,
+    "hinted": 0
+  },
+  "original": {
+    "passed": 8,
+    "direct": 6,
+    "invalid": 18,
+    "retries": 34,
+    "images": 40,
+    "calls": 58,
+    "tokens": 67760,
+    "hinted": 0
+  },
+  "revised": {
+    "passed": 16,
+    "direct": 16,
+    "invalid": 6,
+    "retries": 16,
+    "images": 8,
+    "calls": 40,
+    "tokens": 32448,
+    "hinted": 24
+  },
+  "evidence": {
+    "passed": 24,
+    "direct": 23,
+    "invalid": 0,
+    "retries": 2,
+    "images": 1,
+    "calls": 26,
+    "tokens": 19578,
+    "hinted": 24
+  },
+  "position": {
+    "passed": 24,
+    "direct": 23,
+    "invalid": 0,
+    "retries": 2,
+    "images": 1,
+    "calls": 26,
+    "tokens": 19578,
+    "hinted": 24
+  }
+}

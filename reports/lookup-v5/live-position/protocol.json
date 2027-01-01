@@ -1,0 +1,40 @@
+{
+  "source": "92601f3c4c404e6140f51c6193b35f25a4f7f2d5afd5bc6623e4398ba182bbc6",
+  "browser": "161.0.8219.4",
+  "model": "qwen3-vl-4b",
+  "runner": {
+    "directory_study.py": "919a9e43425ca7fdda12536f87365a1eca53b2deff06310d5b25e122dbbf1e8d",
+    "directory_site.py": "a114da827d591aa17d3d682f8db2af1c5691a872bfea849f66a84996346872e5",
+    "lookup_study.py": "a1aa97b4b54d93a16cac9d385b8a9409ee5a98ff6b237836379c3b8d92644aa6",
+    "lookup_site.py": "4a15ed8fc6604ed8d081c8d7ca0cded6f93535825679e0e61793b751086b071f"
+  },
+  "schedule": [
+    "list-0-0",
+    "table-1-1",
+    "terms-2-2",
+    "terms-3-0",
+    "list-4-1",
+    "table-5-2",
+    "table-6-0",
+    "terms-7-1",
+    "list-8-2",
+    "list-9-0",
+    "terms-10-1",
+    "table-11-2",
+    "list-0-1",
+    "table-1-2",
+    "terms-2-0",
+    "terms-3-1",
+    "list-4-2",
+    "table-5-0",
+    "table-6-1",
+    "terms-7-2",
+    "list-8-0",
+    "list-9-1",
+    "terms-10-2",
+    "table-11-0"
+  ],
+  "format": "json_object",
+  "temperature": 0,
+  "first_proposal": "model"
+}

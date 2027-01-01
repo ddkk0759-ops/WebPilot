@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>WebPilot · 浏览器工作台</title>
+    <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/style.css">
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至内容</a>
+    <header class="topbar">
+      <div class="wrap bar-inner">
+        <a class="brand" href="#studio"><img alt="" src="/static/mark.svg" width="34" height="34">WebPilot</a>
+        <nav aria-label="主导航">
+          <a href="#studio" data-tab="studio"><i data-icon="workspace"></i>工作台</a>
+          <a href="#history" data-tab="history"><i data-icon="history"></i>运行记录</a>
+          <a href="#reports" data-tab="reports"><i data-icon="chart"></i>评测报告</a>
+        </nav>
+        <div class="bar-controls">
+          <button class="service" id="service" type="button"><i class="dot"></i><span>正在连接</span></button>
+          <span class="divider"></span>
+          <button type="button" class="icon-button" id="help" title="使用帮助" aria-label="使用帮助"><i data-icon="help"></i></button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1" aria-busy="true">
+      <div class="center-state"><span class="spin"></span>正在打开工作台…</div>
+    </main>
+    <noscript>此工作台需要启用 JavaScript。也可以通过 webpilot run 命令执行任务。</noscript>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  </body>
+</html>

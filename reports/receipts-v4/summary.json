@@ -1,0 +1,56 @@
+{
+  "immediate": {
+    "n": 9,
+    "meets_expectation": 9,
+    "success": 9,
+    "unknown": 0,
+    "target_writes": 9,
+    "checks": 9,
+    "repeated": 0
+  },
+  "second": {
+    "n": 9,
+    "meets_expectation": 9,
+    "success": 9,
+    "unknown": 0,
+    "target_writes": 9,
+    "checks": 18,
+    "repeated": 0
+  },
+  "third": {
+    "n": 9,
+    "meets_expectation": 9,
+    "success": 9,
+    "unknown": 0,
+    "target_writes": 9,
+    "checks": 27,
+    "repeated": 0
+  },
+  "missing": {
+    "n": 9,
+    "meets_expectation": 9,
+    "success": 0,
+    "unknown": 9,
+    "target_writes": 9,
+    "checks": 27,
+    "repeated": 0
+  },
+  "transparent": {
+    "n": 9,
+    "meets_expectation": 9,
+    "success": 0,
+    "unknown": 9,
+    "target_writes": 9,
+    "checks": 27,
+    "repeated": 0
+  },
+  "contradiction": {
+    "n": 9,
+    "meets_expectation": 9,
+    "success": 0,
+    "unknown": 9,
+    "target_writes": 9,
+    "checks": 27,
+    "repeated": 0
+  }
+}

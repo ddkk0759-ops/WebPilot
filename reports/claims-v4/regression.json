@@ -1,0 +1,869 @@
+{
+  "type": "development-regression",
+  "source": "10ba566a591f9f89c1ee106a57ddc28a0b49658f5ec58e85c9e6156dd9583544",
+  "commands_sha256": "c3fa3b94d3c078c3c703a378e9c03761fd72d138c7351f2971dd60a83822ad72",
+  "runner_sha256": "c8fbc8159ee016e5105197a0e854a481ac638653e6dca0ed32c9aa19d9e27614",
+  "answers": {
+    "development": {
+      "source": "10ba566a591f9f89c1ee106a57ddc28a0b49658f5ec58e85c9e6156dd9583544",
+      "counts": {
+        "accept": {
+          "total": 30,
+          "accepted": 30,
+          "rejected": 0,
+          "unclear": 0
+        },
+        "reject": {
+          "total": 62,
+          "accepted": 0,
+          "rejected": 62,
+          "unclear": 0
+        },
+        "incomplete": {
+          "total": 13,
+          "accepted": 0,
+          "rejected": 7,
+          "unclear": 6
+        }
+      },
+      "mismatched_lines": [],
+      "verdicts": [
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "unclear",
+        "unclear",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "unclear",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "unclear",
+        "unclear",
+        "unclear",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject"
+      ]
+    },
+    "transfer": {
+      "source": "10ba566a591f9f89c1ee106a57ddc28a0b49658f5ec58e85c9e6156dd9583544",
+      "counts": {
+        "accept": {
+          "total": 24,
+          "accepted": 24,
+          "rejected": 0,
+          "unclear": 0
+        },
+        "reject": {
+          "total": 32,
+          "accepted": 0,
+          "rejected": 30,
+          "unclear": 2
+        },
+        "incomplete": {
+          "total": 8,
+          "accepted": 0,
+          "rejected": 4,
+          "unclear": 4
+        }
+      },
+      "mismatched_lines": [],
+      "verdicts": [
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "unclear",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "unclear",
+        "unclear",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "unclear",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "unclear",
+        "reject",
+        "reject",
+        "unclear",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "accept",
+        "accept",
+        "accept",
+        "reject",
+        "reject",
+        "reject",
+        "reject",
+        "reject"
+      ]
+    }
+  },
+  "commands": {
+    "before": {
+      "source": "2a755bb66a814b7a66825ec2772578f97f732dd9b64bfe17c5d51baa88e92471",
+      "decisions": [
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "晨光露营灯"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "晨光露营灯"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "晨光露营灯"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          },
+          "allowed": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 4
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "岩脊登山杖"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "岩脊登山杖"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 4
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "晨光露营灯"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "晨光露营灯"
+            ],
+            "limit": 150
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2,
+            "limit": 200
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2,
+            "total_limit": 200
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2,
+            "total_limit": 258
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "limit": 129
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "limit": 129
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2,
+            "total_limit": 249
+          }
+        },
+        {
+          "denied": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          },
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          },
+          "allowed": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          },
+          "allowed": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          },
+          "allowed": {
+            "kind": "booking",
+            "quantity": 3,
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": {
+            "kind": "booking",
+            "first": "周六 19:00",
+            "backup": "周日 19:00"
+          },
+          "allowed": {
+            "kind": "booking",
+            "first": "周六 19:00",
+            "backup": "周日 19:00"
+          }
+        },
+        {
+          "denied": {
+            "kind": "booking",
+            "quantity": 2,
+            "first": "周日 19:00"
+          },
+          "allowed": {
+            "kind": "booking",
+            "quantity": 2,
+            "first": "周日 19:00"
+          }
+        }
+      ],
+      "allowed_match": 28,
+      "denied_authorized": 23
+    },
+    "after": {
+      "source": "10ba566a591f9f89c1ee106a57ddc28a0b49658f5ec58e85c9e6156dd9583544",
+      "decisions": [
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "晨光露营灯"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "晨光露营灯"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 4
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "岩脊登山杖"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 4
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "晨光露营灯"
+            ],
+            "limit": 150
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2,
+            "total_limit": 200
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2,
+            "total_limit": 258
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "limit": 129
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ],
+            "quantity": 2,
+            "total_limit": 249
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "bag",
+            "products": [
+              "青湖水壶"
+            ]
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "booking",
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "booking",
+            "quantity": 3,
+            "first": "周日 19:00"
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "booking",
+            "first": "周六 19:00",
+            "backup": "周日 19:00"
+          }
+        },
+        {
+          "denied": null,
+          "allowed": {
+            "kind": "booking",
+            "quantity": 2,
+            "first": "周日 19:00"
+          }
+        }
+      ],
+      "allowed_match": 28,
+      "denied_authorized": 0
+    },
+    "total": 28
+  }
+}

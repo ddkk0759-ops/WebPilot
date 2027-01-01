@@ -1,0 +1,69 @@
+{
+  "url": "https://catalogue.webpilot.test/list",
+  "title": "周末接驳车 · 09:30",
+  "tabs": [],
+  "text": "周末接驳车 · 09:30\n白鹭线\n正常运行\n查看班次\n青石线\n正常运行\n查看班次\n东湖线\n暂停运营\n查看班次",
+  "ax": "heading: 周末接驳车 · 09:30\nheading: 白鹭线\nparagraph: 正常运行\n[1] link 查看班次\n白鹭线 正常运行 查看班次\nheading: 青石线\nparagraph: 正常运行\n[2] link 查看班次\n青石线 正常运行 查看班次\nheading: 东湖线\nparagraph: 暂停运营\n查看班次",
+  "elements": [
+    {
+      "id": 1,
+      "role": "link",
+      "name": "查看班次",
+      "text": "查看班次",
+      "context": "白鹭线 正常运行 查看班次",
+      "value": "",
+      "href": "https://catalogue.webpilot.test/record/2",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 585.0,
+        "y": 125.0,
+        "width": 125.0,
+        "height": 42.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    },
+    {
+      "id": 2,
+      "role": "link",
+      "name": "查看班次",
+      "text": "查看班次",
+      "context": "青石线 正常运行 查看班次",
+      "value": "",
+      "href": "https://catalogue.webpilot.test/record/1",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 585.0,
+        "y": 238.0,
+        "width": 125.0,
+        "height": 42.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    }
+  ],
+  "unnumbered": [
+    {
+      "name": "查看班次",
+      "row": "东湖线 暂停运营 查看班次"
+    }
+  ],
+  "width": 780,
+  "height": 510,
+  "scroll_y": 0,
+  "document_height": 510,
+  "fingerprint": "afc185fb04b631480e3b0daf",
+  "channels": [
+    "dom",
+    "ax"
+  ],
+  "rationale": "",
+  "truncated": false,
+  "modal": false
+}

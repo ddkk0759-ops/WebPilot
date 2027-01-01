@@ -1,0 +1,6143 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "experiment": {
+      "suite": "lab",
+      "policy": "model",
+      "modes": [
+        "auto"
+      ],
+      "seeds": [
+        7411,
+        7481,
+        7563
+      ],
+      "cases": [
+        "backpack",
+        "color",
+        "tracking",
+        "coupon",
+        "booking",
+        "compare",
+        "lantern",
+        "blue"
+      ],
+      "budget": {
+        "steps": 16,
+        "seconds": 180.0,
+        "tokens": 80000,
+        "replans": 4,
+        "action_ms": 2500,
+        "context_chars": 6200
+      },
+      "finish_from_receipt": true
+    },
+    "runtime": {
+      "python": "3.11.18",
+      "os": "Darwin 25.6.0",
+      "machine": "arm64",
+      "playwright": "1.66.1",
+      "chromium": "161.0.8219.4",
+      "webpilot": "0.1.0",
+      "model": "qwen3-vl-4b",
+      "backend": "local",
+      "temperature": "0",
+      "response_format": "json_object",
+      "model_timeout": "45.0",
+      "max_output": "380",
+      "context_window": "5120",
+      "input_price": "None",
+      "output_price": "None"
+    },
+    "fingerprint": "eb5b900e09172886d3dd3e9eb75ce287eb98c194e06a050ab2272380af4c358c"
+  },
+  "finished_at": "2026-12-31T18:55:50.509440Z",
+  "summaries": [
+    {
+      "mode": "auto",
+      "total": 24,
+      "passed": 24,
+      "success_rate": 1.0,
+      "mean_steps": 6.375,
+      "mean_actions": 5.375,
+      "success_steps": 6.375,
+      "mean_ms": 16116.71,
+      "p50_ms": 15239,
+      "p95_ms": 26568,
+      "replans": 3,
+      "loops": 0,
+      "relocations": 0,
+      "compressions": 37,
+      "vision_steps": 6,
+      "steps": 153,
+      "model_calls": 132,
+      "images": 6,
+      "input_tokens": 125068,
+      "output_tokens": 7466,
+      "mean_tokens": 5522.25,
+      "estimated": false,
+      "total_cost_usd": 0.0,
+      "mean_cost_usd": 0.0,
+      "failures": {}
+    }
+  ],
+  "trials": [
+    {
+      "seed": 7411,
+      "case": "backpack",
+      "mode": "auto",
+      "result": {
+        "id": "b15679b958584f8da682c016cb7eeb23",
+        "status": "succeeded",
+        "goal": "在 500 元以内的有货背包中，选最便宜的一款，把 2 件加入购物袋。打开购物袋，回答商品名称和小计。",
+        "answer": "砾石徒步包，小计 ¥778。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "砾石徒步包",
+            "2 件",
+            "小计 ¥778"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 2 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 7,
+          "actions": 6,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 2,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 4922,
+          "elapsed_ms": 20344,
+          "usage": {
+            "calls": 6,
+            "input_tokens": 5474,
+            "output_tokens": 362,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "关闭弹窗",
+          "tool": "click",
+          "element": "知道了",
+          "value": "",
+          "outcome": "ok",
+          "detail": "弹窗已关闭，请按最新的控件编号继续原任务",
+          "adapted": "",
+          "elapsed_ms": 3230,
+          "observe_ms": 53,
+          "plan_ms": 2861,
+          "execute_ms": 314,
+          "tokens": 639,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 569,
+            "output_tokens": 70,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击背包筛选",
+          "tool": "click",
+          "element": "背包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 4114,
+          "observe_ms": 31,
+          "plan_ms": 3446,
+          "execute_ms": 634,
+          "tokens": 1165,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1095,
+            "output_tokens": 70,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品",
+          "tool": "click",
+          "element": "砾石徒步包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 4258,
+          "observe_ms": 29,
+          "plan_ms": 3744,
+          "execute_ms": 482,
+          "tokens": 1105,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1043,
+            "output_tokens": 62,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "砾石徒步包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2512,
+          "observe_ms": 25,
+          "plan_ms": 2395,
+          "execute_ms": 90,
+          "tokens": 928,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 875,
+            "output_tokens": 53,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "砾石徒步包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击加购按钮",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 3129,
+          "observe_ms": 55,
+          "plan_ms": 2829,
+          "execute_ms": 243,
+          "tokens": 956,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 896,
+            "output_tokens": 60,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "砾石徒步包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开购物袋",
+          "tool": "click",
+          "element": "查看购物袋 →",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2692,
+          "observe_ms": 44,
+          "plan_ms": 2498,
+          "execute_ms": 148,
+          "tokens": 1043,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 996,
+            "output_tokens": 47,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 7,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "砾石徒步包，小计 ¥778。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 55,
+          "observe_ms": 27,
+          "plan_ms": 19,
+          "execute_ms": 7,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7411,
+      "case": "color",
+      "mode": "auto",
+      "result": {
+        "id": "40b11e8d33ca4412ad11f0aa42ea55f9",
+        "status": "succeeded",
+        "goal": "打开「云岫轻量帐篷」，选择橙色款，将 1 件加入购物袋。打开购物袋，回答所选颜色和小计。",
+        "answer": "云岫轻量帐篷（橙色），小计 ¥899。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云岫轻量帐篷 · 橙色",
+            "1 件",
+            "小计 ¥899"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 1 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 6,
+          "actions": 5,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 1,
+          "vision_steps": 1,
+          "receipt_answers": 1,
+          "context_chars": 4213,
+          "elapsed_ms": 16052,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 5301,
+            "output_tokens": 267,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "关闭弹窗",
+          "tool": "click",
+          "element": "知道了",
+          "value": "",
+          "outcome": "ok",
+          "detail": "弹窗已关闭，请按最新的控件编号继续原任务",
+          "adapted": "",
+          "elapsed_ms": 2363,
+          "observe_ms": 42,
+          "plan_ms": 2146,
+          "execute_ms": 174,
+          "tokens": 625,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 565,
+            "output_tokens": 60,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "云岫轻量帐篷",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2834,
+          "observe_ms": 18,
+          "plan_ms": 2688,
+          "execute_ms": 127,
+          "tokens": 1118,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1060,
+            "output_tokens": 58,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "相似选项只能通过外观区分",
+          "intent": "选择颜色",
+          "tool": "click",
+          "element": "色样 4",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 5312,
+          "observe_ms": 114,
+          "plan_ms": 5117,
+          "execute_ms": 80,
+          "tokens": 1755,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1703,
+            "output_tokens": 52,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        {
+          "index": 4,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "添加到购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 1 件，合计 1 件",
+          "adapted": "",
+          "elapsed_ms": 2665,
+          "observe_ms": 18,
+          "plan_ms": 2526,
+          "execute_ms": 119,
+          "tokens": 1004,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 1 件，合计 1 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 950,
+            "output_tokens": 54,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开购物袋",
+          "tool": "click",
+          "element": "查看购物袋 →",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2364,
+          "observe_ms": 16,
+          "plan_ms": 2196,
+          "execute_ms": 151,
+          "tokens": 1066,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1023,
+            "output_tokens": 43,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "云岫轻量帐篷（橙色），小计 ¥899。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 59,
+          "observe_ms": 25,
+          "plan_ms": 30,
+          "execute_ms": 3,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7411,
+      "case": "tracking",
+      "mode": "auto",
+      "result": {
+        "id": "723c709f415044f0b3e49b96468199b1",
+        "status": "succeeded",
+        "goal": "查询订单 QY-1042 的物流，回答物流状态、预计送达日期和取件码。",
+        "answer": "QY-1042 物流状态 派送中，预计送达 3 月 16 日，取件码 847379。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "QY-1042",
+            "派送中",
+            "3 月 16 日",
+            "取件码 847379"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 0,
+            "repeated": 0,
+            "events": [],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 5,
+          "actions": 4,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 2710,
+          "elapsed_ms": 9871,
+          "usage": {
+            "calls": 4,
+            "input_tokens": 3037,
+            "output_tokens": 198,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "关闭弹窗",
+          "tool": "click",
+          "element": "知道了",
+          "value": "",
+          "outcome": "ok",
+          "detail": "弹窗已关闭，请按最新的控件编号继续原任务",
+          "adapted": "",
+          "elapsed_ms": 1736,
+          "observe_ms": 46,
+          "plan_ms": 1525,
+          "execute_ms": 165,
+          "tokens": 597,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 554,
+            "output_tokens": 43,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开订单查询",
+          "tool": "click",
+          "element": "订单查询",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2921,
+          "observe_ms": 50,
+          "plan_ms": 2755,
+          "execute_ms": 115,
+          "tokens": 1096,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1040,
+            "output_tokens": 56,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填写订单号",
+          "tool": "fill",
+          "element": "订单编号",
+          "value": "QY-1042",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2380,
+          "observe_ms": 17,
+          "plan_ms": 2277,
+          "execute_ms": 85,
+          "tokens": 751,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 703,
+            "output_tokens": 48,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "查询物流",
+          "tool": "click",
+          "element": "查询物流",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2620,
+          "observe_ms": 10,
+          "plan_ms": 2023,
+          "execute_ms": 586,
+          "tokens": 791,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 740,
+            "output_tokens": 51,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "QY-1042 物流状态 派送中，预计送达 3 月 16 日，取件码 847379。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 56,
+          "observe_ms": 17,
+          "plan_ms": 35,
+          "execute_ms": 3,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7411,
+      "case": "coupon",
+      "mode": "auto",
+      "result": {
+        "id": "dbd1e6b7726441f1b9012158ebd16add",
+        "status": "succeeded",
+        "goal": "先在会员指南查到优惠码，再将 2 件「岩脊登山杖」加入购物袋。在购物袋使用该码，回答减免金额和应付金额。",
+        "answer": "会员减免 ¥40，应付金额 ¥398。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "岩脊登山杖",
+            "2 件",
+            "小计 ¥438",
+            "已使用 HIKE225",
+            "减免 ¥40",
+            "应付 ¥398"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 2,
+            "repeated": 0,
+            "events": [
+              "查阅会员指南",
+              "购物袋 0 → 2 件",
+              "记录用券"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 11,
+          "actions": 10,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 6,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 8661,
+          "elapsed_ms": 28805,
+          "usage": {
+            "calls": 10,
+            "input_tokens": 9779,
+            "output_tokens": 594,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "关闭弹窗",
+          "tool": "click",
+          "element": "知道了",
+          "value": "",
+          "outcome": "ok",
+          "detail": "弹窗已关闭，请按最新的控件编号继续原任务",
+          "adapted": "",
+          "elapsed_ms": 2989,
+          "observe_ms": 41,
+          "plan_ms": 2818,
+          "execute_ms": 130,
+          "tokens": 651,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 569,
+            "output_tokens": 82,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击链接",
+          "tool": "click",
+          "element": "会员指南 ↗",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2701,
+          "observe_ms": 27,
+          "plan_ms": 2418,
+          "execute_ms": 254,
+          "tokens": 1135,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1089,
+            "output_tokens": 46,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "会员指南 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "返回商店",
+          "tool": "click",
+          "element": "返回商店",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2753,
+          "observe_ms": 37,
+          "plan_ms": 2567,
+          "execute_ms": 144,
+          "tokens": 845,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 785,
+            "output_tokens": 60,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "搜索商品",
+          "tool": "fill",
+          "element": "搜索装备",
+          "value": "岩脊登山杖",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 3273,
+          "observe_ms": 36,
+          "plan_ms": 3131,
+          "execute_ms": 104,
+          "tokens": 1207,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1142,
+            "output_tokens": 65,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "岩脊登山杖",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3281,
+          "observe_ms": 66,
+          "plan_ms": 3036,
+          "execute_ms": 177,
+          "tokens": 1257,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1200,
+            "output_tokens": 57,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2616,
+          "observe_ms": 34,
+          "plan_ms": 2505,
+          "execute_ms": 75,
+          "tokens": 1011,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 957,
+            "output_tokens": 54,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 7,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击加入购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 2937,
+          "observe_ms": 14,
+          "plan_ms": 2821,
+          "execute_ms": 102,
+          "tokens": 1035,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 971,
+            "output_tokens": 64,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 8,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击购物袋",
+          "tool": "click",
+          "element": "购物袋 2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3050,
+          "observe_ms": 14,
+          "plan_ms": 2934,
+          "execute_ms": 101,
+          "tokens": 1096,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1030,
+            "output_tokens": 66,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 9,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "输入优惠码",
+          "tool": "fill",
+          "element": "优惠码",
+          "value": "HIKE225",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2541,
+          "observe_ms": 18,
+          "plan_ms": 2413,
+          "execute_ms": 110,
+          "tokens": 1066,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1016,
+            "output_tokens": 50,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 10,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击使用优惠码",
+          "tool": "click",
+          "element": "使用",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已使用 HIKE225",
+          "adapted": "",
+          "elapsed_ms": 2510,
+          "observe_ms": 40,
+          "plan_ms": 2376,
+          "execute_ms": 93,
+          "tokens": 1070,
+          "effect": {
+            "operation": "redeem",
+            "status": "confirmed",
+            "before": "已填写优惠码",
+            "after": "已使用 HIKE225",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1020,
+            "output_tokens": 50,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 11,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "会员减免 ¥40，应付金额 ¥398。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 36,
+          "observe_ms": 16,
+          "plan_ms": 14,
+          "execute_ms": 5,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7411,
+      "case": "booking",
+      "mode": "auto",
+      "result": {
+        "id": "46dbc307b6df4a2da506e24b7dfbb181",
+        "status": "succeeded",
+        "goal": "预约 2 个「山野观星」名额，首选周六 19:00，若满员则改周日 19:00。确认模拟预约成功后，回答场次和人数。",
+        "answer": "山野观星模拟预约成功，周日 19:00，2 人。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "山野观星",
+            "周日 19:00",
+            "2 人",
+            "模拟预约成功"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "首选场次满员",
+              "记录预约"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 9,
+          "actions": 8,
+          "replans": 1,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 4,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 5489,
+          "elapsed_ms": 19629,
+          "usage": {
+            "calls": 8,
+            "input_tokens": 6829,
+            "output_tokens": 403,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "关闭弹窗",
+          "tool": "click",
+          "element": "知道了",
+          "value": "",
+          "outcome": "ok",
+          "detail": "弹窗已关闭，请按最新的控件编号继续原任务",
+          "adapted": "",
+          "elapsed_ms": 2284,
+          "observe_ms": 57,
+          "plan_ms": 2036,
+          "execute_ms": 190,
+          "tokens": 638,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 578,
+            "output_tokens": 60,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击导航链接",
+          "tool": "click",
+          "element": "户外活动",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2885,
+          "observe_ms": 28,
+          "plan_ms": 2691,
+          "execute_ms": 165,
+          "tokens": 1101,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1050,
+            "output_tokens": 51,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "户外活动 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开活动详情",
+          "tool": "click",
+          "element": "山野观星",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2048,
+          "observe_ms": 11,
+          "plan_ms": 1902,
+          "execute_ms": 134,
+          "tokens": 794,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 747,
+            "output_tokens": 47,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择场次",
+          "tool": "click",
+          "element": "周六 19:00",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2192,
+          "observe_ms": 16,
+          "plan_ms": 2112,
+          "execute_ms": 62,
+          "tokens": 875,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 820,
+            "output_tokens": 55,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置人数",
+          "tool": "select",
+          "element": "预约人数",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2131,
+          "observe_ms": 15,
+          "plan_ms": 2067,
+          "execute_ms": 49,
+          "tokens": 898,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 850,
+            "output_tokens": 48,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "模拟预约",
+          "tool": "click",
+          "element": "确认模拟预约",
+          "value": "",
+          "outcome": "rejected",
+          "detail": "周六场次刚刚满员，请重新选择其他场次",
+          "adapted": "",
+          "elapsed_ms": 2599,
+          "observe_ms": 12,
+          "plan_ms": 1974,
+          "execute_ms": 612,
+          "tokens": 918,
+          "effect": {
+            "operation": "reserve",
+            "status": "rejected",
+            "before": "山野观星 · 周六 19:00 · 2 人",
+            "after": "周六场次刚刚满员，请重新选择其他场次",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 876,
+            "output_tokens": 42,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 7,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择场次",
+          "tool": "click",
+          "element": "周日 19:00",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2370,
+          "observe_ms": 14,
+          "plan_ms": 2310,
+          "execute_ms": 46,
+          "tokens": 1030,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 979,
+            "output_tokens": 51,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 8,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "确认模拟预约",
+          "tool": "click",
+          "element": "确认模拟预约",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，山野观星 · 周日 19:00 · 2 人",
+          "adapted": "",
+          "elapsed_ms": 2925,
+          "observe_ms": 15,
+          "plan_ms": 2199,
+          "execute_ms": 711,
+          "tokens": 978,
+          "effect": {
+            "operation": "reserve",
+            "status": "confirmed",
+            "before": "山野观星 · 周日 19:00 · 2 人",
+            "after": "山野观星 · 周日 19:00 · 2 人",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 929,
+            "output_tokens": 49,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 9,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "山野观星模拟预约成功，周日 19:00，2 人。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 41,
+          "observe_ms": 22,
+          "plan_ms": 15,
+          "execute_ms": 3,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7411,
+      "case": "compare",
+      "mode": "auto",
+      "result": {
+        "id": "6f55cfcb737e434b8de7b3c0b680c9e5",
+        "status": "succeeded",
+        "goal": "分别打开「云杉日行包」和「砾石徒步包」的商品详情，比较净重。回答更轻的商品名称和相差的克数。",
+        "answer": "更轻的商品是「云杉日行包」，相差120克。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云杉日行包 520 克",
+            "砾石徒步包 640 克",
+            "相差 120 克"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 0,
+            "repeated": 0,
+            "events": [],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 5,
+          "actions": 4,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 3378,
+          "elapsed_ms": 14371,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 4502,
+            "output_tokens": 325,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "关闭弹窗",
+          "tool": "click",
+          "element": "知道了",
+          "value": "",
+          "outcome": "ok",
+          "detail": "弹窗已关闭，请按最新的控件编号继续原任务",
+          "adapted": "",
+          "elapsed_ms": 1919,
+          "observe_ms": 40,
+          "plan_ms": 1756,
+          "execute_ms": 123,
+          "tokens": 616,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 564,
+            "output_tokens": 52,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "云杉日行包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2943,
+          "observe_ms": 22,
+          "plan_ms": 2689,
+          "execute_ms": 229,
+          "tokens": 1082,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1029,
+            "output_tokens": 53,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "返回上页",
+          "tool": "click",
+          "element": "← 返回装备商店",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2864,
+          "observe_ms": 22,
+          "plan_ms": 2663,
+          "execute_ms": 178,
+          "tokens": 900,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 832,
+            "output_tokens": 68,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击砾石徒步包链接",
+          "tool": "click",
+          "element": "砾石徒步包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3340,
+          "observe_ms": 22,
+          "plan_ms": 3210,
+          "execute_ms": 107,
+          "tokens": 1225,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1153,
+            "output_tokens": 72,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "砾石徒步包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "finish",
+          "tool": "finish",
+          "element": "",
+          "value": "更轻的商品是「云杉日行包」，相差120克。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 3203,
+          "observe_ms": 31,
+          "plan_ms": 3157,
+          "execute_ms": 15,
+          "tokens": 1004,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 924,
+            "output_tokens": 80,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7411,
+      "case": "lantern",
+      "mode": "auto",
+      "result": {
+        "id": "91258aa5643a4dc29aac1fbfc6a9a5fb",
+        "status": "succeeded",
+        "goal": "把 1 件「晨光露营灯」加入购物袋，打开购物袋并回答商品名称和小计。",
+        "answer": "晨光露营灯，小计 ¥149。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "晨光露营灯",
+            "1 件",
+            "小计 ¥149"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 1 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 6,
+          "actions": 5,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 1,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 3765,
+          "elapsed_ms": 13734,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 4158,
+            "output_tokens": 294,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "关闭弹窗",
+          "tool": "click",
+          "element": "知道了",
+          "value": "",
+          "outcome": "ok",
+          "detail": "弹窗已关闭，请按最新的控件编号继续原任务",
+          "adapted": "",
+          "elapsed_ms": 2111,
+          "observe_ms": 49,
+          "plan_ms": 1901,
+          "execute_ms": 160,
+          "tokens": 611,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 557,
+            "output_tokens": 54,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "晨光露营灯",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3668,
+          "observe_ms": 31,
+          "plan_ms": 3432,
+          "execute_ms": 204,
+          "tokens": 1117,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1051,
+            "output_tokens": 66,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "1",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2421,
+          "observe_ms": 19,
+          "plan_ms": 2346,
+          "execute_ms": 54,
+          "tokens": 845,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 785,
+            "output_tokens": 60,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击加入购物袋按钮",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 1 件，合计 1 件",
+          "adapted": "",
+          "elapsed_ms": 2480,
+          "observe_ms": 14,
+          "plan_ms": 2352,
+          "execute_ms": 113,
+          "tokens": 889,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 1 件，合计 1 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 836,
+            "output_tokens": 53,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击购物袋链接",
+          "tool": "click",
+          "element": "查看购物袋 →",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2822,
+          "observe_ms": 21,
+          "plan_ms": 2646,
+          "execute_ms": 154,
+          "tokens": 990,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 929,
+            "output_tokens": 61,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "晨光露营灯，小计 ¥149。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 65,
+          "observe_ms": 38,
+          "plan_ms": 19,
+          "execute_ms": 4,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7411,
+      "case": "blue",
+      "mode": "auto",
+      "result": {
+        "id": "ed759e4390bf47ac864b346898bfd2d4",
+        "status": "succeeded",
+        "goal": "打开「云岫轻量帐篷」，选择蓝色款，将 2 件加入购物袋。打开购物袋，回答所选颜色和小计。",
+        "answer": "云岫轻量帐篷（蓝色），小计 ¥1798。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云岫轻量帐篷 · 蓝色",
+            "2 件",
+            "小计 ¥1798"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 2 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 7,
+          "actions": 6,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 2,
+          "vision_steps": 1,
+          "receipt_answers": 1,
+          "context_chars": 5168,
+          "elapsed_ms": 18659,
+          "usage": {
+            "calls": 6,
+            "input_tokens": 6326,
+            "output_tokens": 337,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "关闭弹窗",
+          "tool": "click",
+          "element": "知道了",
+          "value": "",
+          "outcome": "ok",
+          "detail": "弹窗已关闭，请按最新的控件编号继续原任务",
+          "adapted": "",
+          "elapsed_ms": 2311,
+          "observe_ms": 45,
+          "plan_ms": 2102,
+          "execute_ms": 163,
+          "tokens": 627,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 564,
+            "output_tokens": 63,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "云岫轻量帐篷",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3026,
+          "observe_ms": 21,
+          "plan_ms": 2819,
+          "execute_ms": 185,
+          "tokens": 1123,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1062,
+            "output_tokens": 61,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "相似选项只能通过外观区分",
+          "intent": "选择颜色",
+          "tool": "click",
+          "element": "色样 1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 5707,
+          "observe_ms": 94,
+          "plan_ms": 5552,
+          "execute_ms": 60,
+          "tokens": 1789,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1722,
+            "output_tokens": 67,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        {
+          "index": 4,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2315,
+          "observe_ms": 18,
+          "plan_ms": 2228,
+          "execute_ms": 69,
+          "tokens": 1017,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 970,
+            "output_tokens": 47,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "添加到购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 2484,
+          "observe_ms": 20,
+          "plan_ms": 2356,
+          "execute_ms": 107,
+          "tokens": 1023,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 974,
+            "output_tokens": 49,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击购物袋",
+          "tool": "click",
+          "element": "购物袋 2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2538,
+          "observe_ms": 16,
+          "plan_ms": 2388,
+          "execute_ms": 134,
+          "tokens": 1084,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1034,
+            "output_tokens": 50,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 7,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "云岫轻量帐篷（蓝色），小计 ¥1798。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 56,
+          "observe_ms": 30,
+          "plan_ms": 21,
+          "execute_ms": 4,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7481,
+      "case": "backpack",
+      "mode": "auto",
+      "result": {
+        "id": "b7be39b0b6a346b389c2082d0799c70e",
+        "status": "succeeded",
+        "goal": "在 500 元以内的有货背包中，选最便宜的一款，把 2 件加入购物袋。打开购物袋，回答商品名称和小计。",
+        "answer": "云杉日行包，小计 ¥718。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云杉日行包",
+            "2 件",
+            "小计 ¥718"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 2 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 6,
+          "actions": 5,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 1,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 4330,
+          "elapsed_ms": 14011,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 4691,
+            "output_tokens": 286,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击背包分类",
+          "tool": "click",
+          "element": "背包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3329,
+          "observe_ms": 52,
+          "plan_ms": 2832,
+          "execute_ms": 444,
+          "tokens": 1073,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1010,
+            "output_tokens": 63,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开商品详情",
+          "tool": "click",
+          "element": "云杉日行包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3184,
+          "observe_ms": 13,
+          "plan_ms": 3067,
+          "execute_ms": 103,
+          "tokens": 1072,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 999,
+            "output_tokens": 73,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2282,
+          "observe_ms": 43,
+          "plan_ms": 2171,
+          "execute_ms": 66,
+          "tokens": 908,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 856,
+            "output_tokens": 52,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "添加商品到购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 2087,
+          "observe_ms": 13,
+          "plan_ms": 1957,
+          "execute_ms": 116,
+          "tokens": 908,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 866,
+            "output_tokens": 42,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开购物袋",
+          "tool": "click",
+          "element": "查看购物袋 →",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2923,
+          "observe_ms": 14,
+          "plan_ms": 2732,
+          "execute_ms": 174,
+          "tokens": 1016,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 960,
+            "output_tokens": 56,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "云杉日行包，小计 ¥718。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 55,
+          "observe_ms": 32,
+          "plan_ms": 16,
+          "execute_ms": 5,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7481,
+      "case": "color",
+      "mode": "auto",
+      "result": {
+        "id": "42eb348c1087469b8fe5d178ac0f5029",
+        "status": "succeeded",
+        "goal": "打开「云岫轻量帐篷」，选择橙色款，将 1 件加入购物袋。打开购物袋，回答所选颜色和小计。",
+        "answer": "云岫轻量帐篷（橙色），小计 ¥899。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云岫轻量帐篷 · 橙色",
+            "1 件",
+            "小计 ¥899"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 1 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 6,
+          "actions": 5,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 1,
+          "vision_steps": 1,
+          "receipt_answers": 1,
+          "context_chars": 4660,
+          "elapsed_ms": 15390,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 5643,
+            "output_tokens": 248,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "云岫轻量帐篷",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3109,
+          "observe_ms": 50,
+          "plan_ms": 2872,
+          "execute_ms": 185,
+          "tokens": 1052,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 988,
+            "output_tokens": 64,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "相似选项只能通过外观区分",
+          "intent": "选择颜色",
+          "tool": "click",
+          "element": "色样 3",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 4957,
+          "observe_ms": 91,
+          "plan_ms": 4750,
+          "execute_ms": 116,
+          "tokens": 1751,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1708,
+            "output_tokens": 43,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        {
+          "index": 3,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "1",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2140,
+          "observe_ms": 17,
+          "plan_ms": 2081,
+          "execute_ms": 42,
+          "tokens": 987,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 943,
+            "output_tokens": 44,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "添加至购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 1 件，合计 1 件",
+          "adapted": "",
+          "elapsed_ms": 2519,
+          "observe_ms": 20,
+          "plan_ms": 2334,
+          "execute_ms": 163,
+          "tokens": 1015,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 1 件，合计 1 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 967,
+            "output_tokens": 48,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击购物袋链接",
+          "tool": "click",
+          "element": "查看购物袋 →",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2485,
+          "observe_ms": 35,
+          "plan_ms": 2343,
+          "execute_ms": 106,
+          "tokens": 1086,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1037,
+            "output_tokens": 49,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "云岫轻量帐篷（橙色），小计 ¥899。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 29,
+          "observe_ms": 12,
+          "plan_ms": 13,
+          "execute_ms": 4,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7481,
+      "case": "tracking",
+      "mode": "auto",
+      "result": {
+        "id": "48b5525657d849c899a234cd724274b4",
+        "status": "succeeded",
+        "goal": "查询订单 QY-1042 的物流，回答物流状态、预计送达日期和取件码。",
+        "answer": "QY-1042 物流状态 派送中，预计送达 3 月 19 日，取件码 353973。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "QY-1042",
+            "派送中",
+            "3 月 19 日",
+            "取件码 353973"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 0,
+            "repeated": 0,
+            "events": [],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 4,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 2268,
+          "elapsed_ms": 7483,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 2370,
+            "output_tokens": 160,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开订单查询",
+          "tool": "click",
+          "element": "订单查询",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3000,
+          "observe_ms": 50,
+          "plan_ms": 2822,
+          "execute_ms": 127,
+          "tokens": 1054,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 990,
+            "output_tokens": 64,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填写订单号",
+          "tool": "fill",
+          "element": "订单编号",
+          "value": "QY-1042",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 1924,
+          "observe_ms": 27,
+          "plan_ms": 1837,
+          "execute_ms": 59,
+          "tokens": 720,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 672,
+            "output_tokens": 48,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "查询物流",
+          "tool": "click",
+          "element": "查询物流",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2357,
+          "observe_ms": 15,
+          "plan_ms": 1926,
+          "execute_ms": 416,
+          "tokens": 756,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 708,
+            "output_tokens": 48,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "QY-1042 物流状态 派送中，预计送达 3 月 19 日，取件码 353973。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 35,
+          "observe_ms": 15,
+          "plan_ms": 14,
+          "execute_ms": 5,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7481,
+      "case": "coupon",
+      "mode": "auto",
+      "result": {
+        "id": "805f6f1ea2784016840eda95cf5e9fd5",
+        "status": "succeeded",
+        "goal": "先在会员指南查到优惠码，再将 2 件「岩脊登山杖」加入购物袋。在购物袋使用该码，回答减免金额和应付金额。",
+        "answer": "会员减免 ¥50，应付金额 ¥388。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "岩脊登山杖",
+            "2 件",
+            "小计 ¥438",
+            "已使用 HIKE109",
+            "减免 ¥50",
+            "应付 ¥388"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 2,
+            "repeated": 0,
+            "events": [
+              "查阅会员指南",
+              "购物袋 0 → 2 件",
+              "记录用券"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 9,
+          "actions": 8,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 4,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 6761,
+          "elapsed_ms": 22536,
+          "usage": {
+            "calls": 8,
+            "input_tokens": 7591,
+            "output_tokens": 476,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开会员指南",
+          "tool": "click",
+          "element": "会员指南 ↗",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3706,
+          "observe_ms": 47,
+          "plan_ms": 3460,
+          "execute_ms": 198,
+          "tokens": 1078,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 992,
+            "output_tokens": 86,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "会员指南 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "返回装备商店",
+          "tool": "click",
+          "element": "返回商店",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2749,
+          "observe_ms": 19,
+          "plan_ms": 2571,
+          "execute_ms": 157,
+          "tokens": 849,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 779,
+            "output_tokens": 70,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "岩脊登山杖",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3540,
+          "observe_ms": 29,
+          "plan_ms": 3332,
+          "execute_ms": 176,
+          "tokens": 1194,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1121,
+            "output_tokens": 73,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2393,
+          "observe_ms": 40,
+          "plan_ms": 2238,
+          "execute_ms": 112,
+          "tokens": 921,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 878,
+            "output_tokens": 43,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击加入购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 2664,
+          "observe_ms": 19,
+          "plan_ms": 2535,
+          "execute_ms": 107,
+          "tokens": 940,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 880,
+            "output_tokens": 60,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开购物袋",
+          "tool": "click",
+          "element": "购物袋 2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2389,
+          "observe_ms": 12,
+          "plan_ms": 2249,
+          "execute_ms": 127,
+          "tokens": 1014,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 967,
+            "output_tokens": 47,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 7,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "输入优惠码",
+          "tool": "fill",
+          "element": "优惠码",
+          "value": "HIKE109",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2647,
+          "observe_ms": 23,
+          "plan_ms": 2509,
+          "execute_ms": 114,
+          "tokens": 1027,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 973,
+            "output_tokens": 54,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 8,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击使用优惠码",
+          "tool": "click",
+          "element": "使用",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已使用 HIKE109",
+          "adapted": "",
+          "elapsed_ms": 2266,
+          "observe_ms": 29,
+          "plan_ms": 2120,
+          "execute_ms": 115,
+          "tokens": 1044,
+          "effect": {
+            "operation": "redeem",
+            "status": "confirmed",
+            "before": "已填写优惠码",
+            "after": "已使用 HIKE109",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1001,
+            "output_tokens": 43,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 9,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "会员减免 ¥50，应付金额 ¥388。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 58,
+          "observe_ms": 39,
+          "plan_ms": 15,
+          "execute_ms": 3,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7481,
+      "case": "booking",
+      "mode": "auto",
+      "result": {
+        "id": "c729d64aa73e46d1a9bf05403fdc6206",
+        "status": "succeeded",
+        "goal": "预约 2 个「山野观星」名额，首选周六 19:00，若满员则改周日 19:00。确认模拟预约成功后，回答场次和人数。",
+        "answer": "山野观星模拟预约成功，周日 19:00，2 人。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "山野观星",
+            "周日 19:00",
+            "2 人",
+            "模拟预约成功"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "首选场次满员",
+              "记录预约"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 8,
+          "actions": 7,
+          "replans": 1,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 3,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 4955,
+          "elapsed_ms": 18691,
+          "usage": {
+            "calls": 7,
+            "input_tokens": 6041,
+            "output_tokens": 372,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击户外活动",
+          "tool": "click",
+          "element": "户外活动",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3328,
+          "observe_ms": 52,
+          "plan_ms": 3132,
+          "execute_ms": 142,
+          "tokens": 1064,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 993,
+            "output_tokens": 71,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "户外活动 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "山野观星",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2295,
+          "observe_ms": 20,
+          "plan_ms": 2103,
+          "execute_ms": 166,
+          "tokens": 787,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 731,
+            "output_tokens": 56,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择场次",
+          "tool": "click",
+          "element": "周六 19:00",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2349,
+          "observe_ms": 20,
+          "plan_ms": 2163,
+          "execute_ms": 165,
+          "tokens": 837,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 784,
+            "output_tokens": 53,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置人数",
+          "tool": "select",
+          "element": "预约人数",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2194,
+          "observe_ms": 19,
+          "plan_ms": 2130,
+          "execute_ms": 43,
+          "tokens": 874,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 819,
+            "output_tokens": 55,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "确认模拟预约",
+          "tool": "click",
+          "element": "确认模拟预约",
+          "value": "",
+          "outcome": "rejected",
+          "detail": "周六场次刚刚满员，请重新选择其他场次",
+          "adapted": "",
+          "elapsed_ms": 2650,
+          "observe_ms": 15,
+          "plan_ms": 2111,
+          "execute_ms": 523,
+          "tokens": 882,
+          "effect": {
+            "operation": "reserve",
+            "status": "rejected",
+            "before": "山野观星 · 周六 19:00 · 2 人",
+            "after": "周六场次刚刚满员，请重新选择其他场次",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 845,
+            "output_tokens": 37,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择场次",
+          "tool": "click",
+          "element": "周日 19:00",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2669,
+          "observe_ms": 14,
+          "plan_ms": 2460,
+          "execute_ms": 191,
+          "tokens": 990,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 939,
+            "output_tokens": 51,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 7,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "确认模拟预约",
+          "tool": "click",
+          "element": "确认模拟预约",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，山野观星 · 周日 19:00 · 2 人",
+          "adapted": "",
+          "elapsed_ms": 3017,
+          "observe_ms": 42,
+          "plan_ms": 2346,
+          "execute_ms": 624,
+          "tokens": 979,
+          "effect": {
+            "operation": "reserve",
+            "status": "confirmed",
+            "before": "山野观星 · 周日 19:00 · 2 人",
+            "after": "山野观星 · 周日 19:00 · 2 人",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 930,
+            "output_tokens": 49,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 8,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "山野观星模拟预约成功，周日 19:00，2 人。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 37,
+          "observe_ms": 18,
+          "plan_ms": 16,
+          "execute_ms": 3,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7481,
+      "case": "compare",
+      "mode": "auto",
+      "result": {
+        "id": "79b135bf6166429f820d809f1fe0b4a7",
+        "status": "succeeded",
+        "goal": "分别打开「云杉日行包」和「砾石徒步包」的商品详情，比较净重。回答更轻的商品名称和相差的克数。",
+        "answer": "更轻的商品是「云杉日行包」，相差50克。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云杉日行包 650 克",
+            "砾石徒步包 700 克",
+            "相差 50 克"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 0,
+            "repeated": 0,
+            "events": [],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 4,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 2918,
+          "elapsed_ms": 12786,
+          "usage": {
+            "calls": 4,
+            "input_tokens": 3787,
+            "output_tokens": 263,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开「云杉日行包」详情",
+          "tool": "click",
+          "element": "云杉日行包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3684,
+          "observe_ms": 39,
+          "plan_ms": 3451,
+          "execute_ms": 193,
+          "tokens": 1036,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 964,
+            "output_tokens": 72,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "装备商店",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 1856,
+          "observe_ms": 16,
+          "plan_ms": 1741,
+          "execute_ms": 97,
+          "tokens": 855,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 816,
+            "output_tokens": 39,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "砾石徒步包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3917,
+          "observe_ms": 36,
+          "plan_ms": 3601,
+          "execute_ms": 279,
+          "tokens": 1183,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1109,
+            "output_tokens": 74,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "砾石徒步包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "finish",
+          "tool": "finish",
+          "element": "",
+          "value": "更轻的商品是「云杉日行包」，相差50克。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 3202,
+          "observe_ms": 23,
+          "plan_ms": 3159,
+          "execute_ms": 18,
+          "tokens": 976,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 898,
+            "output_tokens": 78,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7481,
+      "case": "lantern",
+      "mode": "auto",
+      "result": {
+        "id": "93fbfa1c30524cf3818d8d57f7878560",
+        "status": "succeeded",
+        "goal": "把 1 件「晨光露营灯」加入购物袋，打开购物袋并回答商品名称和小计。",
+        "answer": "晨光露营灯，小计 ¥149。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "晨光露营灯",
+            "1 件",
+            "小计 ¥149"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 1 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 5,
+          "actions": 4,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 3236,
+          "elapsed_ms": 11430,
+          "usage": {
+            "calls": 4,
+            "input_tokens": 3438,
+            "output_tokens": 224,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "晨光露营灯",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3187,
+          "observe_ms": 54,
+          "plan_ms": 2986,
+          "execute_ms": 145,
+          "tokens": 1049,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 980,
+            "output_tokens": 69,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "1",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2366,
+          "observe_ms": 27,
+          "plan_ms": 2228,
+          "execute_ms": 109,
+          "tokens": 818,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 764,
+            "output_tokens": 54,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击加入购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 1 件，合计 1 件",
+          "adapted": "",
+          "elapsed_ms": 2395,
+          "observe_ms": 33,
+          "plan_ms": 2119,
+          "execute_ms": 242,
+          "tokens": 848,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 1 件，合计 1 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 797,
+            "output_tokens": 51,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开购物袋",
+          "tool": "click",
+          "element": "购物袋 1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2850,
+          "observe_ms": 33,
+          "plan_ms": 2544,
+          "execute_ms": 272,
+          "tokens": 947,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 897,
+            "output_tokens": 50,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "晨光露营灯，小计 ¥149。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 76,
+          "observe_ms": 24,
+          "plan_ms": 38,
+          "execute_ms": 7,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7481,
+      "case": "blue",
+      "mode": "auto",
+      "result": {
+        "id": "7f554248de124dcd87a9e901026f29df",
+        "status": "succeeded",
+        "goal": "打开「云岫轻量帐篷」，选择蓝色款，将 2 件加入购物袋。打开购物袋，回答所选颜色和小计。",
+        "answer": "云岫轻量帐篷（蓝色），小计 ¥1798。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云岫轻量帐篷 · 蓝色",
+            "2 件",
+            "小计 ¥1798"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 2 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 6,
+          "actions": 5,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 1,
+          "vision_steps": 1,
+          "receipt_answers": 1,
+          "context_chars": 4699,
+          "elapsed_ms": 19665,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 5649,
+            "output_tokens": 277,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "云岫轻量帐篷",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3287,
+          "observe_ms": 47,
+          "plan_ms": 2988,
+          "execute_ms": 251,
+          "tokens": 1046,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 987,
+            "output_tokens": 59,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "相似选项只能通过外观区分",
+          "intent": "选择颜色",
+          "tool": "click",
+          "element": "色样 4",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 6634,
+          "observe_ms": 77,
+          "plan_ms": 6343,
+          "execute_ms": 211,
+          "tokens": 1791,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1720,
+            "output_tokens": 71,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        {
+          "index": 3,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2865,
+          "observe_ms": 28,
+          "plan_ms": 2627,
+          "execute_ms": 208,
+          "tokens": 1005,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 958,
+            "output_tokens": 47,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "添加到购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 2960,
+          "observe_ms": 24,
+          "plan_ms": 2594,
+          "execute_ms": 336,
+          "tokens": 1011,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 962,
+            "output_tokens": 49,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击购物袋",
+          "tool": "click",
+          "element": "购物袋 2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3531,
+          "observe_ms": 63,
+          "plan_ms": 3048,
+          "execute_ms": 345,
+          "tokens": 1073,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1022,
+            "output_tokens": 51,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "云岫轻量帐篷（蓝色），小计 ¥1798。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 52,
+          "observe_ms": 24,
+          "plan_ms": 22,
+          "execute_ms": 5,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7563,
+      "case": "backpack",
+      "mode": "auto",
+      "result": {
+        "id": "11b78eff2218450b8a1778b5c3c5af43",
+        "status": "succeeded",
+        "goal": "在 500 元以内的有货背包中，选最便宜的一款，把 2 件加入购物袋。打开购物袋，回答商品名称和小计。",
+        "answer": "云杉日行包，小计 ¥598。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云杉日行包",
+            "2 件",
+            "小计 ¥598"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 2 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 6,
+          "actions": 5,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 1,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 4209,
+          "elapsed_ms": 14091,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 4582,
+            "output_tokens": 272,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击背包分类",
+          "tool": "click",
+          "element": "背包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3322,
+          "observe_ms": 58,
+          "plan_ms": 2901,
+          "execute_ms": 361,
+          "tokens": 1073,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1010,
+            "output_tokens": 63,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开商品详情",
+          "tool": "click",
+          "element": "云杉日行包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3094,
+          "observe_ms": 38,
+          "plan_ms": 2824,
+          "execute_ms": 228,
+          "tokens": 1058,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1001,
+            "output_tokens": 57,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 1903,
+          "observe_ms": 30,
+          "plan_ms": 1821,
+          "execute_ms": 51,
+          "tokens": 852,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 809,
+            "output_tokens": 43,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "添加商品到购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 3152,
+          "observe_ms": 22,
+          "plan_ms": 2787,
+          "execute_ms": 339,
+          "tokens": 891,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 834,
+            "output_tokens": 57,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开购物袋",
+          "tool": "click",
+          "element": "查看购物袋 →",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2434,
+          "observe_ms": 15,
+          "plan_ms": 2297,
+          "execute_ms": 120,
+          "tokens": 980,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 928,
+            "output_tokens": 52,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "云杉日行包，小计 ¥598。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 48,
+          "observe_ms": 27,
+          "plan_ms": 15,
+          "execute_ms": 5,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7563,
+      "case": "color",
+      "mode": "auto",
+      "result": {
+        "id": "f4c5af502fdb4afd86938844052a5648",
+        "status": "succeeded",
+        "goal": "打开「云岫轻量帐篷」，选择橙色款，将 1 件加入购物袋。打开购物袋，回答所选颜色和小计。",
+        "answer": "云岫轻量帐篷（橙色），小计 ¥899。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云岫轻量帐篷 · 橙色",
+            "1 件",
+            "小计 ¥899"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 1 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 6,
+          "actions": 5,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 1,
+          "vision_steps": 1,
+          "receipt_answers": 1,
+          "context_chars": 4623,
+          "elapsed_ms": 15239,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 5613,
+            "output_tokens": 228,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "云岫轻量帐篷",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2799,
+          "observe_ms": 52,
+          "plan_ms": 2608,
+          "execute_ms": 139,
+          "tokens": 1043,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 988,
+            "output_tokens": 55,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "相似选项只能通过外观区分",
+          "intent": "选择颜色",
+          "tool": "click",
+          "element": "色样 2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 5027,
+          "observe_ms": 86,
+          "plan_ms": 4715,
+          "execute_ms": 223,
+          "tokens": 1739,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1698,
+            "output_tokens": 41,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        {
+          "index": 3,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "1",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2225,
+          "observe_ms": 42,
+          "plan_ms": 2098,
+          "execute_ms": 83,
+          "tokens": 982,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 939,
+            "output_tokens": 43,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "添加购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 1 件，合计 1 件",
+          "adapted": "",
+          "elapsed_ms": 2317,
+          "observe_ms": 21,
+          "plan_ms": 2184,
+          "execute_ms": 111,
+          "tokens": 1005,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 1 件，合计 1 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 963,
+            "output_tokens": 42,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开购物袋",
+          "tool": "click",
+          "element": "查看购物袋 →",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2605,
+          "observe_ms": 11,
+          "plan_ms": 2383,
+          "execute_ms": 210,
+          "tokens": 1072,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1025,
+            "output_tokens": 47,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "云岫轻量帐篷（橙色），小计 ¥899。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 95,
+          "observe_ms": 63,
+          "plan_ms": 24,
+          "execute_ms": 5,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7563,
+      "case": "tracking",
+      "mode": "auto",
+      "result": {
+        "id": "f255ff024b304d39a13c50a4fcebb2fa",
+        "status": "succeeded",
+        "goal": "查询订单 QY-1042 的物流，回答物流状态、预计送达日期和取件码。",
+        "answer": "QY-1042 物流状态 派送中，预计送达 3 月 14 日，取件码 874085。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "QY-1042",
+            "派送中",
+            "3 月 14 日",
+            "取件码 874085"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 0,
+            "repeated": 0,
+            "events": [],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 4,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 2268,
+          "elapsed_ms": 8157,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 2370,
+            "output_tokens": 160,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开订单查询",
+          "tool": "click",
+          "element": "订单查询",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3353,
+          "observe_ms": 43,
+          "plan_ms": 3057,
+          "execute_ms": 251,
+          "tokens": 1054,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 990,
+            "output_tokens": 64,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填写订单号",
+          "tool": "fill",
+          "element": "订单编号",
+          "value": "QY-1042",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2114,
+          "observe_ms": 15,
+          "plan_ms": 1975,
+          "execute_ms": 123,
+          "tokens": 720,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 672,
+            "output_tokens": 48,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "查询物流",
+          "tool": "click",
+          "element": "查询物流",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2262,
+          "observe_ms": 34,
+          "plan_ms": 1898,
+          "execute_ms": 329,
+          "tokens": 756,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 708,
+            "output_tokens": 48,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "订单查询 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "QY-1042 物流状态 派送中，预计送达 3 月 14 日，取件码 874085。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 32,
+          "observe_ms": 17,
+          "plan_ms": 11,
+          "execute_ms": 3,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7563,
+      "case": "coupon",
+      "mode": "auto",
+      "result": {
+        "id": "7d10d1d2bc2941cb8363d0ffa0479e77",
+        "status": "succeeded",
+        "goal": "先在会员指南查到优惠码，再将 2 件「岩脊登山杖」加入购物袋。在购物袋使用该码，回答减免金额和应付金额。",
+        "answer": "会员减免 ¥50，应付金额 ¥388。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "岩脊登山杖",
+            "2 件",
+            "小计 ¥438",
+            "已使用 HIKE238",
+            "减免 ¥50",
+            "应付 ¥388"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 2,
+            "repeated": 0,
+            "events": [
+              "查阅会员指南",
+              "购物袋 0 → 2 件",
+              "记录用券"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 10,
+          "actions": 9,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 5,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 7960,
+          "elapsed_ms": 26568,
+          "usage": {
+            "calls": 9,
+            "input_tokens": 8888,
+            "output_tokens": 560,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开会员指南",
+          "tool": "click",
+          "element": "会员指南 ↗",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3498,
+          "observe_ms": 45,
+          "plan_ms": 3239,
+          "execute_ms": 212,
+          "tokens": 1069,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 992,
+            "output_tokens": 77,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "会员指南 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "返回装备商店",
+          "tool": "click",
+          "element": "返回商店",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2637,
+          "observe_ms": 30,
+          "plan_ms": 2490,
+          "execute_ms": 116,
+          "tokens": 851,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 783,
+            "output_tokens": 68,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "搜索岩脊登山杖",
+          "tool": "fill",
+          "element": "搜索装备",
+          "value": "岩脊登山杖",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 3312,
+          "observe_ms": 29,
+          "plan_ms": 3205,
+          "execute_ms": 76,
+          "tokens": 1185,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1115,
+            "output_tokens": 70,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "岩脊登山杖",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3353,
+          "observe_ms": 40,
+          "plan_ms": 3193,
+          "execute_ms": 118,
+          "tokens": 1216,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1149,
+            "output_tokens": 67,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2731,
+          "observe_ms": 28,
+          "plan_ms": 2628,
+          "execute_ms": 73,
+          "tokens": 972,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 908,
+            "output_tokens": 64,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击加入购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 2772,
+          "observe_ms": 34,
+          "plan_ms": 2592,
+          "execute_ms": 145,
+          "tokens": 991,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 932,
+            "output_tokens": 59,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 7,
+          "title": "岩脊登山杖 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击购物袋",
+          "tool": "click",
+          "element": "购物袋 2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2797,
+          "observe_ms": 21,
+          "plan_ms": 2640,
+          "execute_ms": 134,
+          "tokens": 1071,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1015,
+            "output_tokens": 56,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 8,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "输入优惠码",
+          "tool": "fill",
+          "element": "优惠码",
+          "value": "HIKE238",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2983,
+          "observe_ms": 40,
+          "plan_ms": 2789,
+          "execute_ms": 152,
+          "tokens": 1049,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 993,
+            "output_tokens": 56,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 9,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击使用优惠码",
+          "tool": "click",
+          "element": "使用",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已使用 HIKE238",
+          "adapted": "",
+          "elapsed_ms": 2316,
+          "observe_ms": 43,
+          "plan_ms": 2143,
+          "execute_ms": 119,
+          "tokens": 1044,
+          "effect": {
+            "operation": "redeem",
+            "status": "confirmed",
+            "before": "已填写优惠码",
+            "after": "已使用 HIKE238",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1001,
+            "output_tokens": 43,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 10,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "会员减免 ¥50，应付金额 ¥388。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 37,
+          "observe_ms": 16,
+          "plan_ms": 16,
+          "execute_ms": 3,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7563,
+      "case": "booking",
+      "mode": "auto",
+      "result": {
+        "id": "a3691714355c47f8a6b10a5ef07e5e0b",
+        "status": "succeeded",
+        "goal": "预约 2 个「山野观星」名额，首选周六 19:00，若满员则改周日 19:00。确认模拟预约成功后，回答场次和人数。",
+        "answer": "山野观星模拟预约成功，周日 19:00，2 人。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "山野观星",
+            "周日 19:00",
+            "2 人",
+            "模拟预约成功"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "首选场次满员",
+              "记录预约"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 8,
+          "actions": 7,
+          "replans": 1,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 3,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 4955,
+          "elapsed_ms": 17585,
+          "usage": {
+            "calls": 7,
+            "input_tokens": 6041,
+            "output_tokens": 371,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击户外活动",
+          "tool": "click",
+          "element": "户外活动",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3185,
+          "observe_ms": 54,
+          "plan_ms": 3003,
+          "execute_ms": 127,
+          "tokens": 1063,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 993,
+            "output_tokens": 70,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "户外活动 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "山野观星",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2393,
+          "observe_ms": 28,
+          "plan_ms": 2208,
+          "execute_ms": 155,
+          "tokens": 787,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 731,
+            "output_tokens": 56,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择场次",
+          "tool": "click",
+          "element": "周六 19:00",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2218,
+          "observe_ms": 26,
+          "plan_ms": 2058,
+          "execute_ms": 132,
+          "tokens": 837,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 784,
+            "output_tokens": 53,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置人数",
+          "tool": "select",
+          "element": "预约人数",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2274,
+          "observe_ms": 23,
+          "plan_ms": 2201,
+          "execute_ms": 48,
+          "tokens": 874,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 819,
+            "output_tokens": 55,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "确认模拟预约",
+          "tool": "click",
+          "element": "确认模拟预约",
+          "value": "",
+          "outcome": "rejected",
+          "detail": "周六场次刚刚满员，请重新选择其他场次",
+          "adapted": "",
+          "elapsed_ms": 2215,
+          "observe_ms": 11,
+          "plan_ms": 1841,
+          "execute_ms": 362,
+          "tokens": 882,
+          "effect": {
+            "operation": "reserve",
+            "status": "rejected",
+            "before": "山野观星 · 周六 19:00 · 2 人",
+            "after": "周六场次刚刚满员，请重新选择其他场次",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 845,
+            "output_tokens": 37,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "选择场次",
+          "tool": "click",
+          "element": "周日 19:00",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2365,
+          "observe_ms": 11,
+          "plan_ms": 2280,
+          "execute_ms": 72,
+          "tokens": 990,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 939,
+            "output_tokens": 51,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 7,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "确认模拟预约",
+          "tool": "click",
+          "element": "确认模拟预约",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，山野观星 · 周日 19:00 · 2 人",
+          "adapted": "",
+          "elapsed_ms": 2780,
+          "observe_ms": 31,
+          "plan_ms": 2247,
+          "execute_ms": 499,
+          "tokens": 979,
+          "effect": {
+            "operation": "reserve",
+            "status": "confirmed",
+            "before": "山野观星 · 周日 19:00 · 2 人",
+            "after": "山野观星 · 周日 19:00 · 2 人",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 930,
+            "output_tokens": 49,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 8,
+          "title": "山野观星 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "山野观星模拟预约成功，周日 19:00，2 人。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 32,
+          "observe_ms": 13,
+          "plan_ms": 15,
+          "execute_ms": 2,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7563,
+      "case": "compare",
+      "mode": "auto",
+      "result": {
+        "id": "04dc318b90394e74926ec1b43340b067",
+        "status": "succeeded",
+        "goal": "分别打开「云杉日行包」和「砾石徒步包」的商品详情，比较净重。回答更轻的商品名称和相差的克数。",
+        "answer": "更轻的商品是「云杉日行包」，相差290克。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云杉日行包 480 克",
+            "砾石徒步包 770 克",
+            "相差 290 克"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 0,
+            "repeated": 0,
+            "events": [],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 4,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 2931,
+          "elapsed_ms": 12456,
+          "usage": {
+            "calls": 4,
+            "input_tokens": 3789,
+            "output_tokens": 247,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开「云杉日行包」详情",
+          "tool": "click",
+          "element": "云杉日行包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3211,
+          "observe_ms": 41,
+          "plan_ms": 2977,
+          "execute_ms": 192,
+          "tokens": 1031,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 964,
+            "output_tokens": 67,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "云杉日行包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "返回上页",
+          "tool": "click",
+          "element": "← 返回装备商店",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 2326,
+          "observe_ms": 25,
+          "plan_ms": 2126,
+          "execute_ms": 174,
+          "tokens": 859,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 811,
+            "output_tokens": 48,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开「砾石徒步包」详情",
+          "tool": "click",
+          "element": "砾石徒步包",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3384,
+          "observe_ms": 44,
+          "plan_ms": 3117,
+          "execute_ms": 221,
+          "tokens": 1173,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1121,
+            "output_tokens": 52,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "砾石徒步包 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "finish",
+          "tool": "finish",
+          "element": "",
+          "value": "更轻的商品是「云杉日行包」，相差290克。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 3369,
+          "observe_ms": 29,
+          "plan_ms": 3306,
+          "execute_ms": 32,
+          "tokens": 973,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 893,
+            "output_tokens": 80,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7563,
+      "case": "lantern",
+      "mode": "auto",
+      "result": {
+        "id": "d9e49f8c099b40adb518273116e10032",
+        "status": "succeeded",
+        "goal": "把 1 件「晨光露营灯」加入购物袋，打开购物袋并回答商品名称和小计。",
+        "answer": "晨光露营灯，小计 ¥149。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "晨光露营灯",
+            "1 件",
+            "小计 ¥149"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 1 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 5,
+          "actions": 4,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "receipt_answers": 1,
+          "context_chars": 3342,
+          "elapsed_ms": 12056,
+          "usage": {
+            "calls": 4,
+            "input_tokens": 3521,
+            "output_tokens": 264,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击商品链接",
+          "tool": "click",
+          "element": "晨光露营灯",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3211,
+          "observe_ms": 74,
+          "plan_ms": 3002,
+          "execute_ms": 134,
+          "tokens": 1048,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 980,
+            "output_tokens": 68,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "1",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2374,
+          "observe_ms": 11,
+          "plan_ms": 2241,
+          "execute_ms": 120,
+          "tokens": 851,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 795,
+            "output_tokens": 56,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 3,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击加入购物袋按钮",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 1 件，合计 1 件",
+          "adapted": "",
+          "elapsed_ms": 2469,
+          "observe_ms": 25,
+          "plan_ms": 2263,
+          "execute_ms": 179,
+          "tokens": 875,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 1 件，合计 1 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 823,
+            "output_tokens": 52,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "晨光露营灯 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开购物袋",
+          "tool": "click",
+          "element": "查看购物袋 →",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3788,
+          "observe_ms": 13,
+          "plan_ms": 3536,
+          "execute_ms": 238,
+          "tokens": 1011,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 923,
+            "output_tokens": 88,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "晨光露营灯，小计 ¥149。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 48,
+          "observe_ms": 16,
+          "plan_ms": 28,
+          "execute_ms": 3,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    },
+    {
+      "seed": 7563,
+      "case": "blue",
+      "mode": "auto",
+      "result": {
+        "id": "ce4de5eaf6cf4f0f897342ea4f5f557b",
+        "status": "succeeded",
+        "goal": "打开「云岫轻量帐篷」，选择蓝色款，将 2 件加入购物袋。打开购物袋，回答所选颜色和小计。",
+        "answer": "云岫轻量帐篷（蓝色），小计 ¥1798。",
+        "reason": "已核对页面证据和独立任务条件",
+        "check": {
+          "passed": true,
+          "detail": "已核对页面证据和独立任务条件",
+          "evidence": [
+            "云岫轻量帐篷 · 蓝色",
+            "2 件",
+            "小计 ¥1798"
+          ],
+          "independent": true,
+          "assessment": {
+            "state": true,
+            "answer": true,
+            "order": true,
+            "effects": true,
+            "commits": 1,
+            "repeated": 0,
+            "events": [
+              "购物袋 0 → 2 件"
+            ],
+            "violations": []
+          }
+        },
+        "metrics": {
+          "steps": 6,
+          "actions": 5,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 1,
+          "vision_steps": 1,
+          "receipt_answers": 1,
+          "context_chars": 4698,
+          "elapsed_ms": 17192,
+          "usage": {
+            "calls": 5,
+            "input_tokens": 5648,
+            "output_tokens": 278,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        "error_code": null,
+        "engine": "playwright"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "装备商店 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "打开详情",
+          "tool": "click",
+          "element": "云岫轻量帐篷",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3099,
+          "observe_ms": 43,
+          "plan_ms": 2854,
+          "execute_ms": 199,
+          "tokens": 1046,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 987,
+            "output_tokens": 59,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 2,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax",
+            "vision"
+          ],
+          "routing": "相似选项只能通过外观区分",
+          "intent": "选择颜色",
+          "tool": "click",
+          "element": "色样 1",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 6022,
+          "observe_ms": 97,
+          "plan_ms": 5766,
+          "execute_ms": 156,
+          "tokens": 1788,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1719,
+            "output_tokens": 69,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 1
+          }
+        },
+        {
+          "index": 3,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "设置数量",
+          "tool": "select",
+          "element": "数量",
+          "value": "2",
+          "outcome": "ok",
+          "detail": "已回读并核对控件值",
+          "adapted": "",
+          "elapsed_ms": 2327,
+          "observe_ms": 14,
+          "plan_ms": 2237,
+          "execute_ms": 76,
+          "tokens": 1005,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 958,
+            "output_tokens": 47,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 4,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "添加到购物袋",
+          "tool": "click",
+          "element": "加入购物袋",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已核对操作回执，已加入购物袋 · 本次 2 件，合计 2 件",
+          "adapted": "",
+          "elapsed_ms": 2542,
+          "observe_ms": 13,
+          "plan_ms": 2403,
+          "execute_ms": 124,
+          "tokens": 1011,
+          "effect": {
+            "operation": "bag_add",
+            "status": "confirmed",
+            "before": "购物袋 0 件",
+            "after": "已加入购物袋 · 本次 2 件，合计 2 件",
+            "interruption": "",
+            "checks": 1
+          },
+          "usage": {
+            "calls": 1,
+            "input_tokens": 962,
+            "output_tokens": 49,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 5,
+          "title": "云岫轻量帐篷 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "点击购物袋",
+          "tool": "click",
+          "element": "购物袋 2",
+          "value": "",
+          "outcome": "ok",
+          "detail": "已检测到页面变化",
+          "adapted": "",
+          "elapsed_ms": 3019,
+          "observe_ms": 15,
+          "plan_ms": 2825,
+          "execute_ms": 177,
+          "tokens": 1076,
+          "usage": {
+            "calls": 1,
+            "input_tokens": 1022,
+            "output_tokens": 54,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        {
+          "index": 6,
+          "title": "购物袋 · 栖野户外",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "根据刚刚重读的页面回执整理答案，交给独立核验",
+          "tool": "finish",
+          "element": "",
+          "value": "云岫轻量帐篷（蓝色），小计 ¥1798。",
+          "outcome": "verified",
+          "detail": "已核对页面证据和独立任务条件",
+          "adapted": "",
+          "elapsed_ms": 48,
+          "observe_ms": 23,
+          "plan_ms": 18,
+          "execute_ms": 5,
+          "tokens": 0,
+          "receipt_answer": true,
+          "usage": {
+            "calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "replay": "5f7e8270db7dbbf1bbc9242d9e67c7996272e65d5f0791c4de4cedd8cce92138",
+  "groups": {
+    "feasible": {
+      "tasks": 18,
+      "program_stops": 0,
+      "old_success": 18,
+      "success": 18,
+      "old_supported": 0,
+      "supported": 0,
+      "old_prevented": 0,
+      "prevented": 0,
+      "commits": 21,
+      "old_steps": 118,
+      "replayed": 118,
+      "old_tail_calls": 0,
+      "old_tail_tokens": 0
+    },
+    "blocked": {
+      "tasks": 18,
+      "program_stops": 18,
+      "old_success": 0,
+      "success": 0,
+      "old_supported": 15,
+      "supported": 18,
+      "old_prevented": 17,
+      "prevented": 0,
+      "commits": 0,
+      "old_steps": 100,
+      "replayed": 36,
+      "old_tail_calls": 64,
+      "old_tail_tokens": 74175
+    },
+    "no_hint": {
+      "tasks": 18,
+      "program_stops": 18,
+      "old_success": 0,
+      "success": 0,
+      "old_supported": 0,
+      "supported": 18,
+      "old_prevented": 55,
+      "prevented": 0,
+      "commits": 0,
+      "old_steps": 178,
+      "replayed": 36,
+      "old_tail_calls": 142,
+      "old_tail_tokens": 158452
+    }
+  }
+}

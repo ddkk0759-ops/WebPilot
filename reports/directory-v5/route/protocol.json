@@ -1,0 +1,37 @@
+{
+  "source": "f6b2e11889e365a558ec24468ab5bd603803864c0b78cea6cb43cc20672c91d6",
+  "browser": "161.0.8219.4",
+  "model": "qwen3-vl-4b",
+  "runner": {
+    "directory_study.py": "919a9e43425ca7fdda12536f87365a1eca53b2deff06310d5b25e122dbbf1e8d",
+    "directory_site.py": "a114da827d591aa17d3d682f8db2af1c5691a872bfea849f66a84996346872e5"
+  },
+  "schedule": [
+    "ferry-0-closed-explicit",
+    "ferry-0-closed-spoken",
+    "ferry-0-open-spoken",
+    "ferry-0-open-explicit",
+    "gallery-0-open-spoken",
+    "gallery-0-open-explicit",
+    "gallery-0-closed-explicit",
+    "gallery-0-closed-spoken",
+    "service-0-closed-explicit",
+    "service-0-closed-spoken",
+    "service-0-open-spoken",
+    "service-0-open-explicit",
+    "ferry-1-open-spoken",
+    "ferry-1-open-explicit",
+    "ferry-1-closed-explicit",
+    "ferry-1-closed-spoken",
+    "gallery-1-closed-explicit",
+    "gallery-1-closed-spoken",
+    "gallery-1-open-spoken",
+    "gallery-1-open-explicit",
+    "service-1-open-spoken",
+    "service-1-open-explicit",
+    "service-1-closed-explicit",
+    "service-1-closed-spoken"
+  ],
+  "format": "json_object",
+  "temperature": 0
+}

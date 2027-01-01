@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-%%DIGEST%%'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>控件定位实验 · WebPilot</title>
+  <link rel="icon" href="%%BRAND%%">
+  <style>%%CSS%%</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="index.html"><img src="%%BRAND%%" width="33" height="33" alt="">WebPilot</a>
+      <span class="area">控件定位实验</span>
+      <a class="headlink" href="demos/miniwob.html">多选回放 <span aria-hidden="true">↗</span></a>
+      <a class="headlink" href="report.html#reports/miniwob-optimized">评测报告 <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>看得见的链接，为什么点不到？</h1>
+          <p>在同一张网页上切换感知方式，查看哪些元素能获得供智能体点击的编号。</p>
+        </div>
+        <span class="origin">BrowserGym　/　MiniWoB++</span>
+      </div>
+      <noscript>请在启用 JavaScript 的浏览器中打开此本地文件。</noscript>
+      <div class="settings">
+        <div class="filter" role="group" aria-label="任务类型">
+          <button type="button" data-task="click-link">文本链接</button>
+          <button type="button" data-task="click-button">原生按钮</button>
+        </div>
+        <div class="seeds">
+          <span>随机种子</span>
+          <div role="group" aria-label="随机种子" id="seeds"></div>
+        </div>
+        <a class="trial" id="pair" href="report.html#reports/miniwob-optimized">模型轨迹 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="experiment">
+        <section class="viewer" aria-label="真实页面">
+          <div class="window-title"><span>Chromium</span><span aria-hidden="true">/</span><span id="case"></span>
+            <button type="button" id="zoom">查看全图</button>
+          </div>
+          <div class="workspace">
+            <div id="crop">
+              <div class="shot">
+                <img id="photo" alt="MiniWoB++ 的任务页面">
+                <div class="outline" id="outline" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="legend">
+            <span id="mark"></span><span id="scale"></span>
+          </div>
+          <div class="prompt">
+            <div class="tiny">环境给出的指令</div>
+            <div id="goal" lang="en"></div>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="modes-title">
+          <h2 id="modes-title">哪些控件能交给智能体？</h2>
+          <div role="group" aria-labelledby="modes-title" class="switch">
+            <button type="button" data-mode="ax">可访问性树<span></span></button>
+            <button type="button" data-mode="dom">DOM<span></span></button>
+            <button type="button" data-mode="auto">自动融合<span></span></button>
+          </div>
+          <div class="explain" aria-live="polite" aria-atomic="true">
+            <strong id="finding"></strong>
+            <p id="reason"></p>
+          </div>
+          <div class="inspect">
+            <div class="row">
+              <h3 id="list-title">可用控件</h3>
+              <button type="button" id="reset">回到目标</button>
+            </div>
+            <div id="list" role="group" aria-labelledby="list-title"></div>
+            <div class="meta-title" id="source"></div>
+            <dl class="metadata">
+              <div><dt>HTML 标签</dt><dd id="tag"></dd></div>
+              <div><dt>鼠标样式</dt><dd id="cursor"></dd></div>
+              <div><dt>AX 角色</dt><dd id="ax-role"></dd></div>
+              <div><dt>AX 名称</dt><dd id="ax-name"></dd></div>
+            </dl>
+          </div>
+          <details>
+            <summary>核对原始文本与可访问性树摘录</summary>
+            <div class="readings">
+              <div><h3>DOM 可见文本</h3><pre id="text"></pre></div>
+              <div><h3>AX 摘录</h3><pre id="ax"></pre></div>
+            </div>
+          </details>
+        </section>
+      </div>
+      <div id="outcome"></div>
+      <section class="study replay-pair">
+        <div class="summary">
+          <h2>同一张链接页面，两次模型决策</h2>
+          <p>种子 13 的目标是点击 sed。两次录制的首帧完全相同。只用 AX 时，模型反复给出不存在的编号。自动模式从结构中补充候选，一步命中编号 6。</p>
+        </div>
+        <div class="links">
+          <a href="demos/ax-link.html">AX · 循环拦截 <span aria-hidden="true">↗</span></a>
+          <a href="examples/click-link.html">自动 · 奖励 1 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="study">
+        <div class="summary">
+          <h2>六个种子的目标覆盖情况</h2>
+          <p>每种任务采集 6 个独立页面，每页只初始化一次。目标的角色和名称在可用控件列表中同时匹配，记为找到。</p>
+        </div>
+        <table aria-label="两类页面中找到目标的次数及自动模式的实际正奖励次数">
+          <thead><tr><th scope="col">任务</th><th scope="col">AX</th><th scope="col">DOM</th><th scope="col">自动</th><th scope="col">正奖励</th></tr></thead>
+          <tbody id="totals"></tbody>
+        </table>
+      </section>
+    </main>
+    <footer>
+      <p>本页展示独立采集的真实观测。切换视图只在本地重放，不会再次执行任务。控件覆盖与模型选对控件是两个不同的指标。</p>
+      <details><summary>MiniWoB++ 许可与署名</summary><pre lang="en">%%LICENSE%%</pre></details>
+    </footer>
+  </div>
+  <script type="application/json" id="pages">%%DATA%%</script>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>

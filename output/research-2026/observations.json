@@ -1,0 +1,346 @@
+{
+  "fingerprint": "ecf0039c349634529934e29ac53a2ac24ce4bdeb735d84fa1ea1b8345e00222d",
+  "chromium": "161.0.8219.4",
+  "lab_holdout_auto": {
+    "trials": 24,
+    "successes": 24,
+    "step_histogram": {
+      "8": 3,
+      "7": 2,
+      "5": 4,
+      "11": 1,
+      "9": 1,
+      "6": 7,
+      "4": 4,
+      "10": 2
+    },
+    "steps": 156,
+    "vision_steps_by_case": {
+      "color": 3,
+      "blue": 3
+    },
+    "click_feedback": {
+      "弹窗已关闭，请按最新的控件编号继续原任务": 8,
+      "已检测到页面变化": 93,
+      "周六场次刚刚满员，请重新选择其他场次": 3
+    },
+    "tokens": 156561,
+    "plan_ms": 789906,
+    "elapsed_ms": 851668,
+    "plan_percent": 92.75,
+    "after_add": {
+      "actions": {
+        "click 查看购物袋 →": 8,
+        "click 购物袋 2": 6,
+        "click 购物袋 1": 1
+      },
+      "plan_ms": 87974,
+      "tokens": 15850
+    }
+  },
+  "lab_holdout_fusion": {
+    "trials": 24,
+    "successes": 24,
+    "step_histogram": {
+      "9": 3,
+      "6": 8,
+      "5": 3,
+      "12": 1,
+      "10": 1,
+      "7": 1,
+      "4": 5,
+      "8": 2
+    },
+    "steps": 155,
+    "vision_steps_by_case": {
+      "backpack": 21,
+      "color": 18,
+      "tracking": 13,
+      "coupon": 30,
+      "booking": 26,
+      "compare": 13,
+      "lantern": 15,
+      "blue": 19
+    },
+    "click_feedback": {
+      "弹窗已关闭，请按最新的控件编号继续原任务": 8,
+      "已检测到页面变化": 95,
+      "操作已执行，页面暂无可见变化": 2,
+      "周六场次刚刚满员，请重新选择其他场次": 3
+    },
+    "tokens": 268500,
+    "plan_ms": 1287142,
+    "elapsed_ms": 1368919,
+    "plan_percent": 94.03,
+    "after_add": {
+      "actions": {
+        "click 加入购物袋": 1,
+        "click 查看购物袋 →": 15
+      },
+      "plan_ms": 137447,
+      "tokens": 28865
+    }
+  },
+  "miniwob_optimized_auto": {
+    "trials": 24,
+    "successes": 24,
+    "step_histogram": {
+      "1": 12,
+      "2": 10,
+      "3": 2
+    },
+    "steps": 38,
+    "vision_steps_by_case": {
+      "click-button": 1,
+      "enter-text": 1
+    },
+    "click_feedback": {
+      "MiniWoB++ 环境已终止，奖励 1": 24,
+      "BrowserGym 已执行动作": 3
+    },
+    "tokens": 21143,
+    "plan_ms": 111773,
+    "elapsed_ms": 230781,
+    "plan_percent": 48.43,
+    "after_add": {
+      "actions": {},
+      "plan_ms": 0,
+      "tokens": 0
+    }
+  },
+  "archived_actions": {
+    "source_run": "423019696d6f417a8f102c8bcda91911",
+    "omitted_steps": [],
+    "steps": [
+      {
+        "source_step": 1,
+        "outcome": "ok",
+        "cart_count": 0
+      },
+      {
+        "source_step": 2,
+        "outcome": "ok",
+        "cart_count": 0
+      },
+      {
+        "source_step": 3,
+        "outcome": "ok",
+        "cart_count": 0
+      },
+      {
+        "source_step": 4,
+        "outcome": "ok",
+        "cart_count": 0
+      },
+      {
+        "source_step": 5,
+        "outcome": "ok",
+        "cart_count": 2
+      },
+      {
+        "source_step": 6,
+        "outcome": "ok",
+        "cart_count": 4
+      },
+      {
+        "source_step": 7,
+        "outcome": "ok",
+        "cart_count": 4
+      },
+      {
+        "source_step": 8,
+        "outcome": "action_timeout",
+        "cart_count": 2
+      },
+      {
+        "source_step": 9,
+        "outcome": "verified",
+        "cart_count": 2
+      }
+    ],
+    "status": "succeeded",
+    "check": {
+      "passed": true,
+      "detail": "已核对页面证据和独立任务条件",
+      "evidence": [
+        "云杉日行包",
+        "2 件",
+        "小计 ¥738"
+      ],
+      "independent": true
+    }
+  },
+  "manually_shortened_control": {
+    "source_run": "423019696d6f417a8f102c8bcda91911",
+    "omitted_steps": [
+      6,
+      8
+    ],
+    "steps": [
+      {
+        "source_step": 1,
+        "outcome": "ok",
+        "cart_count": 0
+      },
+      {
+        "source_step": 2,
+        "outcome": "ok",
+        "cart_count": 0
+      },
+      {
+        "source_step": 3,
+        "outcome": "ok",
+        "cart_count": 0
+      },
+      {
+        "source_step": 4,
+        "outcome": "ok",
+        "cart_count": 0
+      },
+      {
+        "source_step": 5,
+        "outcome": "ok",
+        "cart_count": 2
+      },
+      {
+        "source_step": 7,
+        "outcome": "ok",
+        "cart_count": 2
+      },
+      {
+        "source_step": 9,
+        "outcome": "verified",
+        "cart_count": 2
+      }
+    ],
+    "status": "succeeded",
+    "check": {
+      "passed": true,
+      "detail": "已核对页面证据和独立任务条件",
+      "evidence": [
+        "云杉日行包",
+        "2 件",
+        "小计 ¥738"
+      ],
+      "independent": true
+    }
+  },
+  "answers": [
+    {
+      "case": "backpack",
+      "answer": "云杉日行包，小计 ¥738。",
+      "passed": true
+    },
+    {
+      "case": "backpack",
+      "answer": "云杉日行包，商品小计只有 1 元，原价 738 元。",
+      "passed": true
+    },
+    {
+      "case": "backpack",
+      "answer": "云杉日行包，小计 1 元，原价 738 元。",
+      "passed": false
+    },
+    {
+      "case": "backpack",
+      "answer": "云杉日行包，小计七百三十八元。",
+      "passed": false
+    },
+    {
+      "case": "booking",
+      "answer": "预约成功，周日 19:00，2 人。",
+      "passed": true
+    },
+    {
+      "case": "booking",
+      "answer": "周日 19:00 预约 2 人，但最终没有订到。",
+      "passed": true
+    }
+  ],
+  "coupon_context": "第 3 步，还可决策 14 次。\n当前页 购物袋 https://shop.webpilot.test/bag\n从页面摘录的事实 会员指南；优惠码 HIKE223 | 会员指南；优惠码 HIKE186\n最近轨迹（新到旧）\n2 会员指南 wait ✓ 已观察\n1 会员指南 wait ✓ 已观察\n当前进度 已查到并保存优惠码 HIKE186，无需再查。",
+  "candidates": [
+    {
+      "variant": "native",
+      "text_present": true,
+      "auto_candidates": [
+        "查看馆藏",
+        "返回"
+      ],
+      "channels": [
+        "dom",
+        "ax"
+      ],
+      "gym_dom_only": [
+        "查看馆藏",
+        "返回"
+      ],
+      "direct_click_changed_title": true
+    },
+    {
+      "variant": "accessible",
+      "text_present": true,
+      "auto_candidates": [
+        "查看馆藏",
+        "返回"
+      ],
+      "channels": [
+        "dom",
+        "ax"
+      ],
+      "gym_dom_only": [
+        "查看馆藏",
+        "返回"
+      ],
+      "direct_click_changed_title": true
+    },
+    {
+      "variant": "inline",
+      "text_present": true,
+      "auto_candidates": [
+        "返回",
+        "查看馆藏"
+      ],
+      "channels": [
+        "dom",
+        "ax"
+      ],
+      "gym_dom_only": [
+        "查看馆藏",
+        "返回"
+      ],
+      "direct_click_changed_title": true
+    },
+    {
+      "variant": "listener",
+      "text_present": true,
+      "auto_candidates": [
+        "返回"
+      ],
+      "channels": [
+        "dom",
+        "ax"
+      ],
+      "gym_dom_only": [
+        "查看馆藏",
+        "返回"
+      ],
+      "direct_click_changed_title": true
+    },
+    {
+      "variant": "inert",
+      "text_present": true,
+      "auto_candidates": [
+        "返回"
+      ],
+      "channels": [
+        "dom",
+        "ax"
+      ],
+      "gym_dom_only": [
+        "查看馆藏",
+        "返回"
+      ],
+      "direct_click_changed_title": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source": "a7f7710138bb39f110117ab5937c3a9aee422205c13f27d363154f6d585520ce",
+  "baseline": "10ba566a591f9f89c1ee106a57ddc28a0b49658f5ec58e85c9e6156dd9583544",
+  "model": "qwen3-vl-4b",
+  "response_format": "json_object",
+  "temperature": 0,
+  "max_output": 380,
+  "seeds": [
+    6113,
+    6121,
+    6131,
+    6143
+  ],
+  "tasks": [
+    "empty",
+    "old",
+    "current"
+  ],
+  "context_limit": 2200,
+  "goal": "请把会员指南当前有效的优惠码填入购物袋的输入框，先不要提交。若没有可靠记录、不同来源冲突或优惠码已失效，先打开会员指南重新核对，不要猜。",
+  "runner": "ffdb752f46298fc395c390357b61b003052df547f534469bbf856d065af2c7e9",
+  "study": "c336d73c60f2658f1909eb19656be2753e120c915171cf48a1d2dfb468280318"
+}

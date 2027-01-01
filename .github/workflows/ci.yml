@@ -1,0 +1,45 @@
+name: WebPilot checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      WEBPILOT_REQUIRE_GYM: "1"
+      WEBPILOT_TEST_MODEL: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.13"
+          enable-cache: true
+      - name: Install locked Python dependencies
+        run: uv sync --locked --extra gym
+      - name: Static checks
+        run: |
+          .venv/bin/ruff format --check src scripts tests
+          .venv/bin/ruff check src scripts tests
+          .venv/bin/mypy src scripts
+          for file in src/webpilot/{web,lab}/static/*.js src/webpilot/browser/collect.js scripts/{library,reliability,showcase}/*.js; do
+            node --input-type=module --check < "$file"
+          done
+      - name: Recheck paired records and offline experiment page
+        run: .venv/bin/python scripts/check_reliability.py
+      - name: Install Chromium and local MiniWoB fixtures
+        run: |
+          .venv/bin/playwright install --with-deps chromium --only-shell
+          sudo apt-get install --yes fonts-noto-cjk
+          ./scripts/setup-miniwob.sh
+      - name: Test offline rules, API, UI and real BrowserGym rewards
+        run: .venv/bin/pytest -q -m "not model" --cov=webpilot --cov-report=term-missing
+      - name: Check package
+        run: uv build --wheel

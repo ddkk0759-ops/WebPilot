@@ -1,0 +1,69 @@
+{
+  "url": "https://catalogue.webpilot.test/list",
+  "title": "同名书目 · 岩岸手记",
+  "tabs": [],
+  "text": "同名书目 · 岩岸手记\n王若和\n未收录\n查看馆藏\n许安雅\n可借阅\n查看馆藏\n姚浩宇\n可借阅\n查看馆藏",
+  "ax": "heading: 同名书目 · 岩岸手记\nheading: 王若和\nparagraph: 未收录\n查看馆藏\nheading: 许安雅\nparagraph: 可借阅\n[1] link 查看馆藏\n许安雅 可借阅 查看馆藏\nheading: 姚浩宇\nparagraph: 可借阅\n[2] link 查看馆藏\n姚浩宇 可借阅 查看馆藏",
+  "elements": [
+    {
+      "id": 1,
+      "role": "link",
+      "name": "查看馆藏",
+      "text": "查看馆藏",
+      "context": "许安雅 可借阅 查看馆藏",
+      "value": "",
+      "href": "https://catalogue.webpilot.test/record/1",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 585.0,
+        "y": 238.0,
+        "width": 125.0,
+        "height": 42.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    },
+    {
+      "id": 2,
+      "role": "link",
+      "name": "查看馆藏",
+      "text": "查看馆藏",
+      "context": "姚浩宇 可借阅 查看馆藏",
+      "value": "",
+      "href": "https://catalogue.webpilot.test/record/2",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 585.0,
+        "y": 350.0,
+        "width": 125.0,
+        "height": 42.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    }
+  ],
+  "unnumbered": [
+    {
+      "name": "查看馆藏",
+      "row": "王若和 未收录 查看馆藏"
+    }
+  ],
+  "width": 780,
+  "height": 510,
+  "scroll_y": 0,
+  "document_height": 510,
+  "fingerprint": "77431ecdad200a48f73be280",
+  "channels": [
+    "dom",
+    "ax"
+  ],
+  "rationale": "",
+  "truncated": false,
+  "modal": false
+}

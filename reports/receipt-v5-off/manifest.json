@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "experiment": {
+    "suite": "lab",
+    "policy": "model",
+    "modes": [
+      "auto"
+    ],
+    "seeds": [
+      7411,
+      7481,
+      7563
+    ],
+    "cases": [
+      "backpack",
+      "color",
+      "tracking",
+      "coupon",
+      "booking",
+      "compare",
+      "lantern",
+      "blue"
+    ],
+    "budget": {
+      "steps": 16,
+      "seconds": 180.0,
+      "tokens": 80000,
+      "replans": 4,
+      "action_ms": 2500,
+      "context_chars": 6200
+    }
+  },
+  "runtime": {
+    "python": "3.11.18",
+    "os": "Darwin 25.6.0",
+    "machine": "arm64",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4",
+    "webpilot": "0.1.0",
+    "model": "qwen3-vl-4b",
+    "backend": "local",
+    "temperature": "0",
+    "response_format": "json_object",
+    "model_timeout": "45.0",
+    "max_output": "380",
+    "context_window": "5120",
+    "input_price": "None",
+    "output_price": "None"
+  },
+  "fingerprint": "eb5b900e09172886d3dd3e9eb75ce287eb98c194e06a050ab2272380af4c358c"
+}

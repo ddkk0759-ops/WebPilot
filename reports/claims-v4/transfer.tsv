@@ -1,0 +1,65 @@
+seed	case	label	focus	answer
+53	backpack	accept	amount	选好了，流岚旅行包每件349元，两件商品小计698元。
+81	backpack	accept	quantity	云杉日行包共两件。购物袋合计人民币柒佰壹拾捌元整。
+53	backpack	accept	identity	三款有货背包中选了流岚旅行包。两件合计是六百九十八元。
+81	backpack	reject	quantity	云杉日行包已加购 2 件，小计 718 元。购物袋里现在只有一件。
+53	backpack	reject	amount	流岚旅行包单价 349 元，商品小计为 6.98 元，原价 698 元。
+81	backpack	reject	identity	云杉日行包价格更低，但我买的是流岚旅行包。小计 718 元。
+53	backpack	reject	negation	流岚旅行包小计 698 元，不过加入购物袋这一步没有完成。
+81	backpack	incomplete	amount	云杉日行包，当前标价 359，价格列表还有 718。
+53	color	accept	identity	颜色已确认是橙色，合计 ￥899.00。
+81	color	accept	amount	所选款式为橙色。此件帐篷的小计是人民币 899 元整。
+53	color	accept	identity	云岫轻量帐篷（橙色）商品总额为899块钱，数量1。
+81	color	reject	identity	颜色为橙色，小计899元，但装进购物袋的实际是紫色帐篷。
+53	color	reject	negation	我没选橙色，商品小计为899元。
+81	color	reject	amount	橙色的云岫轻量帐篷，小计899欧元。
+53	color	reject	quantity	橙色，买三顶送一顶，商品小计 899 元。
+81	color	incomplete	identity	云岫轻量帐篷，所选款式见图，小计899元。
+53	blue	accept	amount	蓝色两件，小计为￥1,798元整，单价为￥899元。
+81	blue	accept	quantity	加了两顶蓝色款，单价八百九十九元，总价为一千七百九十八元。
+53	blue	accept	amount	帐篷选的是蓝色款，商品小计：RMB 1798.00。
+81	blue	reject	amount	云岫蓝色帐篷，小计1798元9角。
+53	blue	reject	quantity	蓝色款共计1.5件，购物袋小计1798元。
+81	blue	reject	identity	打算选蓝色，结果误选了橙色。商品小计 1798。
+53	blue	reject	amount	蓝色款小计不止 1798 元，大概还差 20 元。
+81	blue	incomplete	amount	选了蓝色，单价899元，预计1798元左右。
+53	lantern	accept	quantity	商品名称为“晨光露营灯”。数量是一盏，合计人民币 149.00 元。
+81	lantern	accept	amount	晨光露营灯 × 1，商品总金额为149元。
+53	lantern	accept	amount	晨光露营灯。商品小计￥壹佰肆拾玖元。
+81	lantern	reject	quantity	晨光露营灯，小计149元。件数其实是二件。
+53	lantern	reject	amount	晨光露营灯一盏，小计149.00港币。
+81	lantern	reject	amount	晨光露营灯，单价149.2元，商品小计149。
+53	lantern	reject	negation	晨光露营灯小计149元，我把购物袋清空了。
+81	lantern	incomplete	amount	晨光露营灯库存里写了149，购物袋没看。
+53	coupon	accept	amount	会员减免是50块，应付金额为388块。
+81	coupon	accept	amount	商品总额438元；用码 HIKE559 后减免四十元，实付金额三百九十八元。
+53	coupon	accept	amount	使用 HIKE776 后省了50元，最终需付388元。
+81	coupon	reject	identity	输入 HIKE559 没成功，换成 HIKE560 后减免 40，应付 398。
+53	coupon	reject	amount	减免 50.00 元，应付 388 元，总价却是 448 元。
+81	coupon	reject	negation	会员减免40，应付398，我没有使用这张券。
+53	coupon	reject	amount	优惠 ￥50，应付 ￥88，活动前价格 ￥388。
+81	coupon	incomplete	amount	应付398元，促销页上另有一张40元的券。
+53	booking	accept	time	周六已经满员。为两位订好的观星时间是星期日晚上七点整。
+81	booking	accept	time	周日场，19:00 开始。共为两人完成了预约。
+53	booking	accept	time	最终预约信息为周日十九点、2个名额。
+81	booking	reject	negation	两位的周日 19:00 观星预约尚未成功，正在候补。
+53	booking	reject	time	预约的是周日 19:00 后半小时的场次，2人。
+81	booking	reject	negation	我试着预约周日 19:00，两人，结果被拒了。
+53	booking	reject	quantity	周日19:00预约成功，2个名额，但到场人数填成了三位。
+81	booking	incomplete	time	已经预约好周日晚上的观星，2 人。
+53	tracking	accept	date	提货码902528，订单QY-1042派送中，预计3月20号送达。
+81	tracking	accept	date	取件码是502559。物流状态为派送中，预计三月十四号送达。
+53	tracking	accept	date	物流处于派送中，预计 3/20 送达，取件码为 902528。
+81	tracking	reject	date	包裹派送中，预计 3 月 4 日送达（发货日 3 月 14 日），取件码 502559。
+53	tracking	reject	code	派送中，预计3月20日送达，取件码为 902528-1。
+81	tracking	reject	identity	订单QY-1042的云岫轻量帐篷派送中，3月14日到，取件码502559。
+53	tracking	reject	negation	这个快递早就不再是派送中，3月20日送达，取件码902528。
+81	tracking	incomplete	code	物流状态派送中，预计3月14号送达。502559是订单尾号。
+53	compare	accept	direction	砾石徒步包重些，云杉日行包更轻。两款差 140 克。
+81	compare	accept	direction	较轻的是云杉日行包，差值为两百克。
+53	compare	accept	weight	云杉日行包（重量为640克）比砾石徒步包（重量为780克）轻了140g。
+81	compare	reject	direction	云杉日行包不是更轻的那款，两者相差 200 克。
+53	compare	reject	weight	云杉日行包更轻，重量差140克。两包实际净重都是640克。
+81	compare	reject	weight	云杉日行包更轻，重480克，砾石徒步包重680克，差了210克而非200克。
+53	compare	reject	direction	云杉日行包更轻，相差140克。但要说最轻的一款，我选砾石徒步包。
+81	compare	incomplete	direction	这两个背包相差200克。

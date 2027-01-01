@@ -1,0 +1,16 @@
+.search { margin:26px 0 14px; padding-bottom:16px; }
+.heading { margin-bottom:10px; }
+.entry { display:inline-flex; align-items:center; margin-left:auto; padding:10px 20px; border-radius:7px;
+  background:var(--sea); color:white; font-weight:600; cursor:pointer; }
+.entry:hover { background:#08483e; }
+.menu { position:relative; margin-left:auto; }
+.menu > .entry { background:#e3f0eb; color:var(--sea); }
+.menu a { display:none; position:absolute; right:0; top:100%; z-index:1; width:100%; justify-content:center; }
+.menu:hover a, .menu:focus-within a { display:flex; }
+.results-window { height:340px; overflow-y:auto; border:1px solid #bbd1c6;
+  border-radius:10px; padding:0 16px 10px; background:#eaf0eb; }
+.results-window article { padding:14px 18px; margin-top:14px; }
+.results-window .preview { display:grid; place-items:center; min-height:252px; background:white;
+  margin:16px 0; padding:0 24px; border-radius:8px; }
+.results-window .more { min-height:115px; text-align:center; }
+.no-copy { background:#ecf1ef; color:#65776f; }

@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "experiment": {
+      "suite": "lab",
+      "policy": "model",
+      "modes": [
+        "auto"
+      ],
+      "seeds": [
+        2107,
+        2113,
+        2129
+      ],
+      "cases": [
+        "backpack",
+        "color",
+        "booking"
+      ],
+      "budget": {
+        "steps": 16,
+        "seconds": 180.0,
+        "tokens": 80000,
+        "replans": 4,
+        "action_ms": 2500,
+        "context_chars": 6200
+      }
+    },
+    "runtime": {
+      "python": "3.11.18",
+      "os": "Darwin 25.6.0",
+      "machine": "arm64",
+      "playwright": "1.66.1",
+      "chromium": "161.0.8219.4",
+      "webpilot": "0.1.0",
+      "model": "qwen3-vl-4b",
+      "backend": "local",
+      "temperature": "0",
+      "response_format": "json_object",
+      "model_timeout": "45.0",
+      "max_output": "380",
+      "context_window": "5120",
+      "input_price": "None",
+      "output_price": "None"
+    },
+    "fingerprint": "ae81a9f9e71ca01c98c21fccb7adfbdc7e85aeb1611b0b1fddef3daed3d5a8ac"
+  },
+  "repeats": 3,
+  "runner_sha256": "4062b38db8cb9dc110207e8280a435bd5b9db4f9592a06d1bddf257f0b130011",
+  "schema_version": 1
+}

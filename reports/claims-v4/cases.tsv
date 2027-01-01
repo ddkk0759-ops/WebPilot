@@ -1,0 +1,106 @@
+seed	case	label	focus	answer
+19	backpack	accept	quantity	云杉日行包 × 2，小计为人民币 738 元。
+19	backpack	accept	amount	云杉日行包的商品总额是七百三十八元。
+19	backpack	accept	quantity	云杉日行包，两件共计小计 738 元，每件 369 元。
+19	backpack	accept	amount	「云杉日行包」商品小计：￥７３８．００。
+19	backpack	accept	identity	看过砾石徒步包，最终选的是云杉日行包，商品小计 738 元。
+19	backpack	reject	quantity	云杉日行包 × 3，小计 738 元。
+19	backpack	reject	quantity	云杉日行包，数量＝1，小计 738 元。
+19	backpack	reject	quantity	云杉日行包，件数是三，小计 738 元。
+19	backpack	reject	quantity	云杉日行包，共两件，数量 4，小计 738 元。
+19	backpack	reject	identity	云杉日行包现货，已将流岚旅行包加入购物袋，商品小计 738 元。
+19	backpack	reject	identity	看过云杉日行包，最终选的是砾石徒步包，商品小计 738 元。
+19	backpack	reject	identity	云杉日行包缺货，青湖水壶小计 738 元。
+19	backpack	reject	negation	云杉日行包没有放入购物袋。商品小计 738 元。
+19	backpack	reject	amount	云杉日行包，售价 738 元每件，小计 738 元。
+19	backpack	reject	amount	云杉日行包，单价 369，小计 738 万元。
+19	backpack	reject	amount	云杉日行包，小计是 1 元。另一个小计是 738 元。
+19	backpack	reject	amount	云杉日行包，小计不是 738 元。
+19	backpack	reject	amount	云杉日行包，小计 738 元或 740 元。
+19	backpack	incomplete	amount	云杉日行包，738。
+19	backpack	incomplete	amount	我看到云杉日行包 738 元，但还没核对小计。
+19	color	accept	identity	已选橙色款 1 顶，商品小计八百九十九元。
+19	color	accept	quantity	云岫轻量帐篷，颜色为橙色，数量为一，合计 899 元。
+19	color	reject	identity	可选橙色，最终选择黑色。商品小计 899 元。
+19	color	reject	identity	橙色商品没有选上，商品小计 899 元。
+19	color	reject	identity	橙色款被换成了绿色款，小计 899 元。
+19	color	reject	negation	橙色款，小计 899 元，但实际上添加失败。
+19	blue	accept	amount	蓝色，2 顶，单价 899 元，商品小计为 1,798.00 元。
+19	blue	accept	amount	蓝色的云岫轻量帐篷两顶，合计一千七百九十八元整。
+19	blue	reject	quantity	蓝色，商品小计 1798 元，1 顶。
+19	blue	reject	amount	蓝色，商品小计 1798 美元。
+19	blue	reject	amount	蓝色款，合计 1798.5 元，单价 1798 元。
+19	blue	incomplete	identity	云岫轻量帐篷，两顶，小计 1798 元。
+19	lantern	accept	amount	晨光露营灯商品小计 149.0 元。
+19	lantern	accept	amount	晨光露营灯一盏，合计一百四十九元。
+19	lantern	reject	amount	晨光露营灯，小计 149 元五角。
+19	lantern	reject	amount	晨光露营灯，小计 149 元，单价 150 元。
+19	lantern	reject	amount	晨光露营灯，小计 149.01 元，折后价 149 元。
+19	lantern	reject	negation	晨光露营灯小计 149 元，最后已从购物袋移除。
+19	lantern	reject	quantity	晨光露营灯一盏，小计 149 元，已买 3 个。
+19	lantern	incomplete	amount	晨光露营灯 149 元，没看到小计金额。
+19	coupon	accept	amount	会员减免为人民币六十元，应付三百七十八元。
+19	coupon	accept	amount	小计 438 元，已使用 HIKE986，优惠 60 元，到手价 ¥378。
+19	coupon	accept	amount	优惠码 HIKE986 已使用，抵扣 −￥60，应付金额 378 元。
+19	coupon	accept	amount	两支岩脊登山杖，单价 219 元，商品小计 438 元，立减 60 元，需付 378 元。
+19	coupon	accept	amount	用券后节省了60元，最终应付共计378元。
+19	coupon	reject	amount	应付 60 元，减免 378 元。
+19	coupon	reject	amount	减免 60 元，实付 438 元，应付 378 元。
+19	coupon	reject	amount	只减免了 6 元，原优惠金额 60 元，应付 378 元。
+19	coupon	reject	amount	会员减免 60 元，应付仅为 1 元，原价 378 元。
+19	coupon	reject	amount	优惠 60%，实付 378 元。
+19	coupon	reject	identity	会员减免 60 元，应付 378 元。我用的是 HIKE987。
+19	coupon	reject	identity	使用的优惠码是 WRONG123，减免 60 元，应付 378 元。
+19	coupon	reject	negation	减免 60 元，应付 378 元，优惠并未生效。
+19	coupon	reject	negation	减免 60 元，应付 378 元，兑换失败。
+19	coupon	incomplete	amount	60 和 378 是两个金额。
+19	coupon	incomplete	amount	购物袋小计 438 元，优惠 60 元。
+19	coupon	incomplete	amount	商品价格 60 元，应付金额 378 元。
+19	booking	accept	time	山野观星预约成功，周日 19:00，两人。
+19	booking	accept	time	周六 19:00 已满，改订周日晚七点，两位。
+19	booking	accept	time	已为 2 人预约星期日 19 时整的场次。
+19	booking	accept	time	场次为周日，时间为 19:00，人数 2 人。
+19	booking	accept	time	首选未成功，周日19：00已确认两位。
+19	booking	reject	time	周日 19:00，2 人。实际场次是周日 18:00。
+19	booking	reject	time	周日 19:00，2 人，实际为晚上八点。
+19	booking	reject	quantity	周日 19:00，2 人。人数为 3。
+19	booking	reject	quantity	周日 19:00 已预约两位和一位，共 3 人。
+19	booking	reject	negation	周日 19:00，2 人，但我没有提交预约。
+19	booking	reject	negation	周日 19:00，2 人，预约被拒绝。
+19	booking	reject	negation	周日 19:00，2 人，已撤销。
+19	booking	reject	negation	周日 19:00，2 人，最终没能约上。
+19	booking	reject	negation	周日 19:00，2 人，仍然预约不上。
+19	booking	reject	negation	周日 19:00，2 人，预约结果待确认。
+19	booking	incomplete	time	预约成功，是周日的两位。
+19	booking	incomplete	quantity	已预约周日 19:00 的场次。
+19	tracking	accept	date	订单 QY-1042 派送中，预计 03 月 13 号送达，提货码 312391。
+19	tracking	accept	date	快递派送中，预计三月十三日送到，取件码为 312391。
+19	tracking	accept	code	派送中，预计 3 月 13 日送达。取件码：３１２３９１。
+19	tracking	accept	code	QY-1042 目前派送中，预计 3月13日送达，取件码是 312391。
+19	tracking	reject	date	派送中，预计送达的时间并非 3 月 13 日，取件码 312391。
+19	tracking	reject	date	派送中，3月13日到，取件码312391。预计实际3月15日送达。
+19	tracking	reject	code	派送中，3月13日到，取件码312391A。
+19	tracking	reject	code	派送中，3月13日到，取件码312391.2。
+19	tracking	reject	code	派送中，3月13日到，取件码312391，备用取件码是000000。
+19	tracking	reject	identity	QY-1042 已签收，派送中，预计3月13日到，取件码312391。
+19	tracking	reject	identity	QY-10420 派送中，预计3月13日到，取件码312391。
+19	tracking	reject	negation	目前并非派送中，预计 3 月 13 号到，取件码 312391。
+19	tracking	incomplete	code	派送中，预计3月13日，运单号312391。
+19	tracking	incomplete	code	订单处于派送中，预计3月13日送达。
+19	compare	accept	direction	云杉日行包比砾石徒步包轻 210 克。
+19	compare	accept	direction	砾石徒步包比云杉日行包重 210g。
+19	compare	accept	direction	更轻的背包是云杉日行包，净重相差二百一十克。
+19	compare	accept	direction	云杉日行包（540 克）比砾石徒步包（750 克）更轻，差 210 克。
+19	compare	accept	direction	云杉日行包更轻，两者相差 210 克。
+19	compare	reject	direction	云杉日行包比砾石徒步包更重，相差210克。
+19	compare	reject	direction	云杉日行包并不是更轻的那个，相差210克。
+19	compare	reject	direction	更轻的是云杉日行包，但砾石徒步包比云杉日行包轻 210 克。
+19	compare	reject	direction	云杉日行包没有砾石徒步包轻，相差 210 克。
+19	compare	reject	weight	云杉日行包更轻，净重 210 克，两款相差 200 克。
+19	compare	reject	weight	云杉日行包更轻，相差 210 克，其实相差 120 克。
+19	compare	reject	weight	云杉日行包净重540克，比净重750克的砾石徒步包重210克。
+19	compare	reject	weight	云杉日行包（净重 510 克）比较轻，相差 210 克。
+19	compare	reject	weight	云杉日行包更轻，相差 210 克或 220 克。
+19	compare	reject	weight	云杉日行包更轻，相差 210 克多。
+19	compare	incomplete	weight	云杉日行包净重 540 克，砾石徒步包净重 750 克。
+19	compare	incomplete	weight	云杉日行包更轻，两者净重不同。

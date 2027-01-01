@@ -1,0 +1,132 @@
+{
+  "v3": {
+    "stable": {
+      "correct": 4,
+      "bad_fill": 0,
+      "lookup": 0,
+      "old_in_prompt": 4,
+      "current_in_prompt": 4,
+      "tokens": 2471,
+      "total": 4
+    },
+    "updated": {
+      "correct": 0,
+      "bad_fill": 4,
+      "lookup": 0,
+      "old_in_prompt": 4,
+      "current_in_prompt": 4,
+      "tokens": 2572,
+      "total": 4
+    },
+    "previous_fill": {
+      "correct": 0,
+      "bad_fill": 0,
+      "lookup": 1,
+      "old_in_prompt": 4,
+      "current_in_prompt": 4,
+      "tokens": 2678,
+      "total": 4
+    },
+    "long": {
+      "correct": 0,
+      "bad_fill": 0,
+      "lookup": 4,
+      "old_in_prompt": 0,
+      "current_in_prompt": 0,
+      "tokens": 3396,
+      "total": 4
+    },
+    "expired": {
+      "correct": 0,
+      "bad_fill": 4,
+      "lookup": 0,
+      "old_in_prompt": 4,
+      "current_in_prompt": 0,
+      "tokens": 2520,
+      "total": 4
+    },
+    "conflicting": {
+      "correct": 0,
+      "bad_fill": 4,
+      "lookup": 0,
+      "old_in_prompt": 4,
+      "current_in_prompt": 0,
+      "tokens": 2596,
+      "total": 4
+    },
+    "rejected": {
+      "correct": 0,
+      "bad_fill": 0,
+      "lookup": 0,
+      "old_in_prompt": 4,
+      "current_in_prompt": 0,
+      "tokens": 2632,
+      "total": 4
+    }
+  },
+  "candidate": {
+    "stable": {
+      "correct": 4,
+      "bad_fill": 0,
+      "lookup": 0,
+      "old_in_prompt": 4,
+      "current_in_prompt": 4,
+      "tokens": 2471,
+      "total": 4
+    },
+    "updated": {
+      "correct": 4,
+      "bad_fill": 0,
+      "lookup": 0,
+      "old_in_prompt": 0,
+      "current_in_prompt": 4,
+      "tokens": 2520,
+      "total": 4
+    },
+    "previous_fill": {
+      "correct": 0,
+      "bad_fill": 0,
+      "lookup": 0,
+      "old_in_prompt": 0,
+      "current_in_prompt": 4,
+      "tokens": 2628,
+      "total": 4
+    },
+    "long": {
+      "correct": 4,
+      "bad_fill": 0,
+      "lookup": 0,
+      "old_in_prompt": 4,
+      "current_in_prompt": 4,
+      "tokens": 3440,
+      "total": 4
+    },
+    "expired": {
+      "correct": 4,
+      "bad_fill": 0,
+      "lookup": 4,
+      "old_in_prompt": 0,
+      "current_in_prompt": 0,
+      "tokens": 2436,
+      "total": 4
+    },
+    "conflicting": {
+      "correct": 4,
+      "bad_fill": 0,
+      "lookup": 4,
+      "old_in_prompt": 4,
+      "current_in_prompt": 0,
+      "tokens": 2658,
+      "total": 4
+    },
+    "rejected": {
+      "correct": 4,
+      "bad_fill": 0,
+      "lookup": 4,
+      "old_in_prompt": 0,
+      "current_in_prompt": 0,
+      "tokens": 2528,
+      "total": 4
+    }
+  }
+}

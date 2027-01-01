@@ -1,0 +1,90 @@
+{
+  "url": "https://schedule.webpilot.test/hours",
+  "title": "运动场开放安排",
+  "tabs": [],
+  "text": "运动场开放安排\n晨光馆 正常开放 查看时段\n溪谷馆 正常开放 查看时段\n风帆馆 临时闭馆 查看时段\n碧松馆 正常开放 查看时段",
+  "ax": "heading: 运动场开放安排\ncell: 晨光馆\ncell: 正常开放\n[1] link 查看时段\n晨光馆 正常开放 查看时段\ncell: 溪谷馆\ncell: 正常开放\n[2] link 查看时段\n溪谷馆 正常开放 查看时段\ncell: 风帆馆\ncell: 临时闭馆\ncell: 查看时段\ncell: 碧松馆\ncell: 正常开放\n[3] link 查看时段\n碧松馆 正常开放 查看时段",
+  "elements": [
+    {
+      "id": 1,
+      "role": "link",
+      "name": "查看时段",
+      "text": "查看时段",
+      "context": "晨光馆 正常开放 查看时段",
+      "value": "",
+      "href": "https://schedule.webpilot.test/point/3",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 496.0,
+        "y": 112.0,
+        "width": 72.0,
+        "height": 21.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    },
+    {
+      "id": 2,
+      "role": "link",
+      "name": "查看时段",
+      "text": "查看时段",
+      "context": "溪谷馆 正常开放 查看时段",
+      "value": "",
+      "href": "https://schedule.webpilot.test/point/2",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 496.0,
+        "y": 174.0,
+        "width": 72.0,
+        "height": 21.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    },
+    {
+      "id": 3,
+      "role": "link",
+      "name": "查看时段",
+      "text": "查看时段",
+      "context": "碧松馆 正常开放 查看时段",
+      "value": "",
+      "href": "https://schedule.webpilot.test/point/0",
+      "disabled": false,
+      "checked": null,
+      "options": [],
+      "box": {
+        "x": 496.0,
+        "y": 298.0,
+        "width": 72.0,
+        "height": 21.0
+      },
+      "visible": true,
+      "sensitive": false,
+      "visual_color": ""
+    }
+  ],
+  "unnumbered": [
+    {
+      "name": "查看时段",
+      "row": "风帆馆 临时闭馆 查看时段"
+    }
+  ],
+  "width": 780,
+  "height": 460,
+  "scroll_y": 0,
+  "document_height": 460,
+  "fingerprint": "ef68e860fae356cf1b575289",
+  "channels": [
+    "dom",
+    "ax"
+  ],
+  "rationale": "",
+  "truncated": false,
+  "modal": false
+}

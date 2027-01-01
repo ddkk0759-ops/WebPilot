@@ -1,0 +1,35 @@
+{
+  "runner": "47a404a02af6960f337dd55df53fa60a948b6bb46111c673e1511aa132b7b74d",
+  "feedback": "上一步格式无效，未执行动作。请核对原问题。若已有全部证据且任务已完成，用 finish 回答，target 写 null，value 只写用户要求的答案。证据不足则继续原任务。text、read、answer 都不是工具。",
+  "replies": "7bac001333b3830f42a6f2f8f4886f7ffee1bfba51c72e1c70520a9fb705d3c4",
+  "results": {
+    "object_image": {
+      "n": 23,
+      "valid": 19,
+      "finished": 19,
+      "accepted": 13,
+      "tokens": 34299
+    },
+    "object_text": {
+      "n": 23,
+      "valid": 11,
+      "finished": 6,
+      "accepted": 4,
+      "tokens": 17069
+    },
+    "schema_image": {
+      "n": 23,
+      "valid": 18,
+      "finished": 16,
+      "accepted": 10,
+      "tokens": 34193
+    },
+    "schema_text": {
+      "n": 23,
+      "valid": 12,
+      "finished": 5,
+      "accepted": 2,
+      "tokens": 16845
+    }
+  }
+}
