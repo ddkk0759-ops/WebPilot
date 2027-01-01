@@ -85,6 +85,84 @@ def _mentions(goal: str, term: str) -> bool:
     return True
 
 
+# Emphasize a row only for a literal lookup. Leave negations, comparisons,
+# unknown filters and other free-form questions to the ordinary page context.
+_QUOTES = {'"': '"', "'": "'", "“": "”", "「": "」", "『": "』"}
+_BINDING = r"""\s*(?:(?:等于|[=＝:：]|[为是](?!\s*(?:多少|什么|哪|几|[?？])))\s*|(?=["'“「『]))"""
+_END_VALUE = re.compile(r"\s*(?:$|[，,；;、。./?？]|的|对应|并且|且|和|这一行|这条记录)")
+_LOOKUP_PHRASES = re.compile(
+    r"""[\s，,；;、。./?？“”「」『』"']+|条件(?:是|为|如下|[:：])?|筛选|对应|查找|查询|查看|"""
+    r"请|帮我|我想|我要|想要|知道|表格|表中|表里|表上|这一|这个|这条|记录|单元格|内容|"
+    r"字段|数据|原文|原样|直接|回答|回复|返回|告诉我|给我|给出|抄录|抄写|一下|"
+    r"并且|多少|什么|几点|哪个|哪里|哪一|仅|只|需|要|查|看|找|抄|给|读|取|按|列|行|项|格|"
+    r"的|值|是|为|且|和|呢|吗"
+)
+_NAME_START = re.compile(
+    r"""(?:^|[，,；;。"'“「『]|查询|查找|查看|一下|看下|抄录|告诉我|给我|关于|查|看|找|抄|是|问)\s*$"""
+)
+_NAME_END = re.compile(r"""\s*(?:$|[，,；;。?？"'”」』]|的|对应|这一|这条|这项|这行)""")
+
+
+def _literal(text: str, values: set[str]) -> tuple[str, int] | None:
+    """Consume a whole cell, never a prefix such as 西门 in 西门口."""
+    quote = text[:1] if text[:1] in _QUOTES else ""
+    matches = []
+    for value in values:
+        token = quote + value + _QUOTES.get(quote, "")
+        if text.startswith(token) and _END_VALUE.match(text, len(token)):
+            matches.append((value, len(token)))
+    return matches[0] if len(matches) == 1 else None
+
+
+def _filtered_row(
+    goal: str, rows: list[dict[str, str]], bindings: list[re.Match[str]]
+) -> tuple[dict[str, str], str] | None:
+    # Parse labels independently, then intersect within each row. Values can
+    # occur in several columns and the same name can occur on several rows.
+    if len(bindings) > 4 or any(row.keys() != rows[0].keys() for row in rows):
+        return None
+    offset = 0
+    rest = []
+    filters: dict[str, str] = {}
+    for match in bindings:
+        label = match[1]
+        if match.start() < offset or label in filters:
+            return None
+        pair = _literal(goal[match.end() :], {row[label] for row in rows})
+        if not pair:
+            return None
+        rest.append(goal[offset : match.start()])
+        filters[label], length = pair
+        offset = match.end() + length
+    rest.append(goal[offset:])
+    query = " ".join(rest)
+    targets = [label for label in rows[0] if _mentions(query, label)]
+    if len(targets) != 1 or targets[0] in filters:
+        return None
+    target = targets[0]
+    if _LOOKUP_PHRASES.sub("", query.replace(target, " ", 1)):
+        return None
+    selected = [row for row in rows if filters.items() <= row.items()]
+    if len(selected) != 1:
+        return None
+    return selected[0], target
+
+
+def _single_row(goal: str, rows: list[dict[str, str]]) -> dict[str, str] | None:
+    matches = [(label, row) for row in rows for label, text in row.items() if _mentions(goal, text)]
+    if len(matches) != 1:
+        return None
+    identity, selected = matches[0]
+    # A unique substring can describe a different entity, even if the longer
+    # name is entirely absent from the page (e.g. West versus Old West).
+    left, _, right = goal.partition(selected[identity])
+    if not _NAME_START.search(left) or not _NAME_END.match(right):
+        return None
+    if sum(_mentions(goal, label) for label in selected if label != identity) != 1:
+        return None
+    return selected
+
+
 def row_hint(goal: str, obs: Observation) -> str:
     """Pair all columns in one explicitly mentioned row. Do not pick an answer."""
     if (
@@ -96,22 +174,30 @@ def row_hint(goal: str, obs: Observation) -> str:
         )
     ):
         return ""
-    matches = [
-        (label, row)
-        for row in _paired_rows(obs)
-        for label, text in row.items()
-        if _mentions(goal, text)
-    ]
-    if len(matches) != 1:
+    rows = _paired_rows(obs)
+    if not rows:
         return ""
-    identity, selected = matches[0]
-    if sum(_mentions(goal, label) for label in selected if label != identity) != 1:
-        return ""
+    names = {label for row in rows for label in row if label and label in goal}
+    pattern = "|".join(re.escape(label) for label in sorted(names, key=len, reverse=True))
+    bindings = list(re.finditer(f"({pattern})" + _BINDING, goal)) if pattern else []
+    if bindings:
+        result = _filtered_row(goal, rows, bindings)
+        if not result:
+            return ""
+        selected, target = result
+        intro = f"以下一行同时符合指定条件。要读的列是「{target}」。"
+    else:
+        match = _single_row(goal, rows)
+        if not match:
+            return ""
+        selected = match
+        intro = "问题提到的名称出现在以下一行。"
     if not all(safe_cell_text(value) for pair in selected.items() for value in pair):
         return ""
     row = json.dumps(selected, ensure_ascii=False)
     return (
-        "问题提到的名称出现在以下一行。按表头配对的网页数据 "
+        intro
+        + "按表头配对的网页数据 "
         + row
         + "。核对用户所问的列。只问单项原文时，finish 的 value 只抄对应格的内容。"
         "target 固定写 null，不能填行名、列名或编号。"
