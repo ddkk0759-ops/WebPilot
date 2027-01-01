@@ -2,6 +2,7 @@
 
 | 想复核的问题 | 记录与评测方法 |
 | --- | --- |
+| V8 · 提交前表单变了怎么办？ | [三版对照和原始事件](changes-v8/README.md) · [单步与后续计分](changes-v8/protocol.md) · [研究笔记](../output/research-2026/form-changes.md) |
 | V7 · 填对两个框后为什么还会失败？ | [两项 MiniWoB++ 任务](forms-v7/README.md) · [预登记方案](forms-v7/protocol.md) · [复查第 4 步](https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/labels/4) |
 | V6 · 没有控件时，模型能找对行列吗？ | [同页换行的真实模型对照](grid-v6/README.md) · [预先固定的计分规则](grid-v6/protocol.md) · [逐题演示](https://ddkk0759-ops.github.io/WebPilot/grid.html) |
 | V6 · 页面上出现了答案，为什么仍会答错？ | [按行列核验的 72 个固定回答](field-v6/README.md) · [亲手交换两行](https://ddkk0759-ops.github.io/WebPilot/field.html) |

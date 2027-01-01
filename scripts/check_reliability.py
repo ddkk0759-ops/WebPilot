@@ -7,6 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import check_showcase
 import compare
 import field_report as report
 import interruption_demo
@@ -407,6 +408,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     if not args.comparisons_only:
+        check_showcase.verify()
         verify_benchmarks()
         verify_studies()
         verify_decisions()

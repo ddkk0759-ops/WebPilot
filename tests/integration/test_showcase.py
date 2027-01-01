@@ -739,3 +739,27 @@ async def test_hosted_replays_select_the_exact_recorded_frame_on_every_step(tour
         assert not errors
     finally:
         await page.close()
+
+
+def test_packaging_reports_all_outdated_embedded_pages_without_overwriting(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    check = importlib.import_module("check_showcase")
+    monkeypatch.setattr(
+        check,
+        "BUILDERS",
+        {
+            "field.html": lambda: "new",
+            "forms.html": lambda: "current",
+            "index.html": lambda: "fresh",
+        },
+    )
+    with pytest.raises(ValueError, match=r"field\.html、index\.html") as error:
+        check.verify({"field.html": b"stale", "forms.html": b"current"})
+    assert "forms.html" not in str(error.value)
+    target = tmp_path / "review"
+    check.verify(out=target)
+    assert (target / "field.html").read_bytes() == b"new"
+    (target / "field.html").write_bytes(b"my edits")
+    with pytest.raises(FileExistsError):
+        check.verify(out=target)
+    assert (target / "field.html").read_bytes() == b"my edits"

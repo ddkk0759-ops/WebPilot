@@ -16,6 +16,7 @@ from pathlib import Path
 
 from build_tour import DEMOS, SOURCE, recording
 from build_tour import build as build_tour
+from check_showcase import verify as verify_showcase
 from hosted_replay import hosted_replays
 from hosted_report import hosted_report
 from reproduce import ROOT
@@ -233,6 +234,7 @@ def demo_files(gallery: str) -> dict[str, bytes]:
         if source.is_symlink() or not source.resolve().is_relative_to(ROOT):
             raise ValueError(f"不支持归档链接文件 {name}")
         files[name] = source.read_bytes()
+    verify_showcase(files)
     return files
 
 

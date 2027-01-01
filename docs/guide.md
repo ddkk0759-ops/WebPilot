@@ -257,9 +257,16 @@ uv sync --locked --extra gym
 
 ## 质量检查
 
+准备发布前，先用 `scripts/check_showcase.py` 比对各离线页和生成它们的当前代码、记录。需要查看差异时，可加 `--out .cache/my-pages` 生成一份新文件，指定目录须尚不存在。打包和静态站点导出也会执行一致性检查。
+
+[表单变化实验](../reports/changes-v8/README.md)使用自建的本机网页。要核对 76 种动作条件和 16 种后续任务，运行下面的 `check_form_changes.py` 即可，无需连接模型。
+
 ```bash
 .venv/bin/python scripts/check_evidence.py
 .venv/bin/python scripts/rebuild_replays.py
+.venv/bin/python scripts/check_showcase.py
+.venv/bin/python scripts/check_form_changes.py
+.venv/bin/python scripts/form_results.py
 .venv/bin/python scripts/check_reliability.py
 .venv/bin/python scripts/field_study.py
 .venv/bin/python scripts/matching_study.py
