@@ -1,0 +1,518 @@
+{
+  "development": {
+    "browser": "161.0.8219.4",
+    "original": {
+      "tasks": 48,
+      "passed": 28,
+      "complete_pages": 2,
+      "first": {
+        "both": 1,
+        "correct": 25,
+        "no_answer": 6,
+        "other": 1,
+        "other_column": 7,
+        "other_row": 8
+      },
+      "calls": 92,
+      "images": 23,
+      "tokens": 82408,
+      "first_tokens": 31197,
+      "input_tokens": 80171,
+      "output_tokens": 2237,
+      "by_filter_count": {
+        "2": 12,
+        "3": 8,
+        "4": 8
+      },
+      "pages": [
+        {
+          "id": "development-0-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-0-1",
+          "passed": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-0-2",
+          "passed": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "development-1-0",
+          "passed": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-1-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-1-2",
+          "passed": [
+            0,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "development-2-0",
+          "passed": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-2-1",
+          "passed": [
+            0
+          ]
+        },
+        {
+          "id": "development-2-2",
+          "passed": [
+            3
+          ]
+        },
+        {
+          "id": "development-3-0",
+          "passed": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "development-3-1",
+          "passed": []
+        },
+        {
+          "id": "development-3-2",
+          "passed": [
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    "paired": {
+      "tasks": 48,
+      "passed": 48,
+      "complete_pages": 12,
+      "first": {
+        "correct": 48
+      },
+      "calls": 48,
+      "images": 0,
+      "tokens": 37488,
+      "first_tokens": 37488,
+      "input_tokens": 36396,
+      "output_tokens": 1092,
+      "by_filter_count": {
+        "2": 16,
+        "3": 16,
+        "4": 16
+      },
+      "pages": [
+        {
+          "id": "development-0-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-0-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-0-2",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-1-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-1-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-1-2",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-2-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-2-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-2-2",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-3-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-3-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "development-3-2",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "hints": 48,
+    "cost_by_original_outcome": {
+      "original_first_pass": {
+        "tasks": 25,
+        "original": 16031,
+        "paired": 19222,
+        "higher": 25
+      },
+      "other": {
+        "tasks": 23,
+        "original": 66377,
+        "paired": 18266,
+        "higher": 0
+      }
+    },
+    "gained": 20,
+    "lost": 0,
+    "higher_total_tokens": 25,
+    "equal_total_tokens": 0
+  },
+  "holdout": {
+    "browser": "161.0.8219.4",
+    "original": {
+      "tasks": 48,
+      "passed": 18,
+      "complete_pages": 1,
+      "first": {
+        "both": 3,
+        "correct": 14,
+        "no_answer": 2,
+        "other": 6,
+        "other_column": 3,
+        "other_row": 20
+      },
+      "calls": 112,
+      "images": 34,
+      "tokens": 106882,
+      "first_tokens": 31388,
+      "input_tokens": 104145,
+      "output_tokens": 2737,
+      "by_filter_count": {
+        "2": 10,
+        "3": 5,
+        "4": 3
+      },
+      "pages": [
+        {
+          "id": "holdout-0-0",
+          "passed": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "holdout-0-1",
+          "passed": []
+        },
+        {
+          "id": "holdout-0-2",
+          "passed": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "holdout-1-0",
+          "passed": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "holdout-1-1",
+          "passed": [
+            0
+          ]
+        },
+        {
+          "id": "holdout-1-2",
+          "passed": [
+            2
+          ]
+        },
+        {
+          "id": "holdout-2-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-2-1",
+          "passed": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "holdout-2-2",
+          "passed": []
+        },
+        {
+          "id": "holdout-3-0",
+          "passed": [
+            3,
+            1
+          ]
+        },
+        {
+          "id": "holdout-3-1",
+          "passed": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "holdout-3-2",
+          "passed": []
+        }
+      ]
+    },
+    "paired": {
+      "tasks": 48,
+      "passed": 48,
+      "complete_pages": 12,
+      "first": {
+        "correct": 48
+      },
+      "calls": 48,
+      "images": 0,
+      "tokens": 37698,
+      "first_tokens": 37698,
+      "input_tokens": 36606,
+      "output_tokens": 1092,
+      "by_filter_count": {
+        "2": 16,
+        "3": 16,
+        "4": 16
+      },
+      "pages": [
+        {
+          "id": "holdout-0-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-0-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-0-2",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-1-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-1-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-1-2",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-2-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-2-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-2-2",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-3-0",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-3-1",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "holdout-3-2",
+          "passed": [
+            0,
+            3,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "hints": 48,
+    "cost_by_original_outcome": {
+      "original_first_pass": {
+        "tasks": 14,
+        "original": 8966,
+        "paired": 10808,
+        "higher": 14
+      },
+      "other": {
+        "tasks": 34,
+        "original": 97916,
+        "paired": 26890,
+        "higher": 0
+      }
+    },
+    "gained": 30,
+    "lost": 0,
+    "higher_total_tokens": 14,
+    "equal_total_tokens": 0
+  }
+}

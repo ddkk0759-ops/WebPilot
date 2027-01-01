@@ -317,6 +317,8 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 
 打开[同名站点](https://ddkk0759-ops.github.io/WebPilot/field.html#repeat)。先保留“不指定”，程序会要求补充方向。选择返程，21:40 通过。保留这个时间改成去程，21:40 在表中仍然存在，核验却会拒绝。展开下方「程序如何核对」，可看到对应的命令行选项。更多限制见[如何按多个条件核对同一行](api.md#按多个条件核对同一行)。
 
+碰到相近站名和相同方向时，尽量把筛选条件写清楚。比如「查一下末班车。条件是站点=西门口，日期=周六，方向=返程。只回答单元格内容。」在[多条件查表对照](../reports/multikey-v9/README.md)中，可以检查模型第一轮究竟看到了什么，哪些题增加了开销，哪些题减少了重试。运行 `.venv/bin/python scripts/multikey_review.py` 可直接离线复算。
+
 在 [72 个预设回答](../reports/field-v6/README.md)中，16 个错误答案有 12 个能在正文中找到。字段核验拒绝了这 16 个错误答案，通过了 20 个正确答案，另有 36 个证据不足的案例保留为未核验。这组开发测试不调用模型。运行 `.venv/bin/python scripts/field_study.py` 即可复查。[查看对应参数和支持的页面](api.md#按字段核对外部回答)。
 
 ## 提交前先核对 · V5
