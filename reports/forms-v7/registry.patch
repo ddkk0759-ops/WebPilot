@@ -1,0 +1,7 @@
+--- a/src/webpilot/eval/miniwob.py
++++ b/src/webpilot/eval/miniwob.py
+@@ -20,2 +20,4 @@
+     "click-checkboxes",
++    "read-table",
++    "read-table-2",
+ )
