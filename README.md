@@ -54,6 +54,16 @@ uv sync --locked
 
 还可以[安装本机 BrowserGym 环境](docs/guide.md#单独运行-browsergym-任务)，试一次「读表填写两项」。表格和表单的顺序不同。智能体须按标签填对两个值，提交后由第三方 MiniWoB++ 环境给分。[看两项任务的记录](reports/forms-v7/README.md)。
 
+### 自己查一张表
+
+装好 Chromium 后，试试[班车表](examples/shuttle.csv)。周六有两趟车经过西门口，方向不同，发车时间也不同。
+
+```bash
+.venv/bin/webpilot table --sample --field 末班车 --where 站点=西门口 --where 日期=周六 --ask
+```
+
+提示「方向」时输入 `返程`，得到 **18:20** 和所在的第 3 行第 5 列。输入 `去程` 则是 **18:45**。换成 `--csv examples/shuttle.csv` 可以读取文件。此命令使用明确的列名和条件，在本机查表，无需模型。[查看 432 个查询的验证结果](reports/table-v10/README.md)。
+
 ### 已配置的 Mac
 
 双击 [启动 WebPilot.command](启动%20WebPilot.command)，或运行 `./scripts/start.sh --open`。用 `./scripts/start.sh --check` 查看依赖和服务状态。要使用本机 Qwen3-VL-4B，按[模型配置](docs/guide.md#模型配置)准备推理服务和权重。

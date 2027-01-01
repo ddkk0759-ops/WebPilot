@@ -394,6 +394,7 @@ def verify_studies() -> None:
     offline("format_example_study", "--check-all", "reports")
     offline("lookup_review", "--check", "reports/lookup-v5")
     offline("multikey_review")
+    offline("table_lookup_study", "--check", "reports/table-v10/observations.json")
     offline("price_review", "--check", "reports/prices-v5")
     offline("check_receipts")
 

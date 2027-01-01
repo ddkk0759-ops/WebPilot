@@ -57,6 +57,26 @@ Linux 上首次安装浏览器可用 `.venv/bin/playwright install --with-deps c
 
 若要一次装好完整 Chromium、测试依赖和固定版本的 MiniWoB++ 本地页面，可执行 `./scripts/setup.sh`。Apple Silicon 上额外传入 `--model` 会安装配套推理程序并下载约 2.95 GB 模型权重。权重、浏览器二进制和第三方评测网页均不打包进源码。
 
+### 查一班车
+
+从[示例文件](../examples/shuttle.csv)查末班车，试试逐步给足条件。
+
+```bash
+.venv/bin/webpilot table --csv examples/shuttle.csv --where 站点=西门口 --field 末班车 --ask
+```
+
+1. 有四行都在西门口。没有单独一列能区分这四行，输入 `日期=周六`。
+2. 还剩两行。程序询问方向，输入 `返程`。
+3. 终端显示 `18:20`，位置是第 1 张表第 3 行第 5 列，表头算第一行。试着把日期换成周五，应该看不到任何发车时间。
+
+不加 `--ask` 时不会等待输入。可以一次写全条件并要求输出 JSON。
+
+```bash
+.venv/bin/webpilot table --sample --field 末班车 --where 站点=西门口 --where 日期=周六 --where 方向=返程 --json
+```
+
+只用本机 Chromium，无需启动工作台或模型。更多细节见[文件大小、公开网址与退出码](api.md#按明确条件直接查表)和[完整记录](../reports/table-v10/README.md)。
+
 ## 运行一个任务
 
 ```bash

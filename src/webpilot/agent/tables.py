@@ -6,7 +6,7 @@ import json
 import re
 
 from webpilot.agent.recovery import safe_cell_text
-from webpilot.models import Observation
+from webpilot.models import FieldQuery, Observation
 
 
 def static_table(obs: Observation) -> bool:
@@ -74,6 +74,26 @@ def _paired_rows(obs: Observation) -> list[dict[str, str]]:
         offset += len(group)
         cells = cells[shape.rows * width :]
     return result
+
+
+def lookup_cell(obs: Observation, query: FieldQuery) -> tuple[str | None, int]:
+    """Resolve a structured user request without reading the DOM verifier's sample.
+
+    Only the dedicated table command supplies the column names here. Model
+    prompts must continue to use row_hint with just the goal and observation.
+    """
+    if not query.conditions or len(obs.grid_shapes) != 1 or not static_table(obs):
+        return None, 0
+    matches = [
+        row
+        for row in _paired_rows(obs)
+        if query.name in row
+        and all(row.get(item.column) == item.value for item in query.conditions)
+    ]
+    if len(matches) != 1:
+        return None, len(matches)
+    value = matches[0][query.name]
+    return (value if safe_cell_text(value) else None), 1
 
 
 def _mentions(goal: str, term: str) -> bool:

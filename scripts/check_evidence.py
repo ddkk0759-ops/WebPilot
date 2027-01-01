@@ -114,6 +114,8 @@ def index(archive: dict[str, Report], proofs: list[dict[str, Any]], files: list[
         "",
         "| 想复核的问题 | 记录与评测方法 |",
         "| --- | --- |",
+        "| V10 · 已知筛选条件时，还要调用模型吗？ | [432 次本机查询与 96 次补问](table-v10/README.md) · [可下载的班车表](../examples/shuttle.csv) |",
+        "| V9 · 工种不同，为什么会抄到相邻行？ | [24 张表的模型对照](multikey-v9/README.md) · [研究笔记](../output/research-2026/conditional-lookup.md) |",
         "| V8 · 提交前表单变了怎么办？ | [三版对照和原始事件](changes-v8/README.md) · [单步与后续计分](changes-v8/protocol.md) · [研究笔记](../output/research-2026/form-changes.md) |",
         "| V7 · 填对两个框后为什么还会失败？ | [两项 MiniWoB++ 任务](forms-v7/README.md) · [预登记方案](forms-v7/protocol.md) · [复查第 4 步](https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/labels/4) |",
         "| V6 · 没有控件时，模型能找对行列吗？ | [同页换行的真实模型对照](grid-v6/README.md) · [预先固定的计分规则](grid-v6/protocol.md) · [逐题演示](https://ddkk0759-ops.github.io/WebPilot/grid.html) |",

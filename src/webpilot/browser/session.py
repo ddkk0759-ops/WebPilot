@@ -191,10 +191,24 @@ async def open_session(
         lookup=parse_goal(request.goal) if world else None,
     )
     start = request.start_url or LAB_ORIGIN + "/"
+    async with network_context(browser, network, start, request.budget.action_ms) as context:
+        if world is not None:
+            await install_journal(context)
+        session = BrowserSession(context, network, request)
+        await session.start(start)
+        yield session
+
+
+@asynccontextmanager
+async def network_context(
+    browser: Browser, network: Network, start: str, action_ms: int, *, scripts: bool = True
+) -> AsyncIterator[BrowserContext]:
+    """Share the normal origin restrictions and resource cleanup with read-only tools."""
     opening = browser.new_context(
         viewport={"width": 1100, "height": 720},
         locale="zh-CN",
         timezone_id="Asia/Shanghai",
+        java_script_enabled=scripts,
         accept_downloads=False,
         service_workers="block",
         reduced_motion="reduce",
@@ -203,14 +217,10 @@ async def open_session(
     )
     try:
         async with _owned(opening, lambda context: context.close()) as context:
-            context.set_default_timeout(request.budget.action_ms)
-            context.set_default_navigation_timeout(max(10000, request.budget.action_ms))
+            context.set_default_timeout(action_ms)
+            context.set_default_navigation_timeout(max(10000, action_ms))
             await network.install(context, start)
-            if world is not None:
-                await install_journal(context)
-            session = BrowserSession(context, network, request)
-            await session.start(start)
-            yield session
+            yield context
     finally:
         await _settle(network.close())
 

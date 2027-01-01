@@ -63,6 +63,24 @@ def parser() -> argparse.ArgumentParser:
     source.add_argument("--case", choices=list(SCENARIOS))
     source.add_argument("--goal")
     preview.add_argument("--json", action="store_true")
+    table = sub.add_parser("table", help="只读查表，按列名与行条件提取一个原值，不调用模型")
+    source = table.add_mutually_exclusive_group(required=True)
+    source.add_argument("--sample", action="store_true", help="使用内置的接驳班车示例")
+    source.add_argument("--csv", type=Path, help="本地 UTF-8 CSV 或 TSV 小表")
+    source.add_argument("--url", help="白名单内的静态 HTTPS 页面，禁用页面脚本")
+    table.add_argument("--field", action="append", required=True, help="要返回的一列")
+    table.add_argument(
+        "--where",
+        action="append",
+        required=True,
+        metavar="列名=值",
+        help="重复指定 1 到 4 个条件，须同时匹配同一行",
+    )
+    output = table.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="输出结果和行列凭据")
+    output.add_argument(
+        "--ask", action="store_true", help="可消除歧义时在终端补充一个条件后重新查询"
+    )
     sub.add_parser("doctor", help="检测浏览器、模型与评测环境")
     archive = sub.add_parser("export", help="将已完成的本机任务导出为离线网页或 ZIP")
     archive.add_argument("run_id", help="32 位完整任务编号")
@@ -296,6 +314,80 @@ def field_query(name: str | list[str] | None, where: str | list[str] | None) -> 
     return FieldQuery(name=name, where=conditions[0] if len(terms) == 1 else tuple(conditions))
 
 
+def add_condition(query: FieldQuery, label: str | None, value: str) -> FieldQuery:
+    if label:
+        extra = RowCondition(column=label, value=value)
+    else:
+        entry = field_query(query.name, value)
+        if not entry or not entry.conditions:
+            raise ValueError("请补充列名和值")
+        extra = entry.conditions[0]
+    return FieldQuery(name=query.name, where=(*query.conditions, extra))
+
+
+def table_command(args: argparse.Namespace) -> int:
+    from webpilot.browser.lookup import (
+        SAMPLE,
+        TableResult,
+        lookup_local,
+        lookup_url,
+        read_csv,
+        render_table,
+    )
+
+    if len(args.field) != 1:
+        raise ValueError("--field 每次只能查一个字段")
+    query = field_query(args.field, args.where)
+    if not query or not query.conditions:
+        raise ValueError("请指定 --field 和 --where")
+    if args.url is not None:
+        settings = Settings.load()
+        html = ""
+    else:
+        settings = Settings()
+        html = read_csv(args.csv) if args.csv else render_table(SAMPLE)
+
+    async def execute(request: FieldQuery) -> TableResult:
+        try:
+            async with asyncio.timeout(25), chromium(settings) as browser:
+                if args.url is not None:
+                    return await lookup_url(browser, request, args.url, settings.allowed_origins)
+                return await lookup_local(browser, request, html)
+        except TimeoutError as exc:
+            raise ValueError("本次查表超时，没有返回结果") from exc
+
+    # Let the browser close before waiting for a person. Each additional
+    # condition gets two fresh readings. Never infer a choice from silence.
+    while True:
+        result = asyncio.run(execute(query))
+        if args.json:
+            print(result.model_dump_json(indent=2))
+            break
+        if result.answer:
+            print(result.answer)
+        print(result.check.detail)
+        hint = result.check.field_clarification
+        if not result.ambiguous_rows or len(query.conditions) >= 4:
+            break
+        if not args.ask:
+            field = hint.name if hint else "另一列名"
+            print(
+                f"共有 {result.ambiguous_rows} 行。可补充 --where '{field}=所需的值' 或使用 --ask。"
+            )
+            break
+        prompt = f"「{hint.name}」的原文" if hint else "另一个条件，格式为 列名=值"
+        try:
+            value = input(
+                f"共有 {result.ambiguous_rows} 行。请输入{prompt}。直接回车结束查询。\n> "
+            ).strip()
+        except EOFError:
+            break
+        if not value:
+            break
+        query = add_condition(query, hint.name if hint else None, value)
+    return 0 if result.check.passed else 2
+
+
 async def run_one(args: argparse.Namespace, settings: Settings) -> int:
     if args.replay:
         if args.start_url or args.no_history or args.no_record:
@@ -465,6 +557,8 @@ async def doctor(settings: Settings) -> int:
 def main() -> int:
     args = parser().parse_args()
     try:
+        if args.command == "table":
+            return table_command(args)
         if args.command == "preview":
             from webpilot.lab.preview import PreviewRequest, preview_goal
 
