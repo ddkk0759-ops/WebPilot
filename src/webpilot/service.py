@@ -18,7 +18,7 @@ from pydantic import Field
 from webpilot.browser.session import chromium
 from webpilot.config import Settings
 from webpilot.eval.gym import check_gym, run_gym
-from webpilot.eval.miniwob import FIXTURE_SHA256, TASKS, fixture_digest
+from webpilot.eval.miniwob import CATALOG_SHA256, TASKS, fixture_digest
 from webpilot.lab.intent import mentions_order, parse_goal, prepare_request
 from webpilot.models import (
     Metrics,
@@ -57,7 +57,7 @@ class GymInfo(Schema):
 def gym_info() -> GymInfo:
     """The web UI only opens the project's fixed offline fixture set."""
     try:
-        if fixture_digest(check_gym()) != FIXTURE_SHA256:
+        if fixture_digest(check_gym(TASKS), TASKS) != CATALOG_SHA256:
             return GymInfo(
                 available=False,
                 reason="本地页面与配套版本不同。自定义 MiniWoB++ 环境请使用命令行。",

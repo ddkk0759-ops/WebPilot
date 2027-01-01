@@ -6,5 +6,7 @@
   "click-link": "Click on the link \"In\".",
   "enter-text": "Enter \"Ashlea\" into the text field and press Submit.",
   "choose-list": "Select Croatia from the list and click Submit.",
-  "click-checkboxes": "Select XnJHe, e6, Ty, IH2Gtzx and click Submit."
+  "click-checkboxes": "Select XnJHe, e6, Ty, IH2Gtzx and click Submit.",
+  "read-table": "Enter the value of Gender into the text field and press Submit.",
+  "read-table-2": "Enter the value that corresponds with each label into the form and submit when done."
 }

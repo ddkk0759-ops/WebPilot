@@ -140,7 +140,7 @@ def test_gym_cli_supports_structured_output_and_ephemeral_replay(invoke, capsys,
             check=Check(passed=True, detail="positive", evidence=["reward=1"]),
         )
 
-    monkeypatch.setattr(cli, "check_gym", lambda: Path.cwd())
+    monkeypatch.setattr(cli, "check_gym", lambda cases: Path.cwd())
     monkeypatch.setattr(cli, "run_gym", fake)
     monkeypatch.setenv("WEBPILOT_API_KEY", "do-not-log-this-test-key")
     task = (
@@ -169,7 +169,7 @@ def test_gym_cli_supports_structured_output_and_ephemeral_replay(invoke, capsys,
 
 
 def test_gym_cli_validates_seed_mode_and_optional_install(invoke, capsys, monkeypatch):
-    def unavailable():
+    def unavailable(cases):
         raise ValueError("测试中未安装评测环境")
 
     monkeypatch.setattr(cli, "check_gym", unavailable)

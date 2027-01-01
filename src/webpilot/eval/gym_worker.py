@@ -8,6 +8,7 @@ import json
 import os
 import sys
 from contextlib import redirect_stdout
+from pathlib import Path
 from typing import Any
 
 from PIL import Image
@@ -19,60 +20,7 @@ from webpilot.eval.miniwob import TASKS, translate
 from webpilot.models import Action, Box, Element, Mode, Observation, Tab, Tool
 
 # Read only visible, marked controls. MiniWoB links may be spans with click handlers.
-_READ_DOM = r"""() => {
-  const nodes = [];
-  const probes = [];
-  function partlyCovered(button) {
-    if (button.tagName !== "BUTTON" || button.disabled || button.tabIndex < 0 ||
-        button.closest("form,dialog,[inert],[aria-modal=true],[aria-disabled=true]") ||
-        document.querySelector(":modal") || getComputedStyle(button).pointerEvents === "none")
-      return false;
-    const box = button.getBoundingClientRect();
-    const at = (x, y) => document.elementFromPoint(
-      box.left + x * box.width, box.top + y * box.height
-    )?.closest("button");
-    const center = at(.5, .5);
-    if (!center || center === button || center.parentElement !== button.parentElement ||
-        !center.hasAttribute("bid")) return false;
-    // Require two unobscured points. Never route keys to a fully covered control.
-    let visible = 0;
-    for (const x of [.12, .5, .88]) for (const y of [.12, .5, .88]) {
-      if (at(x, y) === button && ++visible >= 2) return true;
-    }
-    return false;
-  }
-  for (const el of document.querySelectorAll("[bid]")) {
-    if (!el.getClientRects().length || el.closest("[hidden],[inert],[aria-hidden=true]") ||
-        !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) continue;
-    let tag = el.tagName.toLowerCase();
-    let role = el.getAttribute("role");
-    let tentative = false;
-    if (tag === "input") role = ({
-      checkbox:"checkbox",radio:"radio",submit:"button",button:"button"
-    })[el.type] || "textbox";
-    else if (tag === "textarea") role = "textbox";
-    else if (tag === "select") role = "combobox";
-    else if (tag === "a" && el.hasAttribute("href")) role = "link";
-    else if (tag === "button") role = "button";
-    else if (!role && tag !== "option" && !el.children.length &&
-             !el.closest("button,a[href],label,[role=button],[role=link]") &&
-             getComputedStyle(el).pointerEvents !== "none" &&
-             (getComputedStyle(el).cursor === "pointer" || typeof el.onclick === "function")) {
-      role = el.matches("span,a") ? "link" : "button";
-      tentative = true;
-    }
-    if (!role) continue;
-    const label = el.labels?.[0]?.innerText || el.placeholder || "";
-    (tentative ? probes : nodes).push({bid: el.getAttribute("bid"), role,
-      centerCovered: tag === "button" && partlyCovered(el),
-      name: role === "combobox" ? label : label || el.innerText || (role === "button" ? el.value : "") || "",
-      checked: ["checkbox","radio"].includes(role) ? el.checked : null,
-      value: el.options ? el.selectedOptions[0]?.label || "" : (el.value || ""),
-      disabled: !!el.disabled || el.matches("[aria-disabled=true]"),
-      options: el.options ? [...el.options].map(o => o.label) : []});
-  }
-  return {nodes, probes, text:document.body.innerText, title:document.title};
-}"""
+_READ_DOM = Path(__file__).with_name("gym.js").read_text(encoding="utf-8")
 
 
 def read_dom(page: Page) -> dict[str, Any]:
@@ -113,12 +61,21 @@ def observation(raw: dict[str, Any], dom: dict[str, Any], task: str, mode: Mode)
             continue
         x, y, w, h = extra["bbox"]
         box = Box(x=x, y=y, width=w, height=h)
-        name = ax.get("name", {}).get("value", "") or ("" if mode == Mode.AX else item["name"])
+        ax_name = ax.get("name", {}).get("value", "")
+        name = ax_name or ("" if mode == Mode.AX else item["name"])
+        context = ""
+        if role == "textbox" and mode not in {Mode.AX, Mode.VISION}:
+            if not name and item.get("adjacent"):
+                name = item["adjacent"]
+                context = "按同排相邻标签推断"
+            elif dom.get("formRows") and item.get("nativeLabel"):
+                context = "网页关联标签"
         el = Element(
             id=len(elements) + 1,
             ref=bid,
             role=role,
             name=compact(name),
+            context=context,
             value=compact(str(ax.get("value", {}).get("value", item["value"]))),
             disabled=item["disabled"],
             checked=item["checked"],
@@ -130,7 +87,7 @@ def observation(raw: dict[str, Any], dom: dict[str, Any], task: str, mode: Mode)
         )
         elements.append(el)
         if mode != Mode.DOM:
-            lines.append(f"[{el.id}] {el.role} {el.name}")
+            lines.append(f"[{el.id}] {el.role} {compact(ax_name) if context else el.name}")
     obs = Observation(
         title=dom["title"],
         url="miniwob://" + task,
@@ -139,6 +96,7 @@ def observation(raw: dict[str, Any], dom: dict[str, Any], task: str, mode: Mode)
         tabs=[Tab(id=1, title=dom["title"], current=True)],
         elements=elements,
         text=dom["text"][:8000] if mode != Mode.AX else "",
+        form_rows=dom.get("formRows", 0) if mode not in {Mode.AX, Mode.VISION} else 0,
         ax="\n".join(lines)[:8000],
         document_height=height,
     )

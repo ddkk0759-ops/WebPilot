@@ -322,6 +322,8 @@ class Observation(Schema):
     # The original text is sufficient for replays. A count attests the row
     # structure and placement at capture time without retaining any more text.
     aligned_fields: int = Field(default=0, ge=0, le=8, exclude_if=lambda count: not count)
+    # Visible two-cell rows in a form. No expected values or evaluator state.
+    form_rows: int = Field(default=0, ge=0, le=12, exclude_if=lambda count: not count)
     grid_shapes: list[GridShape] = Field(
         default_factory=list, max_length=4, exclude_if=lambda shapes: not shapes
     )

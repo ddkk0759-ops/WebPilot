@@ -26,11 +26,22 @@ export function actionLabel(step) {
 function row(title, value, warn = false) {
   return `<div class="fact ${warn ? "warn" : ""}"><span>${h(title)}</span><div>${h(value)}</div></div>`;
 }
+function formBefore(obs) {
+  if (!obs.form_rows || !obs.url.startsWith("miniwob://")) return "";
+  const fields = obs.elements.filter(el => el.role === "textbox" && !el.sensitive);
+  if (!fields.length) return "";
+  const state = fields.map(el => {
+    const name = el.name || "文本框";
+    return `#${el.id} ${name}${el.context ? "（" + el.context + "）" : ""} · ${el.value || "未填"}`;
+  }).join("　/　");
+  return row("操作前表单", state);
+}
 function decision(step) {
   const {observation, decision, outcome} = step;
   return `<div class="facts">
     ${row("页面", observation.title || observation.url)}
     ${row("感知", observation.rationale)}
+    ${formBefore(observation)}
     ${decision ? row("意图", decision.intent) : ""}
     ${decision?.receipt_answer ? row("回答来源", "本机根据页面回执整理。本步未调用模型，答案仍需独立核验。") : ""}
     ${row("操作", actionLabel(step), blocked(step))}

@@ -21,7 +21,7 @@ from webpilot.agent.loop import AgentLoop, Events
 from webpilot.agent.model import ModelPlanner
 from webpilot.agent.planner import Planner
 from webpilot.config import Settings
-from webpilot.eval.miniwob import TASKS, MiniwobPlanner
+from webpilot.eval.miniwob import CORE_TASKS, TASKS, MiniwobPlanner
 from webpilot.models import (
     Budget,
     Check,
@@ -47,7 +47,7 @@ def miniwob_path() -> Path:
     return Path(unquote(parsed.path)).resolve()
 
 
-def check_gym() -> Path:
+def check_gym(cases: tuple[str, ...] = CORE_TASKS) -> Path:
     try:
         available = importlib.util.find_spec("browsergym.miniwob") is not None
     except ModuleNotFoundError:
@@ -55,7 +55,9 @@ def check_gym() -> Path:
     if not available:
         raise ValueError("缺少 BrowserGym，请先运行 uv sync --extra gym")
     root = miniwob_path()
-    if not all((root / (task + ".html")).is_file() for task in TASKS):
+    if not cases or not set(cases).issubset(TASKS):
+        raise ValueError("不支持的 MiniWoB++ 任务列表")
+    if not all((root / (task + ".html")).is_file() for task in cases):
         raise ValueError("未找到 MiniWoB++ 本地网页，请先运行 ./scripts/setup-miniwob.sh")
     return root
 
@@ -94,7 +96,7 @@ class GymEnv:
             raise WorkerFailure("BrowserGym 通信失败") from exc
 
     async def start(self) -> str:
-        root = check_gym()
+        root = check_gym((self.task,))
         env = os.environ.copy()
         env.pop("WEBPILOT_API_KEY", None)
         env["MINIWOB_URL"] = root.as_uri() + "/"

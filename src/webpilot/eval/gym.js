@@ -1,0 +1,106 @@
+() => {
+  const nodes = [];
+  const probes = [];
+  function box(el) {
+    if (el.closest("[hidden],[inert],[aria-hidden=true]") ||
+        !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) return null;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.top < 0 || r.left < 0 ||
+        r.right > innerWidth || r.bottom > innerHeight) return null;
+    return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === el ? r : null;
+  }
+  function sameRow(a,b) {
+    return a && b && a.right <= b.left + 1 &&
+      Math.min(a.bottom,b.bottom) - Math.max(a.top,b.top) >= Math.min(a.height,b.height) * .5;
+  }
+  // A floating input can sit beside an unassociated <label>. This is a layout
+  // cue only. Do not override accessible names or infer from document order.
+  function adjacentLabel(el) {
+    const label = el.previousElementSibling;
+    if (!el.matches("input[type=text],input:not([type]),textarea") ||
+        el.hasAttribute("aria-label") || el.hasAttribute("aria-labelledby") ||
+        el.labels?.length || !label?.matches("label:not([for])") || label.control ||
+        label.childElementCount || el.parentElement.children.length !== 2 ||
+        [...el.parentElement.childNodes].some(n => n.nodeType === 3 && n.data.trim())) return "";
+    const left = box(label), right = box(el);
+    if (!sameRow(left,right) || right.left - left.right > 100) return "";
+    const name = label.innerText.trim().replace(/[:：]\s*$/, "").trim();
+    return /^[\p{L}\p{N} ._-]{1,48}$/u.test(name) ? name : "";
+  }
+  // Keep the existing innerText as the sole source of cell content. Attest
+  // just the count when every tab-separated pair is a visible, physical row.
+  function formRows(text) {
+    const tables = document.querySelectorAll("table");
+    if (tables.length !== 1 || !document.querySelector("input,textarea") ||
+        document.querySelector("dialog[open],[aria-modal=true],[aria-busy=true]") ||
+        scrollY || scrollX || text.length > 8000) return 0;
+    const rows = tables[0].rows;
+    if (!rows.length || rows.length > 12) return 0;
+    const pairs = text.split("\n").filter(line => line.includes("\t"));
+    if (pairs.length !== rows.length) return 0;
+    let bottom = 0;
+    for (let i=0; i<rows.length; ++i) {
+      const cells = [...rows[i].cells];
+      if (cells.length !== 2 || cells.some(c => c.colSpan !== 1 || c.rowSpan !== 1 ||
+          c.childElementCount || !c.innerText.trim() || c.innerText.length > 72)) return 0;
+      const [a,b] = cells.map(box);
+      if (!sameRow(a,b) || Math.min(a.top,b.top) < bottom - 1 ||
+          cells.map(c => c.innerText).join("\t") !== pairs[i]) return 0;
+      bottom = Math.max(a.bottom,b.bottom);
+    }
+    return rows.length;
+  }
+  function partlyCovered(button) {
+    if (button.tagName !== "BUTTON" || button.disabled || button.tabIndex < 0 ||
+        button.closest("form,dialog,[inert],[aria-modal=true],[aria-disabled=true]") ||
+        document.querySelector(":modal") || getComputedStyle(button).pointerEvents === "none")
+      return false;
+    const box = button.getBoundingClientRect();
+    const at = (x, y) => document.elementFromPoint(
+      box.left + x * box.width, box.top + y * box.height
+    )?.closest("button");
+    const center = at(.5, .5);
+    if (!center || center === button || center.parentElement !== button.parentElement ||
+        !center.hasAttribute("bid")) return false;
+    // Require two unobscured points. Never route keys to a fully covered control.
+    let visible = 0;
+    for (const x of [.12, .5, .88]) for (const y of [.12, .5, .88]) {
+      if (at(x, y) === button && ++visible >= 2) return true;
+    }
+    return false;
+  }
+  for (const el of document.querySelectorAll("[bid]")) {
+    if (!el.getClientRects().length || el.closest("[hidden],[inert],[aria-hidden=true]") ||
+        !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) continue;
+    let tag = el.tagName.toLowerCase();
+    let role = el.getAttribute("role");
+    let tentative = false;
+    if (tag === "input") role = ({
+      checkbox:"checkbox",radio:"radio",submit:"button",button:"button"
+    })[el.type] || "textbox";
+    else if (tag === "textarea") role = "textbox";
+    else if (tag === "select") role = "combobox";
+    else if (tag === "a" && el.hasAttribute("href")) role = "link";
+    else if (tag === "button") role = "button";
+    else if (!role && tag !== "option" && !el.children.length &&
+             !el.closest("button,a[href],label,[role=button],[role=link]") &&
+             getComputedStyle(el).pointerEvents !== "none" &&
+             (getComputedStyle(el).cursor === "pointer" || typeof el.onclick === "function")) {
+      role = el.matches("span,a") ? "link" : "button";
+      tentative = true;
+    }
+    if (!role) continue;
+    const label = el.labels?.[0]?.innerText || el.placeholder || "";
+    const adjacent = !label && role === "textbox" ? adjacentLabel(el) : "";
+    (tentative ? probes : nodes).push({bid: el.getAttribute("bid"), role,
+      adjacent, nativeLabel: !!el.labels?.[0]?.innerText,
+      centerCovered: tag === "button" && partlyCovered(el),
+      name: role === "combobox" ? label : label || el.innerText || (role === "button" ? el.value : "") || "",
+      checked: ["checkbox","radio"].includes(role) ? el.checked : null,
+      value: el.options ? el.selectedOptions[0]?.label || "" : (el.value || ""),
+      disabled: !!el.disabled || el.matches("[aria-disabled=true]"),
+      options: el.options ? [...el.options].map(o => o.label) : []});
+  }
+  const text = document.body.innerText;
+  return {nodes, probes, text, formRows:formRows(text), title:document.title};
+}

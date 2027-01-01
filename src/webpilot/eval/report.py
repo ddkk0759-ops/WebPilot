@@ -114,6 +114,11 @@ class TraceCollector(Events):
         decision = step.decision
         action = decision.action if decision else None
         el = obs.element(action.target) if action and action.tool != "tab" else None
+        element = el.name if el else str(action.target or "") if action else ""
+        if el and el.role == "textbox" and obs.url.startswith("miniwob://"):
+            element = f"[{el.id}] {el.name or '无标签文本框'}"
+            if el.context:
+                element += f"（{el.context}）"
         self.trace.append(
             TraceEntry(
                 index=step.index,
@@ -122,7 +127,7 @@ class TraceCollector(Events):
                 routing=obs.rationale,
                 intent=decision.intent if decision else "",
                 tool=action.tool.value if action else "",
-                element=el.name if el else str(action.target or "") if action else "",
+                element=element,
                 value=action.value if action else "",
                 outcome=step.outcome.code,
                 detail=step.outcome.detail,

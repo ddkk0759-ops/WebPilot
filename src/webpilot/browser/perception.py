@@ -294,6 +294,8 @@ def fingerprint(obs: Observation) -> str:
     material: tuple[object, ...] = (state, obs.aligned_fields) if obs.aligned_fields else state
     if obs.grid_shapes:
         material = (material, tuple((g.rows, g.columns) for g in obs.grid_shapes))
+    if obs.form_rows:
+        material = (material, obs.form_rows)
     return hashlib.blake2s(repr(material).encode(), digest_size=12).hexdigest()
 
 

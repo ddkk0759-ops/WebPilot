@@ -4,7 +4,7 @@ import pytest
 
 from webpilot.config import Settings
 from webpilot.eval.gym import check_gym, run_gym
-from webpilot.eval.miniwob import TASKS
+from webpilot.eval.miniwob import CORE_TASKS, TASKS
 from webpilot.eval.report import TraceCollector
 from webpilot.models import Mode, Policy, Status
 
@@ -14,22 +14,26 @@ pytestmark = pytest.mark.gym
 @pytest.fixture(scope="module", autouse=True)
 def gym_available():
     try:
-        check_gym()
+        check_gym(TASKS)
     except ValueError as error:
         if os.environ.get("WEBPILOT_REQUIRE_GYM") == "1":
             raise
         pytest.skip(str(error))
 
 
-def test_benchmark_records_a_fingerprint_of_the_actual_html_and_scripts():
+@pytest.mark.parametrize("cases", [CORE_TASKS, TASKS, ("read-table",), ("click-link",)])
+def test_benchmark_records_a_fingerprint_of_the_actual_html_and_scripts(cases):
     from webpilot.eval.benchmark import metadata
-    from webpilot.eval.miniwob import FIXTURE_SHA256, REVISION, fixture_digest
+    from webpilot.eval.miniwob import CATALOG_SHA256, FIXTURE_SHA256, REVISION, fixture_digest
     from webpilot.eval.report import Experiment
 
-    runtime = metadata(Experiment(suite="miniwob", policy="local"), Settings()).runtime
-    digest = fixture_digest(check_gym())
+    runtime = metadata(Experiment(suite="miniwob", policy="local", cases=cases), Settings()).runtime
+    digest = fixture_digest(check_gym(), cases)
+    expected = FIXTURE_SHA256 if set(cases) <= set(CORE_TASKS) else CATALOG_SHA256
     assert runtime["miniwob_sha256"] == digest
-    assert runtime["miniwob"] == (REVISION if digest == FIXTURE_SHA256 else "custom")
+    assert runtime["miniwob"] == (REVISION if digest == expected else "custom")
+    if not os.getenv("MINIWOB_URL") and os.getenv("WEBPILOT_REQUIRE_GYM") == "1":
+        assert digest == expected
 
 
 @pytest.mark.parametrize("name", TASKS)
@@ -43,6 +47,15 @@ async def test_minimum_browsergym_subset_has_positive_environment_rewards(name):
     assert result.check.evidence[1] == "seed=42"
     assert result.metrics.usage.calls == 0 and result.metrics.steps == len(events.trace)
     assert events.trace[-1].outcome == "reward"
+    if name in {"read-table", "read-table-2"}:
+        assert events.trace[0].element.startswith("[1]")
+        assert result.metrics.vision_steps == 0
+        assert [step.tool for step in events.trace] == (
+            ["fill", "click"] if name == "read-table" else ["fill", "fill", "click"]
+        )
+        if name == "read-table-2":
+            assert events.trace[0].element == "[1] Gender（按同排相邻标签推断）"
+            assert events.trace[1].element == "[2] Language（按同排相邻标签推断）"
 
 
 async def test_gym_fusion_inputs_are_recordable_without_model_calls():

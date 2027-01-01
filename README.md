@@ -49,6 +49,8 @@ uv sync --locked
 
 第三行用本地规则启动真实 Chromium，在模拟商城中完成上面的预约，不调用模型，也不写入任务历史。最后一行打开[本机工作台](http://127.0.0.1:8765/)。选择「预约观星活动」运行一次，就能展开每一步查看依据。Linux 系统依赖、Windows 路径和中文字体见[安装说明](docs/guide.md#新环境)。
 
+还可以[安装本机 BrowserGym 环境](docs/guide.md#单独运行-browsergym-任务)，试一次「读表填写两项」。表格和表单的顺序不同。智能体须按标签填对两个值，提交后由第三方 MiniWoB++ 环境给分。[看两项任务的记录](reports/forms-v7/README.md)。
+
 ### 已配置的 Mac
 
 双击 [启动 WebPilot.command](启动%20WebPilot.command)，或运行 `./scripts/start.sh --open`。用 `./scripts/start.sh --check` 查看依赖和服务状态。要使用本机 Qwen3-VL-4B，按[模型配置](docs/guide.md#模型配置)准备推理服务和权重。

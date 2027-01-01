@@ -164,6 +164,8 @@ curl -sS http://127.0.0.1:8765/api/lab/preview \
 
 环境就绪后，将 `miniwob-` 加在 `GET /api/gym` 返回的任意任务名前作为 `scenario`。网页接口校验本机的配套页面及脚本。使用自定义本机网页目录时可改用 `webpilot gym`。模型策略的配置和并发约束与商城任务一致。
 
+读表填表使用 `miniwob-read-table` 和 `miniwob-read-table-2`。两者都要实际填写并提交，由环境返回终止奖励。可用 `{"scenario":"miniwob-read-table-2","seed":42,"mode":"auto","policy":"local"}` 试跑。部分页面上的 `observation.form_rows` 表示这次观察中确认的可见双列表格行数，未确认时省略。若输入框的名称是由同排标签推断的，`observation.elements[].context` 会注明。请按当步编号区分控件。
+
 ```bash
 BASE=http://127.0.0.1:8765
 curl -fsS "$BASE/api/gym"

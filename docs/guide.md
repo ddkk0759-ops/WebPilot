@@ -212,9 +212,18 @@ uv sync --locked --extra gym
 ./scripts/setup-miniwob.sh
 .venv/bin/webpilot gym --case click-checkboxes --seed 42 --replay my-gym.html
 .venv/bin/webpilot gym --case enter-text --seed 42 --json
+.venv/bin/webpilot gym --case read-table-2 --seed 42 --replay my-form.html
 ```
 
 默认使用规则策略。在模型服务就绪后，加 `--policy model` 即可让模型规划。命令行单次 `gym` 不写入工作台历史，仅在传入 `--replay` 时保存本次离线页面。在网页中发起的任务与商城共用记录、导出和回放功能。BrowserGym 管理其内部动作限时，`--timeout` 限制整次运行。
+
+#### 读表后填写两个输入框
+
+在工作台选择「BrowserGym → 读表填写两项」，保持「本地规则」「智能切换」和种子 42。实际运行只需要本机的配套网页、浏览器和 BrowserGym。先看表格里的 Language 和 Gender，再看下面的输入框。页面把这两项的顺序调换了。填写时应先把 Female 填到 Gender，接着把 English 填到 Language，最后提交。点开「核验依据」可以看到 MiniWoB++ 给出的奖励。
+
+把种子换为 101，运行后会见到另一组数据。开始前的示例图仍是种子 42。单框任务叫「读表填写一项」，字段名写在英文指令里。[运行记录和任务边界](../reports/forms-v7/README.md)列出了两种任务的测试方法。
+
+建议用智能切换或 DOM 模式。布局推断需要网页结构，纯可访问性树模式下，这两个未关联标签的输入框可能没有名称。本地规则缺少明确对应关系时会停止。纯视觉模式需要模型，无法使用这项结构检查。
 
 ### 批量对照
 
@@ -240,7 +249,7 @@ uv sync --locked --extra gym
 - `fusion` 在每一步都传入结构、可访问语义和截图。
 - `vision` 只向模型提供带编号的截图和必要的任务上下文，执行器仍以控件引用完成动作。仅模型策略可用。
 
-查看[实验报告](experiments.md)了解逐任务成绩、失败案例、费用口径与复现方法。MiniWoB++ 覆盖 8 项任务，不代表完整 BrowserGym 或 WebArena 成绩。
+查看[实验报告](experiments.md)了解逐任务成绩、失败案例、费用口径与复现方法。历史报告使用 8 项 MiniWoB++ 任务。当前套件增加两项读表填表任务，共 10 项。它们只覆盖 MiniWoB++ 的一个子集。
 
 另有一组[跨页记忆实验](../reports/memory/README.md)，用 12 条真实浏览器轨迹比较五种历史保留方式。运行 `.venv/bin/python scripts/memory_study.py --check reports/memory`，可以逐步重建当时的决策输入，并检查优惠码或净重是否仍在文本中。加 `--tokenize` 会用配套的本机 Qwen3-VL 词表重新计数。
 

@@ -18,7 +18,7 @@ from pydantic import ValidationError
 from webpilot.browser.session import chromium
 from webpilot.config import Settings
 from webpilot.eval.gym import check_gym, miniwob_path, run_gym
-from webpilot.eval.miniwob import FIXTURE_SHA256, REVISION, fixture_digest
+from webpilot.eval.miniwob import REVISION, expected_digest, fixture_digest
 from webpilot.eval.report import Experiment, Manifest, Report, TraceCollector, Trial, summarize
 from webpilot.models import Policy, RunRequest
 from webpilot.runtime import run
@@ -49,10 +49,10 @@ def metadata(exp: Experiment, settings: Settings, browser_version: str = "") -> 
         "webpilot": version("webpilot-agent"),
     }
     if exp.suite == "miniwob":
-        pages = fixture_digest(miniwob_path())
+        pages = fixture_digest(miniwob_path(), exp.cases)
         runtime.update(
             browsergym=version("browsergym-core"),
-            miniwob=REVISION if pages == FIXTURE_SHA256 else "custom",
+            miniwob=REVISION if pages == expected_digest(exp.cases) else "custom",
             miniwob_sha256=pages,
             browsergym_miniwob=version("browsergym-miniwob"),
         )
@@ -131,7 +131,7 @@ async def benchmark(
     progress: Progress | None = None,
 ) -> Report:
     if exp.suite == "miniwob":
-        check_gym()
+        check_gym(exp.cases)
     async with AsyncExitStack() as stack:
         browser = (
             await stack.enter_async_context(chromium(settings)) if exp.suite == "lab" else None

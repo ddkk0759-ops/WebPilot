@@ -1,0 +1,1256 @@
+{
+  "manifest": {
+    "schema_version": 1,
+    "experiment": {
+      "suite": "miniwob",
+      "policy": "model",
+      "modes": [
+        "auto"
+      ],
+      "seeds": [
+        42,
+        101,
+        202,
+        303,
+        404,
+        505
+      ],
+      "cases": [
+        "read-table",
+        "read-table-2"
+      ],
+      "budget": {
+        "steps": 6,
+        "seconds": 180.0,
+        "tokens": 80000,
+        "replans": 3,
+        "action_ms": 2500,
+        "context_chars": 6200
+      }
+    },
+    "runtime": {
+      "python": "3.11.18",
+      "os": "Darwin 25.6.0",
+      "machine": "arm64",
+      "playwright": "1.66.1",
+      "chromium": "managed by BrowserGym",
+      "webpilot": "0.1.0",
+      "browsergym": "0.13.3",
+      "miniwob": "7fd85d71a4b60325c6585396ec4f48377d049838",
+      "miniwob_sha256": "d8201cbb332bc1258e242257733b5d4b9d98daa59a64d07a917d79c98e9f90f4",
+      "browsergym_miniwob": "0.13.3",
+      "model": "qwen3-vl-4b",
+      "backend": "local",
+      "temperature": "0",
+      "response_format": "json_object",
+      "model_timeout": "90.0",
+      "max_output": "380",
+      "context_window": "5120",
+      "input_price": "None",
+      "output_price": "None"
+    },
+    "fingerprint": "c65c88431eec2483bd456e7ba831f146ea879b0d1f2eec630421148b76e2c72c"
+  },
+  "finished_at": "2027-01-01T19:48:52.846879Z",
+  "summaries": [
+    {
+      "mode": "auto",
+      "total": 12,
+      "passed": 12,
+      "success_rate": 1.0,
+      "mean_steps": 2.5,
+      "mean_actions": 2.5,
+      "success_steps": 2.5,
+      "mean_ms": 11114.0,
+      "p50_ms": 10616,
+      "p95_ms": 14359,
+      "replans": 0,
+      "loops": 0,
+      "relocations": 0,
+      "compressions": 0,
+      "vision_steps": 0,
+      "steps": 30,
+      "model_calls": 30,
+      "images": 0,
+      "input_tokens": 17556,
+      "output_tokens": 1241,
+      "mean_tokens": 1566.42,
+      "estimated": false,
+      "total_cost_usd": 0.0,
+      "mean_cost_usd": 0.0,
+      "failures": {}
+    }
+  ],
+  "trials": [
+    {
+      "seed": 42,
+      "case": "read-table",
+      "mode": "auto",
+      "result": {
+        "id": "002675b304aa4c6d87194515aeb401e7",
+        "status": "succeeded",
+        "goal": "Enter the value of Gender into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table",
+            "seed=42",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 588,
+          "elapsed_ms": 10103,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1088,
+            "output_tokens": 74,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入性别",
+          "tool": "fill",
+          "element": "[1] 无标签文本框",
+          "value": "Male",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3245,
+          "observe_ms": 4,
+          "plan_ms": 2264,
+          "execute_ms": 972,
+          "tokens": 565
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 3078,
+          "observe_ms": 1,
+          "plan_ms": 2154,
+          "execute_ms": 921,
+          "tokens": 597
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "case": "read-table-2",
+      "mode": "auto",
+      "result": {
+        "id": "c94c3f9c9eee46f4b38cde27f7094fde",
+        "status": "succeeded",
+        "goal": "Enter the value that corresponds with each label into the form and submit when done.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table-2",
+            "seed=42",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1323,
+          "elapsed_ms": 12902,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1787,
+            "output_tokens": 111,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入性别",
+          "tool": "fill",
+          "element": "[1] Gender（按同排相邻标签推断）",
+          "value": "Female",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3596,
+          "observe_ms": 5,
+          "plan_ms": 2581,
+          "execute_ms": 1004,
+          "tokens": 599
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入语言",
+          "tool": "fill",
+          "element": "[2] Language（按同排相邻标签推断）",
+          "value": "English",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2947,
+          "observe_ms": 2,
+          "plan_ms": 2013,
+          "execute_ms": 928,
+          "tokens": 652
+        },
+        {
+          "index": 3,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2897,
+          "observe_ms": 2,
+          "plan_ms": 1917,
+          "execute_ms": 975,
+          "tokens": 647
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "case": "read-table",
+      "mode": "auto",
+      "result": {
+        "id": "790f534d0b4244a8a272d660e15c6974",
+        "status": "succeeded",
+        "goal": "Enter the value of Country into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table",
+            "seed=101",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 602,
+          "elapsed_ms": 9737,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1094,
+            "output_tokens": 77,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入国家",
+          "tool": "fill",
+          "element": "[1] 无标签文本框",
+          "value": "Jamaica",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3672,
+          "observe_ms": 2,
+          "plan_ms": 2627,
+          "execute_ms": 1037,
+          "tokens": 570
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2835,
+          "observe_ms": 1,
+          "plan_ms": 1837,
+          "execute_ms": 997,
+          "tokens": 601
+        }
+      ]
+    },
+    {
+      "seed": 101,
+      "case": "read-table-2",
+      "mode": "auto",
+      "result": {
+        "id": "1a0ae6f69d4646ddaa68c3c03ecf4e8d",
+        "status": "succeeded",
+        "goal": "Enter the value that corresponds with each label into the form and submit when done.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table-2",
+            "seed=101",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1336,
+          "elapsed_ms": 12536,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1796,
+            "output_tokens": 113,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入 Country",
+          "tool": "fill",
+          "element": "[1] Country（按同排相邻标签推断）",
+          "value": "Faroe Islands",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3263,
+          "observe_ms": 2,
+          "plan_ms": 2343,
+          "execute_ms": 915,
+          "tokens": 602
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入 Gender",
+          "tool": "fill",
+          "element": "[2] Gender（按同排相邻标签推断）",
+          "value": "Female",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2842,
+          "observe_ms": 1,
+          "plan_ms": 1951,
+          "execute_ms": 881,
+          "tokens": 655
+        },
+        {
+          "index": 3,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2918,
+          "observe_ms": 1,
+          "plan_ms": 1888,
+          "execute_ms": 1027,
+          "tokens": 652
+        }
+      ]
+    },
+    {
+      "seed": 202,
+      "case": "read-table",
+      "mode": "auto",
+      "result": {
+        "id": "998289ab01df4b71a672e46fd5294416",
+        "status": "succeeded",
+        "goal": "Enter the value of First name into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table",
+            "seed=202",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 591,
+          "elapsed_ms": 8805,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1091,
+            "output_tokens": 76,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入姓名",
+          "tool": "fill",
+          "element": "[1] 无标签文本框",
+          "value": "Caron",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2953,
+          "observe_ms": 3,
+          "plan_ms": 2083,
+          "execute_ms": 864,
+          "tokens": 568
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2878,
+          "observe_ms": 1,
+          "plan_ms": 2029,
+          "execute_ms": 848,
+          "tokens": 599
+        }
+      ]
+    },
+    {
+      "seed": 202,
+      "case": "read-table-2",
+      "mode": "auto",
+      "result": {
+        "id": "a5af268592ea47fe96fbfe6d7107c294",
+        "status": "succeeded",
+        "goal": "Enter the value that corresponds with each label into the form and submit when done.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table-2",
+            "seed=202",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1204,
+          "elapsed_ms": 11643,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1789,
+            "output_tokens": 123,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入姓名",
+          "tool": "fill",
+          "element": "[1] First name（按同排相邻标签推断）",
+          "value": "Shanon",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3815,
+          "observe_ms": 2,
+          "plan_ms": 2883,
+          "execute_ms": 929,
+          "tokens": 616
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入颜色",
+          "tool": "fill",
+          "element": "[2] Color（按同排相邻标签推断）",
+          "value": "red",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 2709,
+          "observe_ms": 1,
+          "plan_ms": 1831,
+          "execute_ms": 875,
+          "tokens": 647
+        },
+        {
+          "index": 3,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2681,
+          "observe_ms": 1,
+          "plan_ms": 1799,
+          "execute_ms": 879,
+          "tokens": 649
+        }
+      ]
+    },
+    {
+      "seed": 303,
+      "case": "read-table",
+      "mode": "auto",
+      "result": {
+        "id": "100eddcdc2034c41a70ee5166c39c983",
+        "status": "succeeded",
+        "goal": "Enter the value of Year of Birth into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table",
+            "seed=303",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 607,
+          "elapsed_ms": 10616,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1121,
+            "output_tokens": 92,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入出生年份",
+          "tool": "fill",
+          "element": "[1] 无标签文本框",
+          "value": "1986",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 4097,
+          "observe_ms": 5,
+          "plan_ms": 3016,
+          "execute_ms": 1074,
+          "tokens": 589
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 3487,
+          "observe_ms": 1,
+          "plan_ms": 2352,
+          "execute_ms": 1130,
+          "tokens": 624
+        }
+      ]
+    },
+    {
+      "seed": 303,
+      "case": "read-table-2",
+      "mode": "auto",
+      "result": {
+        "id": "20969df869be44b1a55ec59040baf62a",
+        "status": "succeeded",
+        "goal": "Enter the value that corresponds with each label into the form and submit when done.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table-2",
+            "seed=303",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1417,
+          "elapsed_ms": 14359,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1866,
+            "output_tokens": 145,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入 First name",
+          "tool": "fill",
+          "element": "[1] First name（按同排相邻标签推断）",
+          "value": "Linn",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 4211,
+          "observe_ms": 6,
+          "plan_ms": 3250,
+          "execute_ms": 951,
+          "tokens": 624
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入出生年份",
+          "tool": "fill",
+          "element": "[2] Year of Birth（按同排相邻标签推断）",
+          "value": "1956",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3541,
+          "observe_ms": 1,
+          "plan_ms": 2662,
+          "execute_ms": 876,
+          "tokens": 694
+        },
+        {
+          "index": 3,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 3092,
+          "observe_ms": 2,
+          "plan_ms": 2095,
+          "execute_ms": 993,
+          "tokens": 693
+        }
+      ]
+    },
+    {
+      "seed": 404,
+      "case": "read-table",
+      "mode": "auto",
+      "result": {
+        "id": "79fb77751e1343e582f62f4171acf0bc",
+        "status": "succeeded",
+        "goal": "Enter the value of Year of Birth into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table",
+            "seed=404",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 629,
+          "elapsed_ms": 9186,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1119,
+            "output_tokens": 86,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入出生年份",
+          "tool": "fill",
+          "element": "[1] 无标签文本框",
+          "value": "1973",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3564,
+          "observe_ms": 2,
+          "plan_ms": 2532,
+          "execute_ms": 1027,
+          "tokens": 588
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2818,
+          "observe_ms": 1,
+          "plan_ms": 1872,
+          "execute_ms": 942,
+          "tokens": 617
+        }
+      ]
+    },
+    {
+      "seed": 404,
+      "case": "read-table-2",
+      "mode": "auto",
+      "result": {
+        "id": "c320c643d59f4d008015856e9277127f",
+        "status": "succeeded",
+        "goal": "Enter the value that corresponds with each label into the form and submit when done.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table-2",
+            "seed=404",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1430,
+          "elapsed_ms": 12743,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1864,
+            "output_tokens": 142,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入 Language",
+          "tool": "fill",
+          "element": "[1] Language（按同排相邻标签推断）",
+          "value": "French",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3606,
+          "observe_ms": 2,
+          "plan_ms": 2616,
+          "execute_ms": 983,
+          "tokens": 619
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入 Year of Birth",
+          "tool": "fill",
+          "element": "[2] Year of Birth（按同排相邻标签推断）",
+          "value": "2002",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3414,
+          "observe_ms": 1,
+          "plan_ms": 2598,
+          "execute_ms": 813,
+          "tokens": 693
+        },
+        {
+          "index": 3,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 3040,
+          "observe_ms": 1,
+          "plan_ms": 2072,
+          "execute_ms": 964,
+          "tokens": 694
+        }
+      ]
+    },
+    {
+      "seed": 505,
+      "case": "read-table",
+      "mode": "auto",
+      "result": {
+        "id": "bf44b98c916a4050854f8d1b3e4b1ed9",
+        "status": "succeeded",
+        "goal": "Enter the value of Religion into the text field and press Submit.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table",
+            "seed=505",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 2,
+          "actions": 2,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 630,
+          "elapsed_ms": 9022,
+          "usage": {
+            "calls": 2,
+            "input_tokens": 1103,
+            "output_tokens": 74,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入宗教",
+          "tool": "fill",
+          "element": "[1] 无标签文本框",
+          "value": "Hinduism",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3361,
+          "observe_ms": 5,
+          "plan_ms": 2370,
+          "execute_ms": 976,
+          "tokens": 577
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2540,
+          "observe_ms": 1,
+          "plan_ms": 1678,
+          "execute_ms": 858,
+          "tokens": 600
+        }
+      ]
+    },
+    {
+      "seed": 505,
+      "case": "read-table-2",
+      "mode": "auto",
+      "result": {
+        "id": "b3bca7b2b7af4a86853917f413f4140d",
+        "status": "succeeded",
+        "goal": "Enter the value that corresponds with each label into the form and submit when done.",
+        "answer": "MiniWoB++ 环境已终止，奖励 1",
+        "reason": "MiniWoB++ 环境已终止，奖励 1",
+        "check": {
+          "passed": true,
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "evidence": [
+            "browsergym/miniwob.read-table-2",
+            "seed=505",
+            "reward=1"
+          ],
+          "independent": true
+        },
+        "metrics": {
+          "steps": 3,
+          "actions": 3,
+          "replans": 0,
+          "relocations": 0,
+          "loops": 0,
+          "compressions": 0,
+          "vision_steps": 0,
+          "context_chars": 1391,
+          "elapsed_ms": 11716,
+          "usage": {
+            "calls": 3,
+            "input_tokens": 1838,
+            "output_tokens": 128,
+            "cost_usd": 0.0,
+            "estimated": false,
+            "images": 0
+          }
+        },
+        "error_code": null,
+        "engine": "browsergym"
+      },
+      "trace": [
+        {
+          "index": 1,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入姓名",
+          "tool": "fill",
+          "element": "[1] First name（按同排相邻标签推断）",
+          "value": "Winnifred",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3535,
+          "observe_ms": 7,
+          "plan_ms": 2653,
+          "execute_ms": 872,
+          "tokens": 616
+        },
+        {
+          "index": 2,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "填入宗教",
+          "tool": "fill",
+          "element": "[2] Religion（按同排相邻标签推断）",
+          "value": "Hinduism",
+          "outcome": "ok",
+          "detail": "BrowserGym 已执行动作",
+          "adapted": "",
+          "elapsed_ms": 3014,
+          "observe_ms": 1,
+          "plan_ms": 2151,
+          "execute_ms": 860,
+          "tokens": 677
+        },
+        {
+          "index": 3,
+          "title": "Read Table Task",
+          "channels": [
+            "dom",
+            "ax"
+          ],
+          "routing": "结构和可访问性语义足以定位控件",
+          "intent": "提交表单",
+          "tool": "click",
+          "element": "Submit",
+          "value": "",
+          "outcome": "reward",
+          "detail": "MiniWoB++ 环境已终止，奖励 1",
+          "adapted": "",
+          "elapsed_ms": 2763,
+          "observe_ms": 1,
+          "plan_ms": 1904,
+          "execute_ms": 857,
+          "tokens": 673
+        }
+      ]
+    }
+  ]
+}

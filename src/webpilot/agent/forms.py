@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass
 
 from webpilot.agent.rows import match_row
+from webpilot.agent.transcription import transcription
 from webpilot.browser.vision import requested_color, selected_color
 from webpilot.models import Action, Decision, Element, Observation, Tool
 
@@ -115,6 +116,8 @@ def form_status(goal: str, obs: Observation) -> Readiness | None:
         or submission_forbidden(goal)
     ):
         return None
+    if copy := transcription(goal, obs):
+        return Readiness(copy.pending() is None, copy.reminder())
     controls = [e for e in obs.elements if not e.disabled and not e.sensitive]
     if sum(_submit(e) for e in controls) != 1:
         return None
@@ -187,6 +190,14 @@ def submission_issue(goal: str, obs: Observation, action: Action) -> str:
     if el and _submit(el):
         state = form_status(goal, obs)
         return state.message if state and not state.ready else ""
+    if (
+        action.tool == Tool.PRESS
+        and action.value == "Enter"
+        and (not el or el.role == "textbox")
+        and (copy := transcription(goal, obs))
+        and copy.pending()
+    ):
+        return copy.reminder()
     if not el or el.role != "button" or not BAG.fullmatch(el.name) or NEGATED.search(goal):
         return ""
     wanted = requested_color(goal)

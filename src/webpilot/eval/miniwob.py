@@ -7,9 +7,10 @@ import re
 from pathlib import Path
 
 from webpilot.agent.context import Turn
+from webpilot.agent.transcription import transcription
 from webpilot.models import Action, Decision, Element, Observation, Tool, Usage
 
-TASKS = (
+CORE_TASKS = (
     "click-test",
     "click-test-2",
     "click-button",
@@ -19,10 +20,13 @@ TASKS = (
     "choose-list",
     "click-checkboxes",
 )
+TABLE_TASKS = ("read-table", "read-table-2")
+TASKS = CORE_TASKS + TABLE_TASKS
 REVISION = "7fd85d71a4b60325c6585396ec4f48377d049838"
+# Keep the exact eight-task identity used by earlier published studies.
 FIXTURE_SHA256 = "bcaae054aace49a97d57caaafaa2c57d0fd1d3f5a1d9ab87c0912b483e5cd74b"
-FIXTURE_FILES = (
-    *(task + ".html" for task in TASKS),
+CATALOG_SHA256 = "d8201cbb332bc1258e242257733b5d4b9d98daa59a64d07a917d79c98e9f90f4"
+_COMMON = (
     "../common/ui_utils.js",
     "../core/core.css",
     "../core/core.js",
@@ -31,12 +35,21 @@ FIXTURE_FILES = (
     "../core/jquery-ui/external/jquery/jquery.js",
     "../core/jquery-ui/jquery-ui.min.js",
 )
+FIXTURE_FILES = (*(task + ".html" for task in CORE_TASKS), *_COMMON)
+_CATALOG_FILES = (*(task + ".html" for task in TASKS), *_COMMON)
 
 
-def fixture_digest(directory: Path) -> str:
-    """Identify the eight local pages and their linked JS/CSS, even with MINIWOB_URL."""
+def expected_digest(cases: tuple[str, ...]) -> str:
+    if not cases or not set(cases).issubset(TASKS):
+        raise ValueError("不支持的 MiniWoB++ 任务列表")
+    return CATALOG_SHA256 if set(TABLE_TASKS).intersection(cases) else FIXTURE_SHA256
+
+
+def fixture_digest(directory: Path, cases: tuple[str, ...] = CORE_TASKS) -> str:
+    """Fingerprint the required catalog, never a user-supplied path from a task name."""
+    files = _CATALOG_FILES if expected_digest(cases) == CATALOG_SHA256 else FIXTURE_FILES
     digest = hashlib.sha256()
-    for name in FIXTURE_FILES:
+    for name in files:
         file = directory / name
         if not file.is_file():
             raise ValueError(f"MiniWoB++ 缺少 {name}，请重新运行 ./scripts/setup-miniwob.sh")
@@ -95,6 +108,10 @@ class MiniwobPlanner:
         try:
             if turn.obs.channels == ["vision"]:
                 raise ValueError("本地基线需要结构化控件")
+            if copy := transcription(goal, turn.obs):
+                if entry := copy.pending():
+                    return move(entry.field, Tool.FILL, entry.value)
+                return move(copy.submit)
             if match := re.search(r'^Enter "(.+)" into the text field', goal):
                 field = next(e for e in choices if e.role == "textbox")
                 return submit() if field.value == match[1] else move(field, Tool.FILL, match[1])

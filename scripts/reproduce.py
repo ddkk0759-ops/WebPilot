@@ -410,7 +410,7 @@ def main() -> int:
                 return 0
             if manifest.experiment.suite == "miniwob":
                 expected = manifest.runtime.get("miniwob_sha256", FIXTURE_SHA256)
-                if fixture_digest(miniwob_path()) != expected:
+                if fixture_digest(miniwob_path(), manifest.experiment.cases) != expected:
                     raise ValueError("MiniWoB++ 本地页面或脚本与本次实验不同，已停止复现")
             check_model(manifest, env)
             command = replay_args(manifest, args.out.resolve(), args.resume)

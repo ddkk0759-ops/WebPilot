@@ -234,7 +234,7 @@ async def gym_one(args: argparse.Namespace, settings: Settings) -> int:
     )
     if request.policy == Policy.LOCAL and request.mode == Mode.VISION:
         raise ValueError("纯视觉模式需要模型策略")
-    check_gym()
+    check_gym((args.case,))
     if not args.json:
         print(
             f"BrowserGym · {request.goal} · {request.policy} / {request.mode} · seed {request.seed}",
@@ -441,7 +441,7 @@ async def doctor(settings: Settings) -> int:
         ready = False
         print("Chromium 不可用，请执行 .venv/bin/playwright install chromium --only-shell")
     try:
-        print("MiniWoB++", check_gym())
+        print("MiniWoB++", check_gym(TASKS))
     except ValueError as exc:
         print("可选评测环境", exc)
     if settings.model.local:

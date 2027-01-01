@@ -663,11 +663,18 @@ async def test_gym_workbench_uses_environment_goal_reward_and_full_viewport(page
     _, manager = workbench
     await page.locator("#goal").fill("保留在商城的草稿")
     await page.locator(".env-switch [href='#gym']").click()
-    await expect(page.locator("#gym-task option")).to_have_count(8)
+    await expect(page.locator("#gym-task option")).to_have_count(10)
     await expect(page.locator("#goal")).to_have_count(0)
     await expect(page.locator("#launch")).to_be_enabled()
     await expect(page.locator(".gym-caption")).to_contain_text("Select")
+    await page.locator("#gym-task").select_option("miniwob-read-table")
+    await expect(page.locator(".gym-caption")).to_contain_text("value of Gender")
+    await expect(page.locator("#gym-purpose")).to_contain_text("找出")
+    await page.locator("#gym-task").select_option("miniwob-read-table-2")
+    await expect(page.locator(".gym-caption")).to_contain_text("each label")
+    await expect(page.locator("#gym-purpose")).to_contain_text("回读")
     await page.locator("#gym-task").select_option("miniwob-enter-text")
+    await expect(page.locator("#gym-purpose")).to_contain_text("正奖励")
     await expect(page.locator("#url")).to_have_text("miniwob://enter-text")
     await expect(page.locator(".gym-caption")).to_contain_text("Ashlea")
     await page.locator("#gym-seed").click()
@@ -697,6 +704,35 @@ async def test_gym_workbench_uses_environment_goal_reward_and_full_viewport(page
     await expect(page.locator("#gym-seed")).to_contain_text("27")
     await page.locator(".env-switch [href='#studio']").click()
     await expect(page.locator("#goal")).to_have_value("保留在商城的草稿")
+
+
+@pytest.mark.gym
+async def test_read_table_form_explains_inferred_labels_and_pre_action_state(page, workbench):
+    import os
+
+    from webpilot.service import gym_info
+
+    if not gym_info().available and os.getenv("WEBPILOT_REQUIRE_GYM") != "1":
+        pytest.skip("requires local BrowserGym fixtures")
+    _, manager = workbench
+    await page.locator(".env-switch [href='#gym']").click()
+    await page.locator("#gym-task").select_option("miniwob-read-table-2")
+    await page.locator("#launch").click()
+    await expect(page.locator("#status")).to_contain_text("验证通过", timeout=60000)
+    uid = page.url.rsplit("/", 1)[1]
+    view, steps = manager.journal.archive(uid)
+    assert view.result.check.evidence == ["browsergym/miniwob.read-table-2", "seed=42", "reward=1"]
+    assert [step.observation.form_rows for step in steps] == [5, 5, 5]
+    await page.locator("[data-pane=decision]").click()
+    items = page.locator("#trace .trace-step")
+    await expect(items).to_have_count(3)
+    for i, (first, second) in enumerate(
+        [("未填", "未填"), ("Female", "未填"), ("Female", "English")]
+    ):
+        await items.nth(i).click()
+        state = page.locator("#inspect .fact").filter(has_text="操作前表单")
+        await expect(state).to_contain_text(f"#1 Gender（按同排相邻标签推断） · {first}")
+        await expect(state).to_contain_text(f"#2 Language（按同排相邻标签推断） · {second}")
 
 
 async def test_model_dialog_distinguishes_an_unknown_alias_from_a_ready_model(page):
@@ -768,7 +804,7 @@ async def test_gym_incomplete_install_offers_one_copyable_setup_command(
 ):
     from webpilot import service
 
-    def missing():
+    def missing(cases):
         raise ValueError("没有安装 BrowserGym")
 
     monkeypatch.delenv("MINIWOB_URL", raising=False)

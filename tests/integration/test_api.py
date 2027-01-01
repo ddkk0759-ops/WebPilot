@@ -342,11 +342,16 @@ async def test_gym_web_boundary_never_accepts_custom_goals_or_local_pages(client
     assert "testsecret" not in str(state) and "hidden.invalid" not in str(state)
     base = {"scenario": "miniwob-click-checkboxes"}
     assert (await client.post("/api/runs", json=base)).status_code == 422
-    monkeypatch.setattr(service, "check_gym", lambda: None)
-    monkeypatch.setattr(service, "fixture_digest", lambda _: "different")
+    monkeypatch.setattr(service, "check_gym", lambda cases: None)
+    monkeypatch.setattr(service, "fixture_digest", lambda root, cases: "different")
     assert not (await client.get("/api/gym")).json()["available"]
     assert (await client.post("/api/runs", json=base)).status_code == 422
-    monkeypatch.setattr(service, "fixture_digest", lambda _: service.FIXTURE_SHA256)
+
+    def catalog(root, cases):
+        assert cases == TASKS and "read-table-2" in cases
+        return service.CATALOG_SHA256
+
+    monkeypatch.setattr(service, "fixture_digest", catalog)
     assert (await client.get("/api/gym")).json()["available"]
     for extra in [
         {"scenario": "miniwob-unsupported"},

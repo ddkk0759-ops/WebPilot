@@ -165,6 +165,7 @@ const labels = {
   "click-test": "单按钮点击", "click-test-2": "指定按钮点击", "click-button": "识别目标按钮",
   "click-button-sequence": "按顺序点击", "click-link": "辨认文字链接",
   "enter-text": "填写文本", "choose-list": "下拉选择", "click-checkboxes": "勾选多项并提交",
+  "read-table": "读表填写一项", "read-table-2": "读表填写两项",
 };
 function environmentFields(gym, draft) {
   return `<div class="goal-block gym-task">
@@ -184,7 +185,7 @@ function environmentFields(gym, draft) {
   <div class="example-block gym-info">
     <div class="line"><h3>环境验收</h3>
       <button type="button" id="gym-seed" class="text-button"></button></div>
-    <p>每次启动独立的 Chromium。完成任务后，只有环境返回正奖励才算通过。</p>
+    <p id="gym-purpose"></p>
     <div class="gym-tip">${icon("image", 16)}预览来自种子 42。运行后显示实际页面与目标。</div>
   </div>`;
 }
@@ -251,6 +252,10 @@ export function composer(app, signal, gym = null) {
   function sampleChanged() {
     if (gym) {
       const key = draft.scenario.slice("miniwob-".length);
+      $("#gym-purpose").textContent = ({
+        "read-table": "在左侧表格找出英文指令点名的值，填进文本框后提交。环境核对答案并给分。",
+        "read-table-2": "按两个输入框旁的标签分别查表。可用本地规则和智能切换逐步看填写、回读和提交。环境核对两项后给分。",
+      })[key] || "每次启动独立的 Chromium。完成任务后，只有环境返回正奖励才算通过。";
       paintFrame({
         url: "miniwob://" + key, label: "示例预览", src: "/static/previews/" + draft.scenario + ".jpg",
         frame: {width: 500, height: 320}, gymGoal: gym.samples[key], gymSeed: 42,
