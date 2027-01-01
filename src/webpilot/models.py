@@ -332,6 +332,8 @@ class Observation(Schema):
     aligned_fields: int = Field(default=0, ge=0, le=8, exclude_if=lambda count: not count)
     # Visible two-cell rows in a form. No expected values or evaluator state.
     form_rows: int = Field(default=0, ge=0, le=12, exclude_if=lambda count: not count)
+    # A previously verified table-to-form mapping disappeared on the same task.
+    form_lost: bool = Field(default=False, exclude_if=lambda lost: not lost)
     grid_shapes: list[GridShape] = Field(
         default_factory=list, max_length=4, exclude_if=lambda shapes: not shapes
     )

@@ -159,6 +159,7 @@ class Episode:
         self.task = task
         self.mode = mode
         self.goal = str(raw["goal"])
+        self._paired = False
         self._update(raw)
 
     def _update(self, raw: dict[str, Any]) -> None:
@@ -172,6 +173,15 @@ class Episode:
         obs.channels, obs.rationale = choose_channels(
             self.mode, self.goal, obs.elements, obs.text or obs.ax, force=force
         )
+        if transcription(self.goal, obs):
+            self._paired = True
+        elif self._paired:
+            # A changed label should not silently turn a constrained copy task
+            # into an unconstrained submit. Waiting can restore the pairing.
+            obs.form_lost = True
+            obs.rationale = "原先核对过的表单已无法和可见来源逐项配对"
+            if self.mode == Mode.AUTO:
+                obs.channels = ["dom", "ax"]
         visual = "vision" in obs.channels
         frame = render(self.page, obs, self.raw, annotate=visual) if visual or record else ""
         return obs, frame
@@ -196,7 +206,7 @@ class Episode:
             return dict(
                 ok=False, error="不支持该操作或目标编号", reward=0, done=False, changed=False
             )
-        if self.dom["form"] and action.tool in {
+        if (self._paired or self.dom["form"]) and action.tool in {
             Tool.CLICK,
             Tool.PRESS,
             Tool.FILL,
@@ -204,7 +214,7 @@ class Episode:
             Tool.SELECT,
         }:
             current_dom = self.page.evaluate(_READ_DOM)
-            if not same_form(self.goal, self.obs, self.dom, current_dom):
+            if self.obs.form_lost or not same_form(self.goal, self.obs, self.dom, current_dom):
                 # BrowserGym 0.13 does not expose a public refresh without a
                 # step. Re-extract the entire snapshot, including bids, AX and
                 # screenshot. No synthetic noop or hidden action is dispatched.

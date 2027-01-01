@@ -14,6 +14,7 @@ from webpilot.agent.navigation import BagReceipt
 from webpilot.agent.planner import ContextAdapter, Planner, PlannerError
 from webpilot.browser.network import Blocked
 from webpilot.models import (
+    Action,
     Check,
     ContextSnapshot,
     Decision,
@@ -148,6 +149,7 @@ class AgentLoop:
             if self.request.finish_from_receipt and self.engine == "playwright"
             else None
         )
+        waited_for_form = False
         for index in range(1, limit.steps + 1):
             if self.metrics.usage.tokens >= limit.tokens:
                 return self.result(Status.FAILED, "已达到 Token 上限", "token_limit")
@@ -200,6 +202,23 @@ class AgentLoop:
             planned = perf_counter()
             decision = self._bag_receipt.propose(obs) if self._bag_receipt else None
             self._bag_receipt = None
+            if self.engine == "browsergym" and obs.form_lost:
+                if not waited_for_form and turn.remaining_steps > 1:
+                    waited_for_form = True
+                    decision = Decision(
+                        intent="本机等待表单刷新后重新核对，本步未调用模型",
+                        action=Action(tool=Tool.WAIT),
+                    )
+                else:
+                    decision = Decision(
+                        intent="本机复核表单后停止，本步未调用模型",
+                        action=Action(
+                            tool=Tool.STOP,
+                            value="表单发生变化，无法逐项匹配原文与输入框，已停止提交",
+                        ),
+                    )
+            else:
+                waited_for_form = False
             if (
                 not decision
                 and self.request.stop_on_evidence
@@ -400,6 +419,9 @@ class AgentLoop:
                     "verification_failed",
                     "invalid_decision",
                 }
+                # The worker already refreshed the form, including its fields.
+                # Let automatic routing inspect that state before requesting an image.
+                and not (self.engine == "browsergym" and outcome.code == "not_sent")
                 and "vision" not in obs.channels
                 and not self.memory.retry_field_on
             )

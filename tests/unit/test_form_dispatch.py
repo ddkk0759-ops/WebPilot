@@ -111,3 +111,70 @@ async def test_worker_result_and_caller_reusing_an_observation_both_fail_closed(
     assert env.terminal().passed
     assert (await env.act(submit, await env.observe(GOAL))).code == "not_sent"
     assert len(attempts) == 2
+
+
+@pytest.mark.parametrize("recovers,limit", [(True, 5), (False, 5), (False, 2)])
+async def test_lost_pairing_waits_once_then_resumes_or_stops_without_model_calls(recovers, limit):
+    from webpilot.agent.loop import AgentLoop
+    from webpilot.eval.report import TraceCollector
+    from webpilot.models import Budget, Check, Outcome, RunRequest, Tool, Usage
+
+    class Planner:
+        usage = Usage(calls=1, input_tokens=12, output_tokens=2)
+        calls = 0
+
+        async def decide(self, turn):
+            assert not turn.obs.form_lost
+            self.calls += 1
+            return Decision(intent="提交", action=Action(tool=Tool.CLICK, target=3))
+
+    class Environment:
+        def __init__(self):
+            self.dispatches = []
+            self.forces = []
+            self.done = False
+
+        async def observe(self, goal, *, force_vision):
+            self.forces.append(force_vision)
+            obs = ready()
+            obs.form_lost = bool(self.dispatches) and not (
+                recovers and Tool.WAIT in self.dispatches
+            )
+            return obs
+
+        async def act(self, decision, observation):
+            self.dispatches.append(decision.action.tool)
+            if len(self.dispatches) == 1:
+                return Outcome(ok=False, changed=True, code="not_sent", detail="原文变化")
+            if decision.action.tool == Tool.CLICK:
+                assert not observation.form_lost and recovers
+                self.done = True
+            else:
+                assert decision.action.tool == Tool.WAIT and observation.form_lost
+            return Outcome(ok=True, changed=recovers, detail="已执行")
+
+        def terminal(self):
+            return Check(passed=True, detail="完成") if self.done else None
+
+    env = Environment()
+    planner = Planner()
+    log = TraceCollector(record_usage=True)
+    run = RunRequest(goal=GOAL, policy="model", budget=Budget(steps=limit))
+    result = await AgentLoop("recovery", run, log, engine="browsergym").drive(env, planner)
+    assert not any(env.forces)
+    assert planner.calls == result.metrics.usage.calls == (2 if recovers else 1)
+    assert result.metrics.actions == len(env.dispatches) - 1
+    assert result.metrics.replans == 1
+    assert log.trace[0].outcome == "not_sent"
+    if limit > 2:
+        assert log.trace[1].tool == "wait"
+        assert log.trace[1].usage.calls == 0
+    else:
+        assert len(log.trace) == 2
+    if recovers:
+        assert log.trace[-1].outcome == "reward"
+        assert result.status == "succeeded"
+    else:
+        assert result.error_code == "stopped"
+        assert log.trace[-1].usage.calls == 0
+        assert "停止提交" in result.reason
