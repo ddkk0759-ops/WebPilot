@@ -160,6 +160,7 @@ def demo_files(gallery: str) -> dict[str, bytes]:
         raise ValueError("请先生成并复核配套的可靠性实验页")
     paths = {
         "index.html": DOCS / "index.html",
+        "lookup.html": DOCS / "lookup.html",
         "changes.html": DOCS / "changes.html",
         "forms.html": DOCS / "forms.html",
         "field.html": DOCS / "field.html",
@@ -189,6 +190,7 @@ def demo_files(gallery: str) -> dict[str, bytes]:
         "按左右方向键切换片段。所有页面都能离线打开，无需安装 Python 或模型。",
         "点「新版实验」可试做表单变化判断、读表填表或同名站点问答。编号 01 至 10 为此前的实验。",
         "",
+        "lookup.html　删掉一个筛选条件，对照模型抄错的行和程序的查表结果。可下载示例 CSV。",
         "changes.html　对比 16 种本地模拟表单变化下三版程序实际发送的操作和调用开销。",
         "forms.html　复查 MiniWoB++ 的读表填表任务，或在浏览器里自己试填。",
         "field.html　试着选一个时间，查看程序如何核对站名和末班车时间。",

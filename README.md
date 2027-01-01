@@ -25,7 +25,7 @@ WebPilot 用 **Python、Playwright 和 FastAPI** 实现异步执行与回放。�
 
 | 问题 | 现场看什么 | 证据和范围 |
 | --- | --- | --- |
-| 日期和车间都对，为什么会抄错工位？ | [把工种、日期和列名逐项对照](reports/multikey-v9/README.md)，看模型为何连续三次把钳工的编号给了木工。 | 在 12 张留出合成表上，程序按多个条件匹配整行，本机 Qwen3-VL-4B 选列，浏览器独立核验。四题都通过的表从 1 张增至 12 张，总 Token 减少 64.7%。原版首轮就答对的 14 题开销均有上升。 |
+| 日期和车间都对，为什么会抄错工位？ | [点掉“工种”试试](https://ddkk0759-ops.github.io/WebPilot/lookup.html)，看模型为何连续三次把钳工的编号给了木工。可下载当前表复查。 | [12 张留出合成表](reports/multikey-v9/README.md)上，程序按多个条件匹配整行，本机 Qwen3-VL-4B 选列，浏览器独立核验。四题都通过的表从 1 张增至 12 张，总 Token 减少 64.7%。原版首轮就答对的 14 题开销均有上升。 |
 | 页面在点击前变了怎么办？ | [判断是否继续提交](https://ddkk0759-ops.github.io/WebPilot/changes.html)，再看[同一个座位有两个值时的三版记录](https://ddkk0759-ops.github.io/WebPilot/changes.html#duplicate/model/refresh)。 | [自建动态表单开发实验](reports/changes-v8/README.md)中，本机 Qwen3-VL-4B 在有明确答案时正确提交从 6/11 增至 11/11，在依据不足时误提交从 5/5 降至 0/5。停止的 5 题仍记失败。三版调用次数依次为 16、45、27。 |
 | 两格都填对了，为什么还会失败？ | [停在第 4 步](https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/labels/4)，看看姓名被改成了什么。切到「逐项核对」看模型何时提交，或[亲手试填](https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/practice)。 | 在 [MiniWoB++ 两项读表填表任务](reports/forms-v7/README.md)上固定实现后用 18 个新种子对照。加入标签推断、原文提示和提交前检查后，本机 Qwen3-VL-4B 的正奖励次数从 27/36 提升至 36/36，总 Token 减少 41.3%。 |
 | 没有按钮，模型为什么还想点？ | [在同一张表上换个问题](https://ddkk0759-ops.github.io/WebPilot/grid.html)，对照原始页面、整理后的行列和每步回答。也可以[看一次错答与重试](https://ddkk0759-ops.github.io/WebPilot/grid.html#neighbor/holdout-3-0-0)。 | [24 道留出题](reports/grid-v6/README.md)直接提问时，本机 Qwen3-VL-4B 通过数从 0 增至 24，调用从 72 次降至 24 次，总 Token 减少 76.5%。题目来自 12 张自制静态表，原版的 72 次决策中有 71 次尝试点击。 |

@@ -1,5 +1,7 @@
 # 哪一行能同时满足所有条件？
 
+[动手对照原表与两版模型回答](https://ddkk0759-ops.github.io/WebPilot/lookup.html#workshop/3/1/full)　·　[试试去掉工种](https://ddkk0759-ops.github.io/WebPilot/lookup.html#workshop/3/1/drop2)
+
 [研究依据](../../output/research-2026/conditional-lookup.md)　·　[先定题](protocol.md)　·　[开发组与版本选择](decision.md)　·　[复算结果](results.json)　·　[核对代码](../../scripts/multikey_review.py)
 
 > 只抄测试台这一格。星期：周四 / 车间：工坊 AB / 工种：木工。

@@ -59,6 +59,8 @@ Linux 上首次安装浏览器可用 `.venv/bin/playwright install --with-deps c
 
 ### 查一班车
 
+[在线查表实验](https://ddkk0759-ops.github.io/WebPilot/lookup.html#shuttle/2/0/full)包含 24 张合成表。选择一张表后，可在最下方下载 CSV 和复制当前命令。下文的内置小表另用于练习连续补条件。
+
 从[示例文件](../examples/shuttle.csv)查末班车，试试逐步给足条件。
 
 ```bash

@@ -11,6 +11,7 @@ import build_changes_demo
 import build_field_demo
 import build_form_demo
 import build_grid_demo
+import build_lookup_demo
 import build_tour
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -19,6 +20,7 @@ BUILDERS: dict[str, Callable[[], str]] = {
     "field.html": build_field_demo.build,
     "forms.html": build_form_demo.build,
     "grid.html": build_grid_demo.build,
+    "lookup.html": build_lookup_demo.build,
     "index.html": build_tour.build,
     "brief.html": build_brief.build,
 }

@@ -17,7 +17,9 @@ SOURCE = ROOT / "scripts" / "showcase"
 MARK = ROOT / "src" / "webpilot" / "web" / "static" / "mark.svg"
 
 
-def render_experiment(name: Literal["grid", "forms", "changes"], data: dict[str, Any]) -> str:
+def render_experiment(
+    name: Literal["grid", "forms", "changes", "lookup"], data: dict[str, Any]
+) -> str:
     script = (SOURCE / f"{name}.js").read_text("utf-8")
     if "</script" in script.lower():
         raise ValueError("不可内嵌的脚本")

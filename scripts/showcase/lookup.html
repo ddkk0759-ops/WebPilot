@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="在 24 张合成小表上试着删掉一个条件，再看 Qwen3-VL-4B 的原始回答和程序核验的行列。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '%%HASH%%'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" type="image/svg+xml" href="%%MARK%%">
+  <title>少一个条件，还能答吗？ · WebPilot</title>
+  <style>%%CSS%%</style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="%%MARK%%" width="31" height="31" alt="">WebPilot</a>
+    <span class="crumb">查表实验</span>
+    <a href="changes.html">表单变化</a>
+    <a href="index.html">返回导览</a>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1 id="title" tabindex="-1">少一个条件，还能答吗？</h1>
+        <p>每次点掉一个条件，看看还剩几行。结果取自本机 Chromium 实测。</p>
+      </div>
+      <nav aria-label="切换合成表格">
+        <label class="sr" for="page">表格与条件数量</label><select id="page"></select>
+        <button id="next" class="primary">换一张 <span aria-hidden="true">→</span></button>
+      </nav>
+    </div>
+
+    <section class="sheet" aria-label="对照同一张表的查询记录">
+      <div class="query">
+        <div class="line"><span class="version">V10　按条件查表</span><span class="sub">不调用模型</span></div>
+        <h2 id="target"></h2>
+        <div id="filters" role="group" aria-label="选中表示使用该条件。每次可去掉一项。"></div>
+        <div class="line modes">
+          <button id="absent" aria-pressed="false">试一个不存在的值</button>
+          <button id="restore">还原条件</button>
+        </div>
+        <div id="result" role="status" aria-live="polite" aria-atomic="true">
+          <div class="line"><span id="state"></span><span id="count"></span></div>
+          <strong id="answer"></strong>
+          <p id="reason"></p>
+        </div>
+        <div class="switches">
+          <button id="swap-row">换一行</button>
+          <button id="swap-column">换一列</button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="line"><h2 id="table-title"></h2><span id="proof" class="sub"></span></div>
+        <p id="scroll-note" class="sub" hidden>左右滑动可看全表，蓝色表头是目标列。</p>
+        <div id="grid" tabindex="0" role="region" aria-label="八行数据，表头为第一行。可横向滚动。">
+          <table aria-labelledby="table-title"><thead></thead><tbody></tbody></table>
+        </div>
+        <div class="legend" id="legend"></div>
+        <p class="explain" id="explain"></p>
+      </div>
+    </section>
+
+    <section class="compare" aria-labelledby="model-title">
+      <div class="line"><span class="version">V9　模型读表</span><span class="sub">本机 Qwen3-VL-4B · 已录制</span></div>
+      <h2 id="model-title">给模型的完整问题</h2>
+      <p id="goal"></p>
+      <div class="attempts" id="attempts"></div>
+      <p id="cost"></p>
+      <details><summary>查看程序额外提示的整行</summary>
+        <p>两版模型都能看到页面。改进版还会收到按表头配对的这一行和目标列名。核验用的额外读取结果只留给评分程序。</p>
+        <dl id="pairs"></dl>
+      </details>
+    </section>
+
+    <section class="overview" aria-label="分组统计">
+      <div><h2 id="group"></h2><p id="group-text"></p></div>
+      <div><h2>V10 · 432 次结构化查询</h2><p id="totals"></p></div>
+    </section>
+    <details class="replicate">
+      <summary>下载本表，在本机复查当前查询</summary>
+      <p>安装 WebPilot 和 Chromium，把下载的 CSV 放在项目根目录，运行下方命令。导出保留行列与原文，样式由文件读取器重新生成。</p>
+      <div class="exports"><a id="csv" download>下载 CSV</a><button id="copy">复制命令</button><span id="copied" role="status"></span></div>
+      <pre tabindex="0" id="command"></pre>
+      <p id="source"></p>
+    </details>
+  </main>
+  <footer class="wrap"><span>24 张合成小表 · 本页只读，不上传数据</span><a href="field.html">试试现场核验</a><a href="forms.html">从读表到填表</a></footer>
+  <script id="records" type="application/json">%%DATA%%</script>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>

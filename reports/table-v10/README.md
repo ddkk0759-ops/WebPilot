@@ -6,6 +6,8 @@
 
 ## 试一次
 
+也可以直接打开[查表实验](https://ddkk0759-ops.github.io/WebPilot/lookup.html#workshop/3/1/drop2)。先点回“工种”，再点“换成周三”。每次都能对照原表、程序给出的行列和模型在完整问题下的记录。最下方能下载这张表和复制对应命令。
+
 按[安装说明](../../docs/guide.md#新环境)准备项目依赖与 Chromium 后，在仓库根目录运行以下命令。
 
 ```bash
