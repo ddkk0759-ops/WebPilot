@@ -4,18 +4,19 @@
 <h1 align="center">WebPilot · 多模态自主浏览器智能体</h1>
 <p align="center">给出目标，在真实 Chromium 中执行任务，逐步查看依据，独立核验结果。</p>
 <p align="center">
-  <a href="docs/index.html">80 秒交互导览</a>　·　
-  <a href="docs/reliability.html">可靠性实验</a>　·　
-  <a href="docs/gallery.html">任务回放</a>　·　
-  <a href="docs/demos/WebPilot.mp4">观看 MP4</a>　·　
-  <a href="docs/brief.html">一页简介</a>　·　
-  <a href="docs/report.html">交互评测</a>　·　
+  <a href="output/pdf/WebPilot.pdf">一页简介 PDF</a>　·　
+  <a href="https://github.com/ddkk0759-ops/WebPilot/raw/refs/heads/main/docs/demos/WebPilot.mp4">下载 80 秒演示视频</a>　·　
+  <a href="https://github.com/ddkk0759-ops/WebPilot/archive/refs/heads/main.zip">下载完整项目 ZIP</a>
+</p>
+<p align="center">
   <a href="#快速开始">快速开始</a>　·　
   <a href="docs/architecture.md">执行架构</a>　·　
   <a href="docs/api.md">API 与配置</a>　·　
   <a href="docs/experiments.md">评测结果</a>　·　
   <a href="docs/interview.md">项目讲解</a>
 </p>
+
+**体验交互导览**　解压项目后，用浏览器打开 `docs/index.html`。点「新版实验」里的「满员后，谁决定改约？」，看周六满员后，智能体如何在提交周日预约前再次请求确认。回放无需安装 Python 或模型。
 
 ![WebPilot 中文工作台，左侧显示真实浏览器预览，右侧配置任务与感知策略](docs/screenshots/workbench.png)
 

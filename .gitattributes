@@ -20,3 +20,19 @@ uv.lock text eol=lf
 *.jpeg binary
 *.mp4 binary
 *.pdf binary
+
+# Standalone exports embed screenshots and experiment data. Their source
+# templates and scripts under scripts/ and src/ remain in the language stats.
+docs/demos/*.html linguist-generated
+docs/examples/*.html linguist-generated
+docs/brief.html linguist-generated
+docs/gallery.html linguist-generated
+docs/index.html linguist-generated
+docs/receipts.html linguist-generated
+docs/reliability.html linguist-generated
+docs/report.html linguist-generated
+docs/summary.html linguist-generated
+docs/targets.html linguist-generated
+docs/verification.html linguist-generated
+reports/library/*.html linguist-generated
+reports/library-choice/*.html linguist-generated
