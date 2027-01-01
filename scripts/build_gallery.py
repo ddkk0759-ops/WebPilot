@@ -16,6 +16,7 @@ from pathlib import Path
 
 from build_tour import DEMOS, SOURCE, recording
 from build_tour import build as build_tour
+from hosted_report import hosted_report
 from reproduce import ROOT
 
 from webpilot.models import Mode, Policy, Status
@@ -252,6 +253,7 @@ def write_pages(directory: Path, gallery: str) -> None:
     # Keep the downloadable version self-contained and free of hosted-only links.
     files["WebPilot-demo.zip"] = archive_bytes(files)
     files["index.html"] = build_tour(hosted=True).encode()
+    files.update(hosted_report(files["reliability.html"]))
     files[".nojekyll"] = b""
     directory.mkdir(parents=True, exist_ok=False)
     for name, data in files.items():

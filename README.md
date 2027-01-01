@@ -371,6 +371,8 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 
 用 `.venv/bin/python scripts/build_gallery.py --pages dist/pages` 可以生成静态站点。请选择一个尚不存在的输出目录。发布时只需将该目录内的内容（包括 `.nojekyll`）放在 `gh-pages` 分支根目录。仓库首页使用 `main` 分支，在线导览使用独立的静态快照。更新源码后，重新构建并发布快照才会更新在线导览。
 
+网页版的可靠性实验按需加载截图。同一张图在多组实验里出现时，浏览器可以复用 `frames/` 下的同一份文件。要在没有网络的环境下看完整回放，请下载[离线演示包](https://ddkk0759-ops.github.io/WebPilot/WebPilot-demo.zip)。[一致性测试](tests/unit/test_hosted_report.py)把线上截图还原到原始位置，并逐条核对两版的实验记录。
+
 ## 参考与边界
 
 项目参考了 [Browser Use](https://github.com/browser-use/browser-use) 的浏览器智能体方向、[BrowserGym](https://github.com/ServiceNow/BrowserGym) 的环境接口和 [WebArena](https://github.com/web-arena-x/webarena) 的多步任务评测思路。商城、工作台和执行闭环由本仓库实现。MiniWoB++ 经 BrowserGym 的实际环境获取奖励。本仓库未部署 WebArena，未复用用户的浏览器档案或登录态。

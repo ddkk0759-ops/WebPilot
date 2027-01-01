@@ -28,7 +28,7 @@ function priceArm(row,arm,side,state) {
     <div class="meta">${run.steps} 步 · 拦截 ${run.prevented} 次 · 写入 ${run.commits} 次 · ${n(run.tokens)} Token</div>
     <div class="price-steps" role="group" aria-label="${priceNames[arm]}步骤">${jumps}</div>
     <figure class="witness">
-      <div><img alt="第 ${index} 步操作前的${h(frame.title)}" src="data:image/jpeg;base64,${data.images[frame.image]}"></div>
+      <div><img alt="第 ${index} 步操作前的${h(frame.title)}" src="${frameURL(data.images[frame.image])}"></div>
       <figcaption>第 ${index} 步 · ${h(frame.title)} · ${!run.calls?"规则运行":frame.seen?"模型收到图片":"模型只读文字"}</figcaption>
     </figure>
     ${kv("动作",h(action))}

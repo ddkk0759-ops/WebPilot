@@ -4,6 +4,7 @@ const data = JSON.parse(document.getElementById("evidence").textContent);
 const main = document.querySelector("main");
 const nav = document.querySelector("nav");
 const inWorkbench = location.protocol !== "file:" && location.pathname === "/reliability";
+const hosted = document.body.hasAttribute("data-hosted");
 const sourceLinks = !inWorkbench && !document.body.hasAttribute("data-demo");
 if (inWorkbench) {
   const [home, reports] = document.querySelectorAll(".links a");
@@ -12,6 +13,9 @@ if (inWorkbench) {
   reports.href = "/#reports";
   reports.textContent = "评测报告";
   document.querySelector('footer a[href="reliability.md"]').replaceWith("复现说明见项目中的 docs/reliability.md");
+} else if (hosted) {
+  document.querySelector('footer a[href="reliability.md"]').href =
+    "https://github.com/ddkk0759-ops/WebPilot/blob/main/docs/reliability.md";
 } else if (!sourceLinks) {
   document.querySelector('footer a[href="reliability.md"]').replaceWith("演示包含对照结果，完整记录随源码提供。");
 }
@@ -31,6 +35,11 @@ const names = {
 };
 const escapeMap = {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"};
 const h = value => String(value ?? "").replace(/[&<>"']/g, s => escapeMap[s]);
+// Only the website export replaces verified frame bytes with local, content-addressed files.
+function frameURL(value, type = "jpeg") {
+  if (hosted && /^frames\/[0-9a-f]{64}\.(?:jpg|png)$/.test(value)) return value;
+  return "data:image/" + type + ";base64," + h(value);
+}
 const uniq = (rows, key) => [...new Set(rows.map(row => row[key]))];
 const total = (rows, key) => rows.reduce((n, row) => n + Number(row[key]), 0);
 const sumIf = (rows, predicate) => rows.filter(predicate).length;

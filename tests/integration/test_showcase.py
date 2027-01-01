@@ -366,9 +366,8 @@ def test_gallery_export_only_packages_reviewed_relatives_and_preserves_ownership
 
 
 @pytest.mark.browser
-async def test_pages_export_keeps_the_download_offline_and_runs_under_a_subpath(
-    tour, browser, tmp_path, monkeypatch
-):
+async def test_pages_export_keeps_the_download_offline(tour, browser, tmp_path, monkeypatch):
+    import gzip
     import zipfile
 
     gallery = importlib.import_module("build_gallery")
@@ -382,11 +381,17 @@ async def test_pages_export_keeps_the_download_offline_and_runs_under_a_subpath(
     with zipfile.ZipFile(site / "WebPilot-demo.zip") as archive:
         names = {name.removeprefix("WebPilot-Demo/") for name in archive.namelist()}
         files = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
-        assert files == names | {"WebPilot-demo.zip", ".nojekyll"}
+        frames = {p for p in files if p.startswith("frames/")}
+        assert files == names | frames | {"WebPilot-demo.zip", ".nojekyll"}
         assert ".env" not in files
         assert archive.read("WebPilot-Demo/index.html") == BUNDLED.read_bytes()
-        for name in names - {"index.html"}:
+        for name in names - {"index.html", "reliability.html"}:
             assert (site / name).read_bytes() == archive.read(f"WebPilot-Demo/{name}")
+        offline = archive.read("WebPilot-Demo/reliability.html")
+        online = (site / "reliability.html").read_bytes()
+        assert b"frames/" not in offline.split(b'<script id="evidence"')[1].split(b"</script>")[0]
+        assert b"img-src data:;" in offline and b"img-src 'self' data:;" in online
+        assert len(gzip.compress(online, 6)) < len(gzip.compress(offline, 6)) // 10
 
     page = await browser.new_page(offline=True)
     errors = []
@@ -407,6 +412,66 @@ async def test_pages_export_keeps_the_download_offline_and_runs_under_a_subpath(
         await page.locator("#latest").click()
         await page.locator('a[href="examples/confirm-v5.html"]').click()
         await expect(page.locator("#trace")).to_be_visible()
+        assert not errors
+    finally:
+        await page.close()
+
+
+@pytest.mark.browser
+async def test_hosted_report_only_fetches_visible_frames_under_the_project_path(tour, browser):
+    from urllib.parse import urlsplit
+
+    report = importlib.import_module("hosted_report")
+    source = (ROOT / "docs/reliability.html").read_bytes()
+    files = report.hosted_report(source.replace(b"<body>", b"<body data-demo>", 1))
+    frames = set(files) - {"reliability.html"}
+    page = await browser.new_page(viewport={"width": 390, "height": 820})
+    errors = []
+    requested = set()
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+
+    async def serve(route):
+        url = urlsplit(route.request.url)
+        path = url.path.removeprefix("/WebPilot/")
+        if url.netloc != "portfolio.test" or path not in files:
+            errors.append(route.request.url)
+            await route.abort()
+            return
+        requested.add(path)
+        types = {".html": "text/html", ".jpg": "image/jpeg", ".png": "image/png"}
+        await route.fulfill(body=files[path], content_type=types[Path(path).suffix])
+
+    await page.route("**/*", serve)
+    try:
+        root = "https://portfolio.test/WebPilot/reliability.html"
+        await page.goto(root + "#writes")
+        await expect(page.locator("main h1")).to_be_visible()
+        assert requested == {"reliability.html"}
+        for key in (
+            "pages?study=rows",
+            "pages?study=phrasing",
+            "pages?study=directory",
+            "pages?study=timetable",
+            "instructions?group=prices",
+            "decisions?study=retry",
+            "decisions?study=lookup",
+        ):
+            await page.evaluate("fragment => {location.hash=fragment}", key)
+            await expect(page.locator('nav a[aria-current="page"]')).to_have_attribute(
+                "href", "#" + key.split("?")[0]
+            )
+            param, value = key.split("?")[1].split("=")
+            await expect(page.locator(f'main select[data-key="{param}"]').first).to_have_value(
+                value
+            )
+            await expect(page.locator("main img").first).to_be_visible()
+            await page.evaluate("Promise.all([...document.images].map(i=>i.decode()))")
+            active = await page.locator("main img").evaluate_all(
+                "photos => photos.map(img=>img.getAttribute('src'))"
+            )
+            assert active and set(active) <= frames and set(active) <= requested
+        assert 1 < len(requested) < len(frames) // 2
         assert not errors
     finally:
         await page.close()

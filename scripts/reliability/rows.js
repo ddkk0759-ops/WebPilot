@@ -54,7 +54,7 @@ function rowView(q) {
       {unavailable:current.inactive+" · 例外",available:current.active+" · 可用"},true)}
   </div>`;
   const page = `<div class="row-preview">
-    <img width="780" height="510" src="data:image/jpeg;base64,${current.image}" alt="${h(sceneLabel(key))}，可用目标为${h(current.active)}">
+    <img width="780" height="510" src="${frameURL(current.image)}" alt="${h(sceneLabel(key))}，可用目标为${h(current.active)}">
     <div><span class="eyebrow">用户指令</span><h3>${h(sample.goal)}</h3>
       ${kv("预期首步",h(sample.expected))}
       ${pages("pages",{study:"rows",round,scene:key,target:state==="available" ? "unavailable" : "available"},"保持画面，切换目标 →")}</div></div>`;

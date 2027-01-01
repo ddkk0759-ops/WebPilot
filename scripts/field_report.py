@@ -921,18 +921,23 @@ def assemble(base: Path = REPORTS) -> Data:
     }
 
 
-def render(data: Data) -> str:
-    shell = (ASSETS / "index.html").read_text(encoding="utf-8")
-    scripts = "\n".join((ASSETS / f"{name}.js").read_text(encoding="utf-8") for name in MODULES)
+def embedded_evidence(data: Data) -> str:
+    """Serialize evidence for an inert script element, including untrusted page text."""
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     for char in "<>&\u2028\u2029":
         payload = payload.replace(char, f"\\u{ord(char):04x}")
+    return payload
+
+
+def render(data: Data) -> str:
+    shell = (ASSETS / "index.html").read_text(encoding="utf-8")
+    scripts = "\n".join((ASSETS / f"{name}.js").read_text(encoding="utf-8") for name in MODULES)
     return (
         shell.replace("<!--MARK-->", (ROOT / "src/webpilot/web/static/mark.svg").read_text())
         .replace("/*STYLE*/", (ASSETS / "style.css").read_text(encoding="utf-8"))
         .replace("/*SCRIPT_HASH*/", script_hash(scripts.encode()))
         .replace("/*APP*/", scripts)
-        .replace("<!--PAYLOAD-->", payload)
+        .replace("<!--PAYLOAD-->", embedded_evidence(data))
     )
 
 

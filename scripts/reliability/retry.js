@@ -78,7 +78,7 @@ function retryView(q) {
     tools+`<div class="goal"><b>原问题</b><strong>${h(row.goal)}</strong></div>
     <div class="compare">${retryArm(row,left,"baseline")}${retryArm(row,right,"guarded")}</div>
     <div class="retry-evidence">
-      <figure class="witness"><div><img alt="第 ${row.step} 步页面" src="data:image/jpeg;base64,${data.images[row.screen]}"></div>
+      <figure class="witness"><div><img alt="第 ${row.step} 步页面" src="${frameURL(data.images[row.screen])}"></div>
         <figcaption>${caption} · 点击放大核对</figcaption></figure>
       <div><h3>参考值　${h(row.expected)}</h3>
         <p>依据原题的规则评分。有些题只允许返回时间，多写说明也可能未通过。没有向模型额外提供参考答案。</p>

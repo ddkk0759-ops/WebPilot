@@ -12,7 +12,7 @@ function picture(row) {
   const {index,key,box,width,height} = row.picture;
   const line = box ? `<span class="target-box" aria-hidden="true" style="left:${100*box.x/width}%;top:${100*box.y/height}%;width:${100*box.width/width}%;height:${100*box.height/height}%"></span>` : "";
   return `<figure class="witness">
-      <div><img alt="第 ${index} 步操作前的图书检索页面" src="data:image/jpeg;base64,${data.images[key]}">${line}</div>
+      <div><img alt="第 ${index} 步操作前的图书检索页面" src="${frameURL(data.images[key])}">${line}</div>
       <figcaption>第 ${index} 步执行前 · ${box ? "蓝框为独立检查记录的位置" : "首屏，检查器未找到指定入口"}</figcaption>
     </figure>`;
 }

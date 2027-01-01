@@ -69,7 +69,7 @@ function lookupView(q) {
     `<div class="goal"><b>原问题</b><strong>${h(row.goal)}</strong></div>
       <div class="compare">${lookupArm(row,left,prefix,"baseline")}${lookupArm(row,right,prefix,"guarded")}</div>
       <div class="retry-evidence">
-        <figure class="witness"><div><img alt="${h(row.name)}的资料页" src="data:image/jpeg;base64,${data.images[row.screen]}"></div>
+        <figure class="witness"><div><img alt="${h(row.name)}的资料页" src="${frameURL(data.images[row.screen])}"></div>
           <figcaption>${lookupLayouts[row.layout]} · 相同首屏，点击放大核对</figcaption></figure>
         <div><h3>${h(row.field)}　${h(row.expected)}</h3>
           <p>核验时还会读一次当前页面。标题、字段、可见值和回答都要对上。多写解释或漏掉空格也可能被拒绝。</p>

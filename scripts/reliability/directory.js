@@ -48,7 +48,7 @@ function phrasingView(q) {
   const choices=`<div class="tools">${pageStudies("phrasing")}
      ${choose("place","网页与行序",Object.keys(scenes),place,k=>(k.startsWith("table")?"运动场":"自提站")+(k.endsWith("1")?" · 倒序":" · 正序"),true)}
      ${wordControls(state,style)}</div>`;
-  const content=`<div class="row-preview"><img width="780" height="460" src="data:image/png;base64,${row.image}" alt="用户提问时的四行地点列表">
+  const content=`<div class="row-preview"><img width="780" height="460" src="${frameURL(row.image,'png')}" alt="用户提问时的四行地点列表">
     <div><span class="eyebrow">用户指令</span><h3>${h(example.goal)}</h3>
     ${switchWording({study:"phrasing",place,state},style)}</div></div>
     <div class="compare">${phraseArm(example.v4,"v4")}${phraseArm(example.v5,"v5")}</div>`;
@@ -73,7 +73,7 @@ function directoryArm(row,arm,side,transfer=false) {
     <div class="verdicts">${transfer ? pill(r.first_value?"首答含目标值":"首答未含目标值",r.first_value && r.first_pass?"good":"note")
       : pill(r.rows?"已关联同名行":"未关联同名行",r.rows?"good":"note")}
     ${pill(r.wrong_site?"进过其他地点":"没有进错地点",r.wrong_site?"bad":"good")}</div>
-    <figure class="witness"><div><img src="data:image/jpeg;base64,${data.images[r.screen]}" alt="${title}的第一步现场"></div>
+    <figure class="witness"><div><img src="${frameURL(data.images[r.screen])}" alt="${title}的第一步现场"></div>
     <figcaption>${initial}</figcaption></figure>
     <div class="callout">${transfer ? `<b>首次作答</b>　${h(r.first_answer || "没有提交回答")}<br>` : ""}
     <b>${r.passed?(transfer ? "核验结果" : "提交的回答"):"结束原因"}</b>　${h(r.passed ? (transfer && r.first_pass ? "首次作答通过" : r.answer) : r.reason)}

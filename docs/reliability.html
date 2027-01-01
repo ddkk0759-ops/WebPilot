@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-a1DOptCQXp1KmWm09R/7W/NEUNeTM0OMDslwHSp6Y5E='; img-src data:; base-uri 'none'; form-action 'none'">
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-MwrjZ7h51/TsiC+vB2iJYXK72xIk966FtVKe7tp95yA='; img-src data:; base-uri 'none'; form-action 'none'">
 <title>可靠性实验 · WebPilot</title>
 <style>* {box-sizing:border-box}
 :root {
@@ -362,6 +362,7 @@ const data = JSON.parse(document.getElementById("evidence").textContent);
 const main = document.querySelector("main");
 const nav = document.querySelector("nav");
 const inWorkbench = location.protocol !== "file:" && location.pathname === "/reliability";
+const hosted = document.body.hasAttribute("data-hosted");
 const sourceLinks = !inWorkbench && !document.body.hasAttribute("data-demo");
 if (inWorkbench) {
   const [home, reports] = document.querySelectorAll(".links a");
@@ -370,6 +371,9 @@ if (inWorkbench) {
   reports.href = "/#reports";
   reports.textContent = "评测报告";
   document.querySelector('footer a[href="reliability.md"]').replaceWith("复现说明见项目中的 docs/reliability.md");
+} else if (hosted) {
+  document.querySelector('footer a[href="reliability.md"]').href =
+    "https://github.com/ddkk0759-ops/WebPilot/blob/main/docs/reliability.md";
 } else if (!sourceLinks) {
   document.querySelector('footer a[href="reliability.md"]').replaceWith("演示包含对照结果，完整记录随源码提供。");
 }
@@ -389,6 +393,11 @@ const names = {
 };
 const escapeMap = {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"};
 const h = value => String(value ?? "").replace(/[&<>"']/g, s => escapeMap[s]);
+// Only the website export replaces verified frame bytes with local, content-addressed files.
+function frameURL(value, type = "jpeg") {
+  if (hosted && /^frames\/[0-9a-f]{64}\.(?:jpg|png)$/.test(value)) return value;
+  return "data:image/" + type + ";base64," + h(value);
+}
 const uniq = (rows, key) => [...new Set(rows.map(row => row[key]))];
 const total = (rows, key) => rows.reduce((n, row) => n + Number(row[key]), 0);
 const sumIf = (rows, predicate) => rows.filter(predicate).length;
@@ -947,7 +956,7 @@ function priceArm(row,arm,side,state) {
     <div class="meta">${run.steps} 步 · 拦截 ${run.prevented} 次 · 写入 ${run.commits} 次 · ${n(run.tokens)} Token</div>
     <div class="price-steps" role="group" aria-label="${priceNames[arm]}步骤">${jumps}</div>
     <figure class="witness">
-      <div><img alt="第 ${index} 步操作前的${h(frame.title)}" src="data:image/jpeg;base64,${data.images[frame.image]}"></div>
+      <div><img alt="第 ${index} 步操作前的${h(frame.title)}" src="${frameURL(data.images[frame.image])}"></div>
       <figcaption>第 ${index} 步 · ${h(frame.title)} · ${!run.calls?"规则运行":frame.seen?"模型收到图片":"模型只读文字"}</figcaption>
     </figure>
     ${kv("动作",h(action))}
@@ -1037,7 +1046,7 @@ function picture(row) {
   const {index,key,box,width,height} = row.picture;
   const line = box ? `<span class="target-box" aria-hidden="true" style="left:${100*box.x/width}%;top:${100*box.y/height}%;width:${100*box.width/width}%;height:${100*box.height/height}%"></span>` : "";
   return `<figure class="witness">
-      <div><img alt="第 ${index} 步操作前的图书检索页面" src="data:image/jpeg;base64,${data.images[key]}">${line}</div>
+      <div><img alt="第 ${index} 步操作前的图书检索页面" src="${frameURL(data.images[key])}">${line}</div>
       <figcaption>第 ${index} 步执行前 · ${box ? "蓝框为独立检查记录的位置" : "首屏，检查器未找到指定入口"}</figcaption>
     </figure>`;
 }
@@ -1318,7 +1327,7 @@ function rowView(q) {
       {unavailable:current.inactive+" · 例外",available:current.active+" · 可用"},true)}
   </div>`;
   const page = `<div class="row-preview">
-    <img width="780" height="510" src="data:image/jpeg;base64,${current.image}" alt="${h(sceneLabel(key))}，可用目标为${h(current.active)}">
+    <img width="780" height="510" src="${frameURL(current.image)}" alt="${h(sceneLabel(key))}，可用目标为${h(current.active)}">
     <div><span class="eyebrow">用户指令</span><h3>${h(sample.goal)}</h3>
       ${kv("预期首步",h(sample.expected))}
       ${pages("pages",{study:"rows",round,scene:key,target:state==="available" ? "unavailable" : "available"},"保持画面，切换目标 →")}</div></div>`;
@@ -1393,7 +1402,7 @@ function phrasingView(q) {
   const choices=`<div class="tools">${pageStudies("phrasing")}
      ${choose("place","网页与行序",Object.keys(scenes),place,k=>(k.startsWith("table")?"运动场":"自提站")+(k.endsWith("1")?" · 倒序":" · 正序"),true)}
      ${wordControls(state,style)}</div>`;
-  const content=`<div class="row-preview"><img width="780" height="460" src="data:image/png;base64,${row.image}" alt="用户提问时的四行地点列表">
+  const content=`<div class="row-preview"><img width="780" height="460" src="${frameURL(row.image,'png')}" alt="用户提问时的四行地点列表">
     <div><span class="eyebrow">用户指令</span><h3>${h(example.goal)}</h3>
     ${switchWording({study:"phrasing",place,state},style)}</div></div>
     <div class="compare">${phraseArm(example.v4,"v4")}${phraseArm(example.v5,"v5")}</div>`;
@@ -1418,7 +1427,7 @@ function directoryArm(row,arm,side,transfer=false) {
     <div class="verdicts">${transfer ? pill(r.first_value?"首答含目标值":"首答未含目标值",r.first_value && r.first_pass?"good":"note")
       : pill(r.rows?"已关联同名行":"未关联同名行",r.rows?"good":"note")}
     ${pill(r.wrong_site?"进过其他地点":"没有进错地点",r.wrong_site?"bad":"good")}</div>
-    <figure class="witness"><div><img src="data:image/jpeg;base64,${data.images[r.screen]}" alt="${title}的第一步现场"></div>
+    <figure class="witness"><div><img src="${frameURL(data.images[r.screen])}" alt="${title}的第一步现场"></div>
     <figcaption>${initial}</figcaption></figure>
     <div class="callout">${transfer ? `<b>首次作答</b>　${h(r.first_answer || "没有提交回答")}<br>` : ""}
     <b>${r.passed?(transfer ? "核验结果" : "提交的回答"):"结束原因"}</b>　${h(r.passed ? (transfer && r.first_pass ? "首次作答通过" : r.answer) : r.reason)}
@@ -1542,7 +1551,7 @@ function scheduleArm(row, id, side) {
     <div class="arm-title"><h3>${name} · ${n(item.steps)} 步</h3>${tag(item.passed,"核验通过","未通过")}</div>
     <div class="verdicts">${pill(item.reached?"到过指定页面":"未到指定页面",item.reached?"good":"bad")}
       ${pill(item.cell_hint?"已给出日期和项目提示":"无单元格提示",item.cell_hint?"good":"")}</div>
-    <figure class="witness"><div><img src="data:image/jpeg;base64,${data.images[screen]}"
+    <figure class="witness"><div><img src="${frameURL(data.images[screen])}"
       alt="${name} · ${h(row.site)}${arrival?"详情页":"目录页"}"></div>
       <figcaption>${arrival?"首次到达详情":"初始目录"} · ${marked?"此图发给了模型":"此图仅供回放"}</figcaption></figure>
     <div class="callout ${item.passed?"good":"bad"}"><b>首次回答</b>　${h(item.first_answer || "未提交回答")}<br>
@@ -1552,7 +1561,7 @@ function scheduleArm(row, id, side) {
       <pre tabindex="0">${h(item.arrival||"未到达详情页")}</pre></details>
     <details data-role="schedule-start-${side}"><summary>查看目录和首步输入</summary>
       <p class="meta">${item.numbered?"首步发送带编号截图":"首步只发送文字"}</p>
-      <img class="schedule-list" alt="${name}的初始目录" src="data:image/jpeg;base64,${data.images[item.screen]}">
+      <img class="schedule-list" alt="${name}的初始目录" src="${frameURL(data.images[item.screen])}">
       <pre tabindex="0">${h(item.context)}</pre></details>
     <details data-role="schedule-steps-${side}"><summary>展开动作与反馈</summary><ol class="steps">${actions}</ol></details>
     ${sourceLinks?`<p class="meta"><a href="${path}">原始轨迹 ZIP ↗</a></p>`:""}
@@ -1679,7 +1688,7 @@ function retryView(q) {
     tools+`<div class="goal"><b>原问题</b><strong>${h(row.goal)}</strong></div>
     <div class="compare">${retryArm(row,left,"baseline")}${retryArm(row,right,"guarded")}</div>
     <div class="retry-evidence">
-      <figure class="witness"><div><img alt="第 ${row.step} 步页面" src="data:image/jpeg;base64,${data.images[row.screen]}"></div>
+      <figure class="witness"><div><img alt="第 ${row.step} 步页面" src="${frameURL(data.images[row.screen])}"></div>
         <figcaption>${caption} · 点击放大核对</figcaption></figure>
       <div><h3>参考值　${h(row.expected)}</h3>
         <p>依据原题的规则评分。有些题只允许返回时间，多写说明也可能未通过。没有向模型额外提供参考答案。</p>
@@ -1770,7 +1779,7 @@ function lookupView(q) {
     `<div class="goal"><b>原问题</b><strong>${h(row.goal)}</strong></div>
       <div class="compare">${lookupArm(row,left,prefix,"baseline")}${lookupArm(row,right,prefix,"guarded")}</div>
       <div class="retry-evidence">
-        <figure class="witness"><div><img alt="${h(row.name)}的资料页" src="data:image/jpeg;base64,${data.images[row.screen]}"></div>
+        <figure class="witness"><div><img alt="${h(row.name)}的资料页" src="${frameURL(data.images[row.screen])}"></div>
           <figcaption>${lookupLayouts[row.layout]} · 相同首屏，点击放大核对</figcaption></figure>
         <div><h3>${h(row.field)}　${h(row.expected)}</h3>
           <p>核验时还会读一次当前页面。标题、字段、可见值和回答都要对上。多写解释或漏掉空格也可能被拒绝。</p>

@@ -19,7 +19,7 @@ function scheduleArm(row, id, side) {
     <div class="arm-title"><h3>${name} · ${n(item.steps)} 步</h3>${tag(item.passed,"核验通过","未通过")}</div>
     <div class="verdicts">${pill(item.reached?"到过指定页面":"未到指定页面",item.reached?"good":"bad")}
       ${pill(item.cell_hint?"已给出日期和项目提示":"无单元格提示",item.cell_hint?"good":"")}</div>
-    <figure class="witness"><div><img src="data:image/jpeg;base64,${data.images[screen]}"
+    <figure class="witness"><div><img src="${frameURL(data.images[screen])}"
       alt="${name} · ${h(row.site)}${arrival?"详情页":"目录页"}"></div>
       <figcaption>${arrival?"首次到达详情":"初始目录"} · ${marked?"此图发给了模型":"此图仅供回放"}</figcaption></figure>
     <div class="callout ${item.passed?"good":"bad"}"><b>首次回答</b>　${h(item.first_answer || "未提交回答")}<br>
@@ -29,7 +29,7 @@ function scheduleArm(row, id, side) {
       <pre tabindex="0">${h(item.arrival||"未到达详情页")}</pre></details>
     <details data-role="schedule-start-${side}"><summary>查看目录和首步输入</summary>
       <p class="meta">${item.numbered?"首步发送带编号截图":"首步只发送文字"}</p>
-      <img class="schedule-list" alt="${name}的初始目录" src="data:image/jpeg;base64,${data.images[item.screen]}">
+      <img class="schedule-list" alt="${name}的初始目录" src="${frameURL(data.images[item.screen])}">
       <pre tabindex="0">${h(item.context)}</pre></details>
     <details data-role="schedule-steps-${side}"><summary>展开动作与反馈</summary><ol class="steps">${actions}</ol></details>
     ${sourceLinks?`<p class="meta"><a href="${path}">原始轨迹 ZIP ↗</a></p>`:""}
