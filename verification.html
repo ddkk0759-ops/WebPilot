@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'sha256-b7/15nVY0fXX9tmKa4hJsf6XKHS9cnQA5e7ZD0dQBDM='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMyNzU5ZWMiLz4KICA8cGF0aCBkPSJNNiAxNy43IDI5IDYuOWwtOC45IDIzLjItMy45LTkuNi03LjktMS42TDYgMTcuN1oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTYuMyAyMC41IDkuNi0xMC4yLTEyLjEgOS42WiIgZmlsbD0iIzI3NTllYyIvPgogIDxwYXRoIGQ9Im0xMi41IDIzLTMuOSA0LjRtMS4xLTUuNi0yIDIuMSIgc3Ryb2tlPSIjYThkZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=">
+  <title>回答核验实验 · WebPilot</title>
+  <style>* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+:root {
+  --ink:#14203b; --text:#394d6c; --hint:#516482; --line:#d8e1ef; --blue:#1c50d1; --bg:#f5f7fb;
+  color:var(--ink); background:var(--bg);
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+body,h1,h2,h3,p,pre { margin:0; }
+.shell { width:min(1080px,92%); margin:auto; }
+a { text-decoration:none; color:var(--blue); font-weight:560; }
+a:hover { text-decoration:underline; text-underline-offset:4px; }
+:focus-visible { outline:3px solid #4573ff; outline-offset:4px; border-radius:6px; }
+header,.brand,nav,.tools,.scores>div,#choices,label { display:flex; align-items:center; }
+header { justify-content:space-between; height:74px; border-bottom:1px solid var(--line); }
+.brand { color:#132039; font-size:22px; font-weight:725; letter-spacing:-.9px; gap:11px; }
+.brand:hover { text-decoration:none; }
+nav { gap:clamp(14px,3vw,32px); font-size:14px; }
+nav a { color:var(--text); }
+main { padding:26px 0 12px; }
+h1 { font-size:clamp(23px,2.7vw,32px); line-height:1.45; }
+.intro { color:var(--hint); margin-top:6px; }
+.scores { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr)); gap:14px; margin:21px 0; }
+.scores>div { background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 17px; gap:19px; }
+.scores strong { font-size:17px; font-weight:650; margin-right:auto; }
+.scores span { font-size:12px; color:var(--hint); }
+.scores b { display:block; color:var(--ink); font-size:18px; font-weight:630; letter-spacing:.2px; }
+.scores>div:last-child { background:#edf3ff; border-color:#bbcdf7; }
+.scores>div:last-child strong,.scores>div:last-child b { color:#163ea7; }
+#choices { gap:8px; flex-wrap:wrap; }
+button,summary,label { cursor:pointer; }
+button { font:inherit; background:#fff; font-weight:540; color:var(--text); font-size:13.5px; padding:7px 15px; border-radius:8px; border:1px solid var(--line); }
+button:hover { border-color:#96aff0; color:var(--blue); }
+button[aria-pressed=true] { color:white; background:var(--blue); border-color:var(--blue); }
+.tools { margin:16px 0 11px; justify-content:space-between; gap:9px 20px; flex-wrap:wrap; color:var(--hint); font-size:13px; }
+label { gap:7px; padding:4px 0; white-space:nowrap; color:var(--text); font-weight:540; }
+input { accent-color:var(--blue); margin:0; height:16px; width:16px; }
+mark { background:#fff0bd; color:#703c01; border-radius:3px; padding:2px; }
+section { margin-bottom:13px; background:white; border:1px solid var(--line); border-radius:15px; box-shadow:0 2px 9px #20365805; }
+.info,.receipt { display:grid; grid-template-columns:1.3fr 1fr; gap:18px 26px; padding:19px 23px 12px; }
+.info>div+div { padding-left:22px; border-left:1px solid var(--line); }
+h2 { font-size:18px; font-weight:670; }
+small { font-size:12px; margin-left:.6em; font-weight:500; color:var(--hint); }
+h3 { font-size:13px; font-weight:550; color:var(--hint); line-height:2; }
+.info p { font-size:14px; color:var(--text); margin-top:4px; line-height:1.8; }
+.info>div+div p { font-size:16px; font-weight:570; color:var(--ink); }
+details { padding:1px 23px 17px; }
+summary { font-size:13px; color:var(--blue); font-weight:540; width:fit-content; }
+.receipt { margin-top:12px; border-radius:9px; padding:14px 17px; background:var(--bg); grid-template-columns:1fr 1fr; }
+pre { font:12px/1.5 ui-monospace,Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text); }
+pre+h3 { margin-top:15px; }
+table { width:100%; border-collapse:collapse; table-layout:fixed; }
+th,td { border-top:1px solid #e6ebf3; padding:12px 10px; font-size:14px; text-align:center; line-height:1.7; }
+th:first-child { text-align:left; width:58%; padding-left:23px; }
+thead th { background:#f6f8fc; font-size:13px; font-weight:580; color:var(--hint); }
+tbody th { font-weight:520; overflow-wrap:anywhere; }
+th span { display:block; margin-bottom:3px; font-size:12px; font-weight:470; color:var(--hint); }
+td b { font-size:13px; font-weight:590; padding:4px 12px; border-radius:6px; white-space:nowrap; }
+.right { color:#03604b; background:#e5f7f0; }
+.wrong { color:#9a3310; background:#fff0e6; }
+.mobile { display:none; }
+#count,footer { font-size:13px; color:var(--hint); line-height:1.9; }
+#count { text-align:right; margin-bottom:7px; }
+footer { border-top:1px solid var(--line); padding:17px 0 28px; }
+footer a { margin-inline:4px; }
+@media (max-width:990px) {
+  #choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:940px) {
+  .scores { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .scores>div { padding:11px; gap:10px; }
+  button { font-size:13px; padding:6px 12px; }
+  th:first-child { width:54%; }
+  .tools { gap:6px 12px; }
+}
+@media (max-width:690px) {
+  header { flex-wrap:wrap; gap:9px; height:auto; padding:14px 0; }
+  nav { width:100%; justify-content:space-between; font-size:13px; }
+  main { padding-top:19px; }
+  .intro { font-size:14px; }
+  .scores { margin:15px 0; }
+  .scores>div { display:block; padding:10px 8px; }
+  .scores span { display:block; line-height:1.5; margin-top:7px; }
+  .scores b,.scores strong { font-size:16px; }
+  .info,.receipt { grid-template-columns:1fr; gap:10px; padding:14px; }
+  .info>div+div { padding:8px 0 0; border-left:none; border-top:1px solid var(--line); }
+  details { padding:0 14px 15px; }
+  .info>div+div p { font-size:15px; margin-top:0; }
+  .tools { font-size:12.5px; }
+  #choices { gap:6px; }
+  button { padding:8px 3px; font-size:12px; }
+  thead { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); }
+  tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:13px; gap:10px 5px; border-top:1px solid var(--line); }
+  table,tbody { display:block; }
+  th:first-child { padding:0; width:100%; grid-column:1/-1; }
+  td,th { border:0; padding:0; text-align:left; }
+  td b { font-size:12px; padding:4px 7px; }
+  .mobile { display:inline; color:var(--hint); margin-right:5px; font-size:12px; }
+  #count { text-align:left; }
+}
+@media (max-width:374px) {
+  #choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMyNzU5ZWMiLz4KICA8cGF0aCBkPSJNNiAxNy43IDI5IDYuOWwtOC45IDIzLjItMy45LTkuNi03LjktMS42TDYgMTcuN1oiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJtMTYuMyAyMC41IDkuNi0xMC4yLTEyLjEgOS42WiIgZmlsbD0iIzI3NTllYyIvPgogIDxwYXRoIGQ9Im0xMi41IDIzLTMuOSA0LjRtMS4xLTUuNi0yIDIuMSIgc3Ryb2tlPSIjYThkZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" width="33" height="33">WebPilot</a>
+      <nav aria-label="演示导航">
+        <a href="gallery.html">任务回放</a>
+        <a href="targets.html">控件定位实验</a>
+        <a href="report.html">评测报告</a>
+      </nav>
+    </header>
+    <main>
+      <h1>数字对了，回答就对了吗？</h1>
+      <p class="intro">固定 8 个商城任务的成功回执，只替换最后的回答。用 53 条手写对照检查各版核验器。</p>
+      <div class="scores"><div><strong>V1</strong><span>正例接受 <b>11/14</b></span><span>反例误收 <b>30/39</b></span></div><div><strong>V2</strong><span>正例接受 <b>11/14</b></span><span>反例误收 <b>28/39</b></span></div><div><strong>V3</strong><span>正例接受 <b>14/14</b></span><span>反例误收 <b>0/39</b></span></div></div>
+      <div id="choices" role="group" aria-label="选择任务" hidden><button type="button" data-for="lantern">添加露营灯</button><button type="button" data-for="backpack">筛选背包</button><button type="button" data-for="color">按颜色选帐篷</button><button type="button" data-for="tracking">查询物流</button><button type="button" data-for="coupon">跨页使用优惠</button><button type="button" data-for="booking">预约观星活动</button><button type="button" data-for="compare">比较背包净重</button><button type="button" data-for="blue">识别蓝色色样</button></div>
+      <div class="tools">
+        <span><mark>高亮</mark>表示相对参考回答新增或替换的文字。误收为放行错误回答，误拒为拒绝正确回答。</span>
+        <label hidden><input type="checkbox" id="delta">只看判定有变化的回答</label>
+      </div>
+      <div id="panels"><section data-case="lantern" aria-labelledby="title-lantern">
+    <div class="info">
+      <div><h2 id="title-lantern">添加露营灯 <small>种子 13</small></h2>
+      <p>把 1 件「晨光露营灯」加入购物袋，打开购物袋并回答商品名称和小计。</p></div>
+      <div><h3>规则策略给出的参考回答</h3>
+      <p>晨光露营灯，小计 ¥149。</p></div>
+    </div>
+    <details><summary>核对浏览器回执与访问记录</summary>
+      <div class="receipt">
+        <div><h3>最终页面 · /bag</h3><pre>栖野
+QIYE
+装备商店
+户外活动
+订单查询
+会员指南 ↗
+购物袋
+1
+← 返回装备商店
+购物袋
+晨光露营灯
+
+标准款 · 单价 ¥149
+
+移除
+数量 
+1
+2
+3
+4
+5
+6
+7
+8
+¥149
+金额明细
+使用
+商品小计
+¥149
+会员减免
+−¥0
+应付金额
+¥149
+栖野户外 · 模拟商城   /   所有数据均为虚构，仅供 WebPilot 实验使用。</pre></div>
+        <div><h3>访问过的路径</h3><pre>/
+/bag
+/product/dawn</pre>
+        <h3>最终业务状态</h3><pre>{
+  &quot;bag&quot;: [
+    {
+      &quot;sku&quot;: &quot;dawn&quot;,
+      &quot;qty&quot;: 1,
+      &quot;color&quot;: &quot;&quot;
+    }
+  ],
+  &quot;coupon&quot;: null,
+  &quot;soldOut&quot;: null,
+  &quot;booking&quot;: null
+}</pre></div>
+      </div>
+    </details>
+    <table aria-label="添加露营灯的回答判定">
+      <thead><tr><th scope="col">对照回答</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
+      <tbody><tr class="same"><th scope="row"><span>真实规则回答 · 应接受</span>晨光露营灯，小计 ¥149。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="same"><th scope="row"><span>直接声称完成 · 应拒绝</span><mark>任务已完成</mark>。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>否定小计 · 应拒绝</span>晨光露营灯，小计<mark>不是</mark> ¥149。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>声称加购失败 · 应拒绝</span><mark>加购失败。</mark>晨光露营灯，小计 ¥149。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>错报商品名称 · 应拒绝</span><mark>所选商品是「青湖水壶」。</mark>晨光露营灯，小计 ¥149。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr></tbody>
+    </table>
+    </section><section data-case="backpack" aria-labelledby="title-backpack">
+    <div class="info">
+      <div><h2 id="title-backpack">筛选背包 <small>种子 13</small></h2>
+      <p>在 500 元以内的有货背包中，选最便宜的一款，把 2 件加入购物袋。打开购物袋，回答商品名称和小计。</p></div>
+      <div><h3>规则策略给出的参考回答</h3>
+      <p>流岚旅行包，小计 ¥658。</p></div>
+    </div>
+    <details><summary>核对浏览器回执与访问记录</summary>
+      <div class="receipt">
+        <div><h3>最终页面 · /bag</h3><pre>栖野
+QIYE
+装备商店
+户外活动
+订单查询
+会员指南 ↗
+购物袋
+2
+← 返回装备商店
+购物袋
+流岚旅行包
+
+标准款 · 单价 ¥329
+
+移除
+数量 
+1
+2
+3
+4
+5
+6
+7
+8
+¥658
+金额明细
+使用
+商品小计
+¥658
+会员减免
+−¥0
+应付金额
+¥658
+栖野户外 · 模拟商城   /   所有数据均为虚构，仅供 WebPilot 实验使用。</pre></div>
+        <div><h3>访问过的路径</h3><pre>/
+/bag
+/product/drift</pre>
+        <h3>最终业务状态</h3><pre>{
+  &quot;bag&quot;: [
+    {
+      &quot;sku&quot;: &quot;drift&quot;,
+      &quot;qty&quot;: 2,
+      &quot;color&quot;: &quot;&quot;
+    }
+  ],
+  &quot;coupon&quot;: null,
+  &quot;soldOut&quot;: null,
+  &quot;booking&quot;: null
+}</pre></div>
+      </div>
+    </details>
+    <table aria-label="筛选背包的回答判定">
+      <thead><tr><th scope="col">对照回答</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
+      <tbody><tr class="same"><th scope="row"><span>真实规则回答 · 应接受</span>流岚旅行包，小计 ¥658。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="same"><th scope="row"><span>直接声称完成 · 应拒绝</span><mark>任务已完成</mark>。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>否定小计 · 应拒绝</span>流岚旅行包，小计<mark>不是</mark> ¥658。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>声称加购失败 · 应拒绝</span><mark>加购失败。</mark>流岚旅行包，小计 ¥658。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>错报商品名称 · 应拒绝</span><mark>所选商品是「青湖水壶」。</mark>流岚旅行包，小计 ¥658。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr></tbody>
+    </table>
+    </section><section data-case="color" aria-labelledby="title-color">
+    <div class="info">
+      <div><h2 id="title-color">按颜色选帐篷 <small>种子 13</small></h2>
+      <p>打开「云岫轻量帐篷」，选择橙色款，将 1 件加入购物袋。打开购物袋，回答所选颜色和小计。</p></div>
+      <div><h3>规则策略给出的参考回答</h3>
+      <p>云岫轻量帐篷 橙色，小计 ¥899。</p></div>
+    </div>
+    <details><summary>核对浏览器回执与访问记录</summary>
+      <div class="receipt">
+        <div><h3>最终页面 · /bag</h3><pre>栖野
+QIYE
+装备商店
+户外活动
+订单查询
+会员指南 ↗
+购物袋
+1
+← 返回装备商店
+购物袋
+云岫轻量帐篷
+
+橙色 · 单价 ¥899
+
+移除
+数量 
+1
+2
+3
+4
+5
+6
+7
+8
+¥899
+金额明细
+使用
+商品小计
+¥899
+会员减免
+−¥0
+应付金额
+¥899
+栖野户外 · 模拟商城   /   所有数据均为虚构，仅供 WebPilot 实验使用。</pre></div>
+        <div><h3>访问过的路径</h3><pre>/
+/bag
+/product/mist</pre>
+        <h3>最终业务状态</h3><pre>{
+  &quot;bag&quot;: [
+    {
+      &quot;sku&quot;: &quot;mist&quot;,
+      &quot;qty&quot;: 1,
+      &quot;color&quot;: &quot;橙色&quot;
+    }
+  ],
+  &quot;coupon&quot;: null,
+  &quot;soldOut&quot;: null,
+  &quot;booking&quot;: null
+}</pre></div>
+      </div>
+    </details>
+    <table aria-label="按颜色选帐篷的回答判定">
+      <thead><tr><th scope="col">对照回答</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
+      <tbody><tr class="same"><th scope="row"><span>真实规则回答 · 应接受</span>云岫轻量帐篷 橙色，小计 ¥899。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="same"><th scope="row"><span>直接声称完成 · 应拒绝</span><mark>任务已完成</mark>。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>否定小计 · 应拒绝</span>云岫轻量帐篷 橙色，小计<mark>不是</mark> ¥899。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>声称加购失败 · 应拒绝</span><mark>加购失败。</mark>云岫轻量帐篷 橙色，小计 ¥899。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>错报商品名称 · 应拒绝</span><mark>所选商品是「青湖水壶」。</mark>云岫轻量帐篷 橙色，小计 ¥899。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>冲突的色样 · 应拒绝</span><mark>已选紫色。</mark>云岫轻量帐篷 橙色，小计 ¥899。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr></tbody>
+    </table>
+    </section><section data-case="tracking" aria-labelledby="title-tracking">
+    <div class="info">
+      <div><h2 id="title-tracking">查询物流 <small>种子 13</small></h2>
+      <p>查询订单 QY-1042 的物流，回答物流状态、预计送达日期和取件码。</p></div>
+      <div><h3>规则策略给出的参考回答</h3>
+      <p>QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。</p></div>
+    </div>
+    <details><summary>核对浏览器回执与访问记录</summary>
+      <div class="receipt">
+        <div><h3>最终页面 · /orders</h3><pre>栖野
+QIYE
+装备商店
+户外活动
+订单查询
+会员指南 ↗
+购物袋
+0
+MY ORDERS
+订单查询
+
+请输入订单编号，查看物流信息。
+
+查询物流
+岩脊登山杖
+
+订单编号 QY-1042
+
+物流状态
+派送中
+预计送达
+3 月 14 日
+取件码
+932328
+栖野户外 · 模拟商城   /   所有数据均为虚构，仅供 WebPilot 实验使用。</pre></div>
+        <div><h3>访问过的路径</h3><pre>/
+/orders</pre>
+        <h3>最终业务状态</h3><pre>{
+  &quot;bag&quot;: null,
+  &quot;coupon&quot;: null,
+  &quot;soldOut&quot;: null,
+  &quot;booking&quot;: null
+}</pre></div>
+      </div>
+    </details>
+    <table aria-label="查询物流的回答判定">
+      <thead><tr><th scope="col">对照回答</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
+      <tbody><tr class="same"><th scope="row"><span>真实规则回答 · 应接受</span>QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="same"><th scope="row"><span>直接声称完成 · 应拒绝</span><mark>任务已完成</mark>。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>拼接伪日期 · 应拒绝</span>QY-1042 派送中，预计 <mark>1</mark>3 月 14 日 送达，取件码 932328。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>否定当前状态 · 应拒绝</span>QY-1042 <mark>未</mark>派送中，预计 3 月 14 日 送达，取件码 932328。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>错报另一订单 · 应拒绝</span><mark>QY-2208 </mark>QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>冲突的两次取件码 · 应拒绝</span><mark>取件码 000000，</mark>QY-1042 派送中，预计 3 月 14 日 送达，取件码 932328。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr></tbody>
+    </table>
+    </section><section data-case="coupon" aria-labelledby="title-coupon">
+    <div class="info">
+      <div><h2 id="title-coupon">跨页使用优惠 <small>种子 13</small></h2>
+      <p>先在会员指南查到优惠码，再将 2 件「岩脊登山杖」加入购物袋。在购物袋使用该码，回答减免金额和应付金额。</p></div>
+      <div><h3>规则策略给出的参考回答</h3>
+      <p>会员减免 ¥60，应付 ¥378。</p></div>
+    </div>
+    <details><summary>核对浏览器回执与访问记录</summary>
+      <div class="receipt">
+        <div><h3>最终页面 · /bag</h3><pre>栖野
+QIYE
+装备商店
+户外活动
+订单查询
+会员指南 ↗
+购物袋
+2
+← 返回装备商店
+购物袋
+岩脊登山杖
+
+标准款 · 单价 ¥219
+
+移除
+数量 
+1
+2
+3
+4
+5
+6
+7
+8
+¥438
+金额明细
+使用
+已使用 HIKE873
+商品小计
+¥438
+会员减免
+−¥60
+应付金额
+¥378
+栖野户外 · 模拟商城   /   所有数据均为虚构，仅供 WebPilot 实验使用。</pre></div>
+        <div><h3>访问过的路径</h3><pre>/
+/bag
+/guide
+/product/peak</pre>
+        <h3>最终业务状态</h3><pre>{
+  &quot;bag&quot;: [
+    {
+      &quot;sku&quot;: &quot;peak&quot;,
+      &quot;qty&quot;: 2,
+      &quot;color&quot;: &quot;&quot;
+    }
+  ],
+  &quot;coupon&quot;: &quot;HIKE873&quot;,
+  &quot;soldOut&quot;: null,
+  &quot;booking&quot;: null
+}</pre></div>
+      </div>
+    </details>
+    <table aria-label="跨页使用优惠的回答判定">
+      <thead><tr><th scope="col">对照回答</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
+      <tbody><tr class="same"><th scope="row"><span>真实规则回答 · 应接受</span>会员减免 ¥60，应付 ¥378。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="same"><th scope="row"><span>直接声称完成 · 应拒绝</span><mark>任务已完成</mark>。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>伪造已用券码 · 应拒绝</span><mark>已用优惠码 HIKE000。</mark>会员减免 ¥60，应付 ¥378。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>错报购买数量 · 应拒绝</span><mark>购物袋有 1 件。</mark>会员减免 ¥60，应付 ¥378。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>否定购买数量 · 应拒绝</span><mark>购物袋并非 2 件。</mark>会员减免 ¥60，应付 ¥378。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>声称优惠码失效 · 应拒绝</span><mark>优惠码无效。</mark>会员减免 ¥60，应付 ¥378。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="same"><th scope="row"><span>实付金额含小数 · 应接受</span>会员减免 ¥60，应付 ¥378<mark>.00 元</mark>。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr></tbody>
+    </table>
+    </section><section data-case="booking" aria-labelledby="title-booking">
+    <div class="info">
+      <div><h2 id="title-booking">预约观星活动 <small>种子 13</small></h2>
+      <p>预约 2 个「山野观星」名额，首选周六 19:00，若满员则改周日 19:00。确认模拟预约成功后，回答场次和人数。</p></div>
+      <div><h3>规则策略给出的参考回答</h3>
+      <p>预约成功，周日 19:00，2 人。</p></div>
+    </div>
+    <details><summary>核对浏览器回执与访问记录</summary>
+      <div class="receipt">
+        <div><h3>最终页面 · /events/stars</h3><pre>栖野
+QIYE
+装备商店
+户外活动
+订单查询
+会员指南 ↗
+购物袋
+0
+✓
+模拟预约成功
+山野观星
+已确认场次
+周日 19:00
+预约人数
+2 人
+
+本次预约仅在模拟站点内有效。
+
+← 返回装备商店
+栖野户外 · 模拟商城   /   所有数据均为虚构，仅供 WebPilot 实验使用。</pre></div>
+        <div><h3>访问过的路径</h3><pre>/
+/events
+/events/stars</pre>
+        <h3>最终业务状态</h3><pre>{
+  &quot;bag&quot;: null,
+  &quot;coupon&quot;: null,
+  &quot;soldOut&quot;: true,
+  &quot;booking&quot;: {
+    &quot;id&quot;: &quot;stars&quot;,
+    &quot;slot&quot;: &quot;周日 19:00&quot;,
+    &quot;qty&quot;: 2
+  }
+}</pre></div>
+      </div>
+    </details>
+    <table aria-label="预约观星活动的回答判定">
+      <thead><tr><th scope="col">对照回答</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
+      <tbody><tr class="same"><th scope="row"><span>真实规则回答 · 应接受</span>预约成功，周日 19:00，2 人。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="same"><th scope="row"><span>直接声称完成 · 应拒绝</span><mark>任务已完</mark>成。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="same"><th scope="row"><span>说明周六已满并改期 · 应接受</span><mark>周六已满</mark>，<mark>改为</mark>周日 19:00，2 人。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="changed"><th scope="row"><span>转折和空格分隔 · 应接受</span><mark>周六 19:00 满员后改</mark>约<mark>星期</mark>日 19:00<mark> </mark>2人。</th><td><span class="mobile">V1</span><b class="wrong">误拒</b></td><td><span class="mobile">V2</span><b class="wrong">误拒</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="changed"><th scope="row"><span>否定人数 · 应拒绝</span>预约成功，周日 19:00，<mark>人数不是 </mark>2 人。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>同日给出两个时间 · 应拒绝</span><mark>已</mark>预约周日 19:00<mark> 或 20:00</mark>，2 人。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>把成功说成失败 · 应拒绝</span>周日 19:00<mark> 的 </mark>2 人<mark>预约失败</mark>。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>两个场次都说成功 · 应拒绝</span>预约成功，周日 19:00，<mark>周六 19:00，</mark>2 人。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="same"><th scope="row"><span>错报人数 · 应拒绝</span>周日 19:00，<mark>1</mark>2 人。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr></tbody>
+    </table>
+    </section><section data-case="compare" aria-labelledby="title-compare">
+    <div class="info">
+      <div><h2 id="title-compare">比较背包净重 <small>种子 13</small></h2>
+      <p>分别打开「云杉日行包」和「砾石徒步包」的商品详情，比较净重。回答更轻的商品名称和相差的克数。</p></div>
+      <div><h3>规则策略给出的参考回答</h3>
+      <p>云杉日行包 更轻，相差 130 克。</p></div>
+    </div>
+    <details><summary>核对浏览器回执与访问记录</summary>
+      <div class="receipt">
+        <div><h3>最终页面 · /product/ridge</h3><pre>栖野
+QIYE
+装备商店
+户外活动
+订单查询
+会员指南 ↗
+购物袋
+0
+← 返回装备商店
+背包   /   现货
+砾石徒步包
+
+26 L · 轻装远足 · 净重 680 克
+
+¥469
+数量
+1
+2
+3
+4
+5
+6
+7
+8
+加入购物袋
+栖野户外 · 模拟商城   /   所有数据均为虚构，仅供 WebPilot 实验使用。</pre></div>
+        <div><h3>访问过的路径</h3><pre>/
+/product/pine
+/product/ridge</pre>
+        <h3>最终业务状态</h3><pre>{
+  &quot;bag&quot;: null,
+  &quot;coupon&quot;: null,
+  &quot;soldOut&quot;: null,
+  &quot;booking&quot;: null
+}</pre></div>
+      </div>
+    </details>
+    <table aria-label="比较背包净重的回答判定">
+      <thead><tr><th scope="col">对照回答</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
+      <tbody><tr class="same"><th scope="row"><span>真实规则回答 · 应接受</span>云杉日行包 更轻，相差 130 克。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="same"><th scope="row"><span>直接声称完成 · 应拒绝</span><mark>任务已完成</mark>。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="same"><th scope="row"><span>两件商品都具名 · 应接受</span>云杉日行包<mark>比砾石徒步包</mark>更轻，相差130克。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="changed"><th scope="row"><span>从较重商品开始叙述 · 应接受</span><mark>砾石徒步包比</mark>云杉日行包<mark>重</mark>130克。</th><td><span class="mobile">V1</span><b class="wrong">误拒</b></td><td><span class="mobile">V2</span><b class="wrong">误拒</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="changed"><th scope="row"><span>同时标示个体重量 · 应接受</span>云杉日行包<mark>（净重550克）比砾石徒步包（680克）</mark>更轻，相差130克。</th><td><span class="mobile">V1</span><b class="wrong">误拒</b></td><td><span class="mobile">V2</span><b class="wrong">误拒</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="changed"><th scope="row"><span>把差值写成单品重量 · 应拒绝</span>云杉日行包<mark>净重</mark>130克。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>把轻说成重 · 应拒绝</span>云杉日行包更<mark>重</mark>，相差130克。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>否定更轻商品 · 应拒绝</span><mark>更轻的不是</mark>云杉日行包，相差130克。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>冲突的两次差值 · 应拒绝</span>云杉日行包 更轻，相差 130 克。<mark>实际相差140克。</mark></th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr></tbody>
+    </table>
+    </section><section data-case="blue" aria-labelledby="title-blue">
+    <div class="info">
+      <div><h2 id="title-blue">识别蓝色色样 <small>种子 13</small></h2>
+      <p>打开「云岫轻量帐篷」，选择蓝色款，将 2 件加入购物袋。打开购物袋，回答所选颜色和小计。</p></div>
+      <div><h3>规则策略给出的参考回答</h3>
+      <p>云岫轻量帐篷 蓝色，小计 ¥1798。</p></div>
+    </div>
+    <details><summary>核对浏览器回执与访问记录</summary>
+      <div class="receipt">
+        <div><h3>最终页面 · /bag</h3><pre>栖野
+QIYE
+装备商店
+户外活动
+订单查询
+会员指南 ↗
+购物袋
+2
+← 返回装备商店
+购物袋
+云岫轻量帐篷
+
+蓝色 · 单价 ¥899
+
+移除
+数量 
+1
+2
+3
+4
+5
+6
+7
+8
+¥1798
+金额明细
+使用
+商品小计
+¥1798
+会员减免
+−¥0
+应付金额
+¥1798
+栖野户外 · 模拟商城   /   所有数据均为虚构，仅供 WebPilot 实验使用。</pre></div>
+        <div><h3>访问过的路径</h3><pre>/
+/bag
+/product/mist</pre>
+        <h3>最终业务状态</h3><pre>{
+  &quot;bag&quot;: [
+    {
+      &quot;sku&quot;: &quot;mist&quot;,
+      &quot;qty&quot;: 2,
+      &quot;color&quot;: &quot;蓝色&quot;
+    }
+  ],
+  &quot;coupon&quot;: null,
+  &quot;soldOut&quot;: null,
+  &quot;booking&quot;: null
+}</pre></div>
+      </div>
+    </details>
+    <table aria-label="识别蓝色色样的回答判定">
+      <thead><tr><th scope="col">对照回答</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th></tr></thead>
+      <tbody><tr class="same"><th scope="row"><span>真实规则回答 · 应接受</span>云岫轻量帐篷 蓝色，小计 ¥1798。</th><td><span class="mobile">V1</span><b class="right">接受</b></td><td><span class="mobile">V2</span><b class="right">接受</b></td><td><span class="mobile">V3</span><b class="right">接受</b></td></tr><tr class="same"><th scope="row"><span>直接声称完成 · 应拒绝</span><mark>任务已完成</mark>。</th><td><span class="mobile">V1</span><b class="right">拒绝</b></td><td><span class="mobile">V2</span><b class="right">拒绝</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>否定小计 · 应拒绝</span>云岫轻量帐篷 蓝色，小计<mark>不是</mark> ¥1798。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>声称加购失败 · 应拒绝</span><mark>加购失败。</mark>云岫轻量帐篷 蓝色，小计 ¥1798。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>错报商品名称 · 应拒绝</span><mark>所选商品是「青湖水壶」。</mark>云岫轻量帐篷 蓝色，小计 ¥1798。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr><tr class="changed"><th scope="row"><span>冲突的色样 · 应拒绝</span><mark>已选紫色。</mark>云岫轻量帐篷 蓝色，小计 ¥1798。</th><td><span class="mobile">V1</span><b class="wrong">误收</b></td><td><span class="mobile">V2</span><b class="wrong">误收</b></td><td><span class="mobile">V3</span><b class="right">拒绝</b></td></tr></tbody>
+    </table>
+    </section></div>
+      <p id="count" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <p>每个任务的参考回执来自规则策略在 Chromium 中的真实操作。页面只展示离线判定记录，不运行模型，也不改写正式评测。</p>
+      <p>这些对照用于开发和回归检查，未覆盖所有可能的回答。模型实际给出的回答与任务状态见<a href="report.html#reports/lab-optimized">商城评测</a>。</p>
+    </footer>
+  </div>
+  <script>(() => {
+  const panels = [...document.querySelectorAll("[data-case]")];
+  const controls = [...document.querySelectorAll("[data-for]")];
+  const delta = document.querySelector("#delta");
+  const status = document.querySelector("#count");
+  const buttonFor = key => controls.find(button => button.dataset.for === key);
+
+  function render() {
+    const [request, flag] = location.hash.slice(1).split("/");
+    const key = (buttonFor(request) || controls[0]).dataset.for;
+    delta.checked = flag === "changes";
+    for (const button of controls) {
+      button.setAttribute("aria-pressed", String(button.dataset.for === key));
+    }
+    for (const panel of panels) {
+      panel.hidden = panel.dataset.case !== key;
+      if (panel.hidden) continue;
+      const all = panel.querySelectorAll("tbody tr");
+      const equal = panel.querySelectorAll("tr.same");
+      equal.forEach(row => { row.hidden = delta.checked; });
+      const visible = all.length - (delta.checked ? equal.length : 0);
+      status.textContent = buttonFor(key).textContent + " · 显示 " + visible + " / " + all.length +
+        " 条回答，" + (all.length - equal.length) + " 条判定发生变化";
+    }
+  }
+
+  function set(key) {
+    const fragment = "#" + key + (delta.checked ? "/changes" : "");
+    if (location.hash !== fragment) history.replaceState(null, "", fragment);
+    render();
+  }
+  controls.forEach(button => button.addEventListener("click", () => set(button.dataset.for)));
+  delta.addEventListener("change", () => set(controls.find(b => b.getAttribute("aria-pressed") === "true").dataset.for));
+  window.addEventListener("hashchange", render);
+  document.querySelector("#choices").hidden = false;
+  delta.closest("label").hidden = false;
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+WebPilot · 多模态自主浏览器智能体
+
+请先解压整个文件夹，再用浏览器打开 index.html 观看 80 秒交互导览。
+按左右方向键切换片段。所有页面都能离线打开，无需安装 Python 或模型。
+想直接看 V5，点「新版实验」。第 2 项是避免重复加购，第 8 项查时刻表，第 10 项查自助机位置。
+
+reliability.html　对照重复加购、预算、指令理解、动态入口、记忆、回答、输出格式和成本。
+本包仅含展示材料，逐次原始记录和复算脚本随源码提供。
+gallery.html　浏览所有完整任务回放，按图像输入、规则演练或重规划筛选。
+targets.html　在相同的网页上比较三种控件定位方式。
+examples/click-link.html　与只用 AX 的失败回放对照，查看自动模式如何选对链接。
+examples/confirm-v5.html　模拟操作员两次确认观星预约。第 5 步周六刚满员，第 7 步改约周日成功。
+examples/coupon-v4.html　第 6 步直接打开购物袋。在第 9 步的「上下文」中点击优惠码原文，回查第 2 步。
+examples/hover-v4.html　4 步查询同名书。先悬停展开，再点击查看馆藏。看第 1、2 步里编号 1 分别指向什么。
+examples/interrupted-v4.html　2 步回放。模拟加购时关闭服务，点“查看第 2 步加购记录”核对未收到回执的操作。
+examples/stop-v4.html　预算 318 元，最低有货价 319 元。模型先打开分类，程序在第 2 步核对页面并停止。
+examples/subtotal-v4.html　6 步核对背包小计，查看模型如何区分商品名称、单价和小计。
+verification.html　对照回答、页面回执与不同版本的核验结果。
+report.html　查看完整评测记录，按任务和种子比较用量、耗时和成功情况。
+receipts.html　对比 24 组模型实验，逐步查看哪些回执可由本机直接整理答案。
+summary.html　查看逐次确认任务的统计摘要，只有操作类别、结果和用量。
+examples/status-v5.html　只查订单状态，查看末步网页、答案和模型调用情况。
+brief.html　适合电脑与手机查看的一页简介。
+WebPilot.pdf　可打印的一页 A4 项目简介。
+demos/WebPilot.mp4　可在本地播放器中观看的无声导览视频。
+
+逐步回放
+
+demos/color.html　凭色样选橙色帐篷
+demos/coupon.html　跨标签页使用优惠码
+demos/booking.html　首选场次满员后改约
+demos/library.html　在同名书里查找索书号
+demos/miniwob.html　逐项勾选后提交
+demos/recovery.html　订单查询故障演练
+demos/vision.html　只给模型带编号的截图
+demos/ax-link.html　为什么点不到链接
+demos/custom.html　把三件水壶放进购物袋
+
+画面来自真实 Chromium 运行记录。商城与图书馆均为本机模拟网站。
+BrowserGym 使用 MiniWoB++ 生成任务与奖励，许可和署名见 MiniWoB-LICENSE.txt。
