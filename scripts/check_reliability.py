@@ -7,7 +7,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import check_showcase
 import compare
 import field_report as report
 import interruption_demo
@@ -408,6 +407,10 @@ def main() -> None:
     )
     args = parser.parse_args()
     if not args.comparisons_only:
+        # decision_study imports check_navigation with the archived package on
+        # sys.path. Page builders need the current package and its newer models.
+        import check_showcase
+
         check_showcase.verify()
         verify_benchmarks()
         verify_studies()
