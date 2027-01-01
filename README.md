@@ -29,7 +29,9 @@ WebPilot 把自然语言目标转成一系列受约束的浏览器动作。智�
 
 ## 读到了时间，读对站了吗？ · V6
 
-西门末班车是 22:10，南门是 21:40。把两行的时间对调，两个时间仍在页面上。外部只读任务可以指定 `--verify-field 末班车 --where '站点=西门'`，让浏览器在观察和回答时各核对一次表头、行名和单元格。核对成功会给出行列位置。遇到重名、遮挡或改值，保留回答并标成未核验。
+**[亲手交换两站的末班车时间](https://ddkk0759-ops.github.io/WebPilot/field.html)**。先选 21:40，再点「交换时间」。两次都能在表里找到这个时间，只有第二次属于西门。试试「同名站点」，看看程序何时不该确认。整个演示在浏览器内运行，不调用模型。
+
+外部只读任务可以指定 `--verify-field 末班车 --where '站点=西门'`，让浏览器在观察和回答时各核对一次表头、行名和单元格。核对成功会给出行列位置。遇到重名、遮挡或改值，保留回答并标成未核验。
 
 在 [72 个预设回答](reports/field-v6/README.md)中，16 个错误答案有 12 个能在正文中找到。字段核验拒绝了这 16 个错误答案，通过了 20 个正确答案，另有 36 个证据不足的案例保留为未核验。这组开发测试不调用模型。运行 `.venv/bin/python scripts/field_study.py` 即可复查。[查看对应参数和支持的页面](docs/api.md#按字段核对外部回答)。
 
@@ -376,6 +378,8 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 运行 `.venv/bin/python scripts/build_gallery.py --out docs/my-gallery.html --zip WebPilot-demo.zip` 可重新生成任务列表和便携演示包。打包脚本只读取明确列出的演示文件，跳过本机历史、权重和其他用户回放。
 
 用 `.venv/bin/python scripts/build_gallery.py --pages dist/pages` 可以生成静态站点。请选择一个尚不存在的输出目录。发布时只需将该目录内的内容（包括 `.nojekyll`）放在 `gh-pages` 分支根目录。仓库首页使用 `main` 分支，在线导览使用独立的静态快照。更新源码后，重新构建并发布快照才会更新在线导览。
+
+执行 `.venv/bin/python scripts/build_field_demo.py --out my-field.html` 可从题目、归档记录和当前浏览器采集脚本重新生成字段核验演示。把输出放在导览同一目录即可使用返回链接。
 
 网页版的可靠性实验和任务回放只加载当前画面用到的截图。同一张图在多组实验里出现时，浏览器可以复用 `frames/` 下的同一份文件。回放和评测报告用浏览器的 import map 复用脚本。点左上角 WebPilot 可返回导览。旧浏览器或断网环境可以使用[离线演示包](https://ddkk0759-ops.github.io/WebPilot/WebPilot-demo.zip)。
 

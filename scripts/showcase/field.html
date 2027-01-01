@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="交换两行时间，看看 WebPilot 如何检查回答是否来自正确的行和列。可在浏览器中直接操作。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '%%HASH%%'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <link rel="icon" href="%%MARK%%">
+  <title>西门的末班车是几点？ · WebPilot 交互实验</title>
+  <style>%%CSS%%</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><img src="%%MARK%%" alt="" width="32" height="32"> WebPilot</a>
+      <span class="edition">V6　/　字段核验</span>
+      <a class="tour" href="index.html"><span aria-hidden="true">←</span> 返回导览</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>西门的末班车是几点？</h1>
+        <p>先看 21:40 属于哪一站，再点「交换时间」，看看核验结果怎么变。</p>
+      </div>
+      <noscript>请在启用 JavaScript 的浏览器里打开这个交互实验。</noscript>
+      <div class="switches" role="group" aria-label="改变时刻表">
+        <button type="button" data-scene="original" aria-pressed="true">原始表格</button>
+        <button type="button" data-scene="swap">交换时间</button>
+        <button type="button" data-scene="columns">调整列序</button>
+        <button type="button" data-scene="repeat">同名站点</button>
+        <button type="button" data-scene="update">临时改点</button>
+      </div>
+      <div class="exercise">
+        <section class="sheet" aria-labelledby="board-title">
+          <div class="sheet-head">
+            <div class="bus" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="3" width="22" height="23" rx="5"/>
+                <path d="M5 10h22M5 18h22M12 6.5h8M9 26v3M23 26v3"/>
+                <circle cx="10" cy="22" r="1.4" fill="currentColor" stroke="none"/>
+                <circle cx="22" cy="22" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h2 id="board-title">栖野环线</h2>
+            <span>模拟时刻表</span>
+          </div>
+          <table aria-label="栖野环线模拟时刻表"><thead></thead><tbody></tbody></table>
+          <div class="legend">
+            <span><i></i>要查的字段</span>
+            <span><i></i>选中的时间</span>
+          </div>
+          <p id="change"></p>
+        </section>
+        <section class="review" aria-labelledby="review-title">
+          <h2 id="review-title">选一个时间作答</h2>
+          <div class="choices" role="group" aria-label="候选回答"></div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="line"><span>在表内查找文字</span><strong id="text-result"></strong></div>
+            <div class="line"><span>核对站点和列名</span><strong id="field-result"></strong></div>
+            <div id="verdict">
+              <h3></h3>
+              <p></p>
+              <button id="refocus" type="button" hidden>定位表格再核对</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="records" aria-labelledby="record-title">
+        <h2 id="record-title">%%COUNT%% 个预设回答的核验结果</h2>
+        <p>%%WRONG%% 个错误回答里，%%HITS%% 个能在页面上找到。核对行列后，程序识别出了全部 %%WRONG%% 个错误。</p>
+        <ul>
+          <li><span class="symbol yes" aria-hidden="true">✓</span><b>%%PASSED%%</b> 正确，通过</li>
+          <li><span class="symbol no" aria-hidden="true">×</span><b>%%WRONG%%</b> 错误，拒绝</li>
+          <li><span class="symbol maybe" aria-hidden="true">?</span><b>%%UNSURE%%</b> 证据不足，未核验</li>
+        </ul>
+      </section>
+      <details>
+        <summary>程序如何核对？</summary>
+        <p>这里使用 WebPilot 的网页采集脚本。浏览器读取表头、行名和目标值，再读一次。只有两次都能找到唯一、可见且一致的记录，才比较候选回答。完整智能体还会核对文档和标签页有没有切换。</p>
+        <p>这个例子对应命令行中的 <code>--verify-field 末班车 --where '站点=西门'</code>。在真实任务里，核验失败的重试提示不会附上正确时间。</p>
+        <p>上面的统计来自四类虚构页面，每类 18 个固定条件。题目用于开发与复查，不能推断模型在其他网站上的答题准确率。</p>
+      </details>
+    </main>
+    <footer>
+      <span>数据为虚构，核对在浏览器内完成，不调用模型。</span>
+      <a href="reliability.html#pages?study=timetable">看模型读时刻表的记录 <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+  <script>%%SCRIPT%%</script>
+</body>
+</html>

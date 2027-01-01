@@ -330,6 +330,7 @@ def test_gallery_export_only_packages_reviewed_relatives_and_preserves_ownership
         assert b"<body data-demo>" in bundle.read("WebPilot-Demo/reliability.html")
         assert names == {
             "index.html",
+            "field.html",
             "reliability.html",
             "gallery.html",
             "brief.html",
@@ -354,6 +355,7 @@ def test_gallery_export_only_packages_reviewed_relatives_and_preserves_ownership
         }
         for name in (
             "index.html",
+            "field.html",
             "gallery.html",
             "brief.html",
             "targets.html",
@@ -582,7 +584,7 @@ async def test_pair_distribution_drills_down_after_filtering_without_losing_orig
 
 
 @pytest.mark.browser
-async def test_v5_choices_are_keyboard_accessible_and_do_not_seek_the_tour(browser):
+async def test_experiment_choices_are_keyboard_accessible_and_do_not_seek_the_tour(browser):
     page = await browser.new_page(offline=True, viewport={"width": 980, "height": 720})
     errors = []
     page.on("pageerror", lambda problem: errors.append(str(problem)))
@@ -600,7 +602,8 @@ async def test_v5_choices_are_keyboard_accessible_and_do_not_seek_the_tour(brows
     await page.keyboard.press("Tab")
     await expect(dialog.locator("a").first).to_be_focused()
     assert await page.locator("#seek").input_value() == value
-    assert await dialog.locator("a").count() == 10
+    assert await dialog.locator("a").count() == 11
+    await expect(dialog.locator("a").first).to_have_attribute("href", "field.html")
     await expect(dialog.locator('a[href*="group=fragments"]')).to_have_count(1)
     await expect(dialog.locator('a[href*="study=timetable"]')).to_have_count(1)
     await expect(dialog.locator('a[href*="study=retry"]')).to_have_count(1)

@@ -254,6 +254,12 @@ body:has(#experiments[open]) { overflow: hidden; }
 .experiment-list span { font-size: 12px; padding: 6px 0; background: var(--blue-bg); color: var(--blue); border-radius: 8px; text-align: center; }
 .experiment-list a::after { content: "↗"; color: var(--blue); font-size: 17px; }
 .experiment-list small { display: block; color: var(--sub); font-weight: 400; margin-top: 3px; }
+.experiment-list a.featured {
+  grid-column: 1 / -1; border: 1px solid #cfdcfc; border-radius: 12px;
+  padding: 13px 14px; margin-bottom: 13px; background: #f2f6ff; color: #133aa8;
+}
+.experiment-list a.featured:hover { border-color: #94b1ff; background: #edf2ff; }
+.experiment-list .featured span { background: var(--blue); color: white; font-weight: 700; }
 @media (min-width: 780px) {
   #experiments { width: min(840px, 94vw); }
   .experiment-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }

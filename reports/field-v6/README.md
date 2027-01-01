@@ -2,7 +2,7 @@
 
 用真实 Chromium 打开本机生成的页面，给核验器一个已经写好的答案。它只需判断答案是否与页面上指定的字段一致。例如西门和南门各有一个末班车时间。交换两行的时间后，22:10 仍出现在表里，但它已经属于南门。
 
-[查看题目与判分](protocol.md) · [全部 72 条记录](records.json) · [页面生成器](../../scripts/field_cases.py) · [复查脚本](../../scripts/field_study.py) · [使用方法](../../docs/api.md#按字段核对外部回答)
+[试一试交换时间](https://ddkk0759-ops.github.io/WebPilot/field.html) · [题目与判分](protocol.md) · [全部 72 条记录](records.json) · [页面生成器](../../scripts/field_cases.py) · [复查脚本](../../scripts/field_study.py) · [使用方法](../../docs/api.md#按字段核对外部回答)
 
 ## 结果
 
