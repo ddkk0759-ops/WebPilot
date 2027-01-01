@@ -29,6 +29,10 @@ def read_dom(page: Page) -> dict[str, Any]:
     probes = raw.pop("probes")
     confirmed = gym_click_refs(page, (node["bid"] for node in probes))
     raw["nodes"].extend({**node, "listener": True} for node in probes if node["bid"] in confirmed)
+    if raw.get("panels") and any(
+        node["role"] == "link" and node["bid"] not in confirmed for node in probes
+    ):
+        raw["panels"] = None
     return raw
 
 
@@ -48,8 +52,24 @@ def observation(raw: dict[str, Any], dom: dict[str, Any], task: str, mode: Mode)
             if role in {"StaticText", "heading"}:
                 lines.append(compact(node.get("name", {}).get("value", "")))
     elements: list[Element] = []
+    panels = dom.get("panels") if mode not in {Mode.AX, Mode.VISION} else None
+    headings = {entry["bid"]: entry for entry in panels["entries"]} if panels else {}
+    # AX can omit the tab itself in some widgets. Preserve all controls if the
+    # browser did not assign a box and a visible name to every parent label.
+    if panels and any(
+        not props.get(bid, {}).get("bbox")
+        or not any(node["bid"] == bid and node["role"] == "tab" for node in dom["nodes"])
+        or (
+            mode != Mode.DOM
+            and compact(access.get(bid, {}).get("name", {}).get("value", "")) != info["name"]
+        )
+        for bid, info in headings.items()
+    ):
+        panels, headings = None, {}
     for item in dom["nodes"]:
         bid = item["bid"]
+        if panels and bid in panels["aliases"]:
+            continue
         ax = access.get(bid, {}) if mode != Mode.DOM else {}
         role = ax.get("role", {}).get("value")
         if role not in AX_CONTROLS and mode == Mode.AX:
@@ -87,6 +107,7 @@ def observation(raw: dict[str, Any], dom: dict[str, Any], task: str, mode: Mode)
             value=value,
             disabled=item["disabled"],
             checked=item["checked"],
+            panel_active=headings[bid]["open"] if bid in headings else None,
             options=item["options"][:75],
             box=box,
             visible=box.on_screen(width, height),
@@ -206,6 +227,20 @@ class Episode:
             return dict(
                 ok=False, error="不支持该操作或目标编号", reward=0, done=False, changed=False
             )
+        if action.tool in {Tool.CLICK, Tool.PRESS} and any(
+            el.panel_active is not None for el in self.obs.elements
+        ):
+            current_dom = read_dom(self.page)
+            if current_dom["panels"] != self.dom["panels"]:
+                self._update(self.env.unwrapped._get_obs())
+                return dict(
+                    ok=False,
+                    code="not_sent",
+                    error="区域或链接已变化，未发送操作，请重新观察",
+                    reward=0,
+                    done=False,
+                    changed=True,
+                )
         if (self._paired or self.dom["form"]) and action.tool in {
             Tool.CLICK,
             Tool.PRESS,

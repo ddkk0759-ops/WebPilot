@@ -71,6 +71,58 @@
     }
     return false;
   }
+  // One small group of tabs or accordion headings. Only inspect the state
+  // attributes and geometry of inactive panels. Their text is never queried.
+  function panelGroup() {
+    const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+    if (tabs.length < 2 || tabs.length > 8 ||
+        document.querySelector('dialog[open],[aria-modal=true],[aria-busy=true]')) return null;
+    const group = tabs[0].closest('[role=tablist]');
+    if (!group) return null;
+    const shown = el => el && el.getClientRects().length &&
+      el.checkVisibility({opacityProperty:true,visibilityProperty:true});
+    const sections = new Set(), names = new Set(), entries = [], aliases = [];
+    let active = null;
+    for (const tab of tabs) {
+      if (tab.closest('[role=tablist]') !== group || !shown(tab) ||
+          tab.closest('[aria-hidden=true],[aria-disabled=true],[inert],[hidden]')) return null;
+      const selected = tab.getAttribute('aria-selected');
+      if (!['true','false'].includes(selected) ||
+          (tab.hasAttribute('aria-expanded') && tab.getAttribute('aria-expanded') !== selected)) return null;
+      const bid = tab.getAttribute('bid'), id = tab.getAttribute('aria-controls');
+      const section = id && document.getElementById(id);
+      if (!bid || !section || section.getAttribute('role') !== 'tabpanel' ||
+          sections.has(section) || section.contains(tab) || tab.contains(section)) return null;
+      const open = selected === 'true';
+      if (Boolean(shown(section)) !== open ||
+          (section.hasAttribute('aria-hidden') && section.getAttribute('aria-hidden') !== String(!open)))
+        return null;
+      if (open) {
+        if (active) return null;
+        active = section;
+      }
+      const name = tab.innerText.trim().replace(/\s+/g, ' ');
+      if (!name || name.length > 48 || names.has(name)) return null;
+      names.add(name);
+      sections.add(section);
+      entries.push({bid, open, name, id});
+      // jQuery UI wraps the labelled anchor in a tab. Hide the duplicate
+      // only if it has the same name and points at this exact panel.
+      for (const anchor of tab.querySelectorAll('a[href]')) {
+        if (!shown(anchor) || anchor.parentElement !== tab || !anchor.hasAttribute('bid') ||
+            anchor.getAttribute('href') !== '#' + id || anchor.innerText.trim().replace(/\s+/g, ' ') !== name)
+          return null;
+        aliases.push(anchor.getAttribute('bid'));
+      }
+    }
+    const links = [...nodes, ...probes].filter(n => n.role === 'link' && !aliases.includes(n.bid));
+    if (links.length && !active) return null;
+    const inside = new Set(active ? [...active.querySelectorAll('[bid]')].map(e => e.getAttribute('bid')) : []);
+    if (links.some(link => !inside.has(link.bid))) return null;
+    const bids = [...entries.map(e => e.bid), ...aliases, ...links.map(l => l.bid)];
+    if (new Set(bids).size !== bids.length || links.some(link => link.disabled)) return null;
+    return {entries, aliases, links:links.map(({bid,name}) => ({bid,name}))};
+  }
   // A new control can appear before BrowserGym assigns it a bid. Count it for
   // invalidation only. It cannot become a target until a fresh observation.
   for (const el of document.querySelectorAll("[bid],input,textarea,select,button")) {
@@ -122,5 +174,5 @@
   const form = hasFields ? {
     controls, busy: !!document.querySelector("dialog[open],[aria-modal=true],[aria-busy=true]")
   } : null;
-  return {nodes, probes, text, form, formRows:formRows(text), title:document.title};
+  return {nodes, probes, text, form, formRows:formRows(text), title:document.title, panels:panelGroup()};
 }

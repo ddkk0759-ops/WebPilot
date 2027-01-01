@@ -7,6 +7,7 @@ from collections import Counter, deque
 from dataclasses import dataclass
 
 from webpilot.agent.facts import FactBook
+from webpilot.agent.panels import PanelProgress
 from webpilot.agent.recovery import field_retry
 from webpilot.agent.times import TimeQuery, followed_time_link
 from webpilot.agent.timetable import WeekdayQuery
@@ -41,6 +42,7 @@ class TraceMemory:
             raise ValueError("记忆容量必须为正数")
         self.recent: deque[Record] = deque(maxlen=recent)
         self.facts = FactBook(max_facts, goal)
+        self.panels = PanelProgress()
         self.visual_notes: deque[str] = deque(maxlen=min(max_facts, 4))
         self.plan: list[str] = []
         self._transitions: deque[tuple[str, str]] = deque(maxlen=18)
@@ -105,6 +107,7 @@ class TraceMemory:
         allow_field_retry: bool = False,
     ) -> None:
         self.step += 1
+        self.panels.observe(obs)
         # Try the example once. A second consecutive failure gets normal
         # perceptual escalation, even if the most recent text looks identical.
         self.retry_field_on = (

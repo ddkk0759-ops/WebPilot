@@ -288,6 +288,7 @@ class Element(Schema):
     listener: bool = Field(default=False, exclude_if=lambda value: not value)
     popup: bool = Field(default=False, exclude_if=lambda value: not value)
     center_covered: bool = Field(default=False, exclude_if=lambda value: not value)
+    panel_active: bool | None = Field(default=None, exclude_if=lambda value: value is None)
     scroll: ScrollRange | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @property

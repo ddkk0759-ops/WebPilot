@@ -56,6 +56,9 @@ def describe(el: Element) -> str:
         else el.role
     )
     parts = [f"[{el.id}]", operation, (el.name or "(无标签)")[:92]]
+    if el.role == "tab" and el.panel_active is not None:
+        parts[1] = "click"
+        parts.append("区域已展开" if el.panel_active else "区域已收起")
     if el.popup and el.role != "hover":
         parts.append("有弹出菜单")
     if el.disabled:
@@ -397,6 +400,7 @@ def make_context(
     evidence = clip(filter_history(constraints(goal, obs, memory)), max_chars // 7)
     page_space = max_chars - len(meta) - len(history) - len(evidence) - 75
     controls, body = "", ""
+    complete = False
     if obs.channels != ["vision"]:
         ranked = rank_controls(goal, obs.elements)
         by_id = {el.id: describe(el) for el in ranked}
@@ -413,6 +417,7 @@ def make_context(
         if len(selected) != len(ranked) or obs.truncated:
             controls += "\n(部分控件未列出，可滚动或搜索)"
         body = clip(content, page_space - len(controls))
+        complete = len(selected) == len(ranked) and body == content
     sections = [
         meta,
         history,
@@ -422,6 +427,13 @@ def make_context(
         "当前进度 " + evidence if evidence else "",
     ]
     prompt = "\n".join(s for s in sections if s)
+    if (
+        memory.facts.goal == goal
+        and complete
+        and (choice := memory.panels.choose(goal, obs))
+        and len(prompt) + len(choice.message) + 1 <= max_chars
+    ):
+        prompt += "\n" + choice.message
     if obs.grid_shapes and body and body == _text(obs):
         # Keep the entire original page and never include a clipped row.
         extra = row_hint(goal, obs)

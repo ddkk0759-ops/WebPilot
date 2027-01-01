@@ -133,6 +133,13 @@ class MiniwobPlanner:
         try:
             if turn.obs.channels == ["vision"]:
                 raise ValueError("本地基线需要结构化控件")
+            if choice := turn.memory.panels.choose(goal, turn.obs):
+                if choice.target:
+                    return move(choice.target)
+                return Decision(
+                    intent="没有唯一的匹配链接",
+                    action=Action(tool=Tool.STOP, value=choice.message),
+                )
             if copy := transcription(goal, turn.obs):
                 if entry := copy.pending():
                     return move(entry.field, Tool.FILL, entry.value)
