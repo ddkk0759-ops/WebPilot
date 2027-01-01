@@ -1,6 +1,6 @@
 # WebPilot 研究笔记 · 2026 年的浏览器智能体还有哪些难题
 
-2026 年 12 月 30 日　｜　[复现脚本](probes.py)　·　[实测记录](observations.json)　·　[项目原始评测](../../docs/experiments.md)
+2026 年 12 月 30 日　｜　[复现脚本](probes.py)　·　[实测记录](observations.json)　·　[项目原始评测](../../docs/experiments.md)　·　[新增调研与读表实验](table-reading.md)
 
 > 这是改动前的 V3 调研记录。[后续实现与复测](implementation.md)补充了三篇 ICML 论文（含一篇立场论文）、两篇 EMNLP 主会论文、一篇 EMNLP Findings 论文和 Temporal 的工程文章。可直接打开 [交互实验页](../../docs/reliability.html)，逐条核对实际操作。
 
