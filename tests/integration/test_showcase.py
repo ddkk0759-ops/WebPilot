@@ -386,7 +386,14 @@ async def test_pages_export_keeps_the_download_offline(tour, browser, tmp_path, 
         assert ".env" not in files
         assert archive.read("WebPilot-Demo/index.html") == BUNDLED.read_bytes()
         for name in names - {"index.html", "reliability.html"}:
-            assert (site / name).read_bytes() == archive.read(f"WebPilot-Demo/{name}")
+            source = archive.read(f"WebPilot-Demo/{name}")
+            published = (site / name).read_bytes()
+            if b'<script type="application/json" id="record">' in source:
+                assert b'type="importmap"' in published and b'type="importmap"' not in source
+                assert b"../frames/" not in source
+                assert len(gzip.compress(published, 3)) < len(gzip.compress(source, 3)) * 0.60
+            else:
+                assert published == source
         offline = archive.read("WebPilot-Demo/reliability.html")
         online = (site / "reliability.html").read_bytes()
         assert b"frames/" not in offline.split(b'<script id="evidence"')[1].split(b"</script>")[0]
@@ -666,3 +673,60 @@ async def test_paired_receipts_open_offline_and_stay_navigable_on_small_screens(
     await expect(page.get_by_text("回答来源", exact=True)).to_be_visible()
     assert not errors
     await page.close()
+
+
+@pytest.mark.browser
+async def test_hosted_replays_select_the_exact_recorded_frame_on_every_step(tour, browser):
+    import json
+
+    hosted = importlib.import_module("hosted_replay")
+    docs = BUNDLED.parent
+    paths = [*docs.glob("demos/*.html"), *docs.glob("examples/*.html")]
+    paths.extend((docs / "receipts.html", docs / "report.html"))
+    files = {path.relative_to(docs).as_posix(): path.read_bytes() for path in paths}
+    hosted.hosted_replays(files)
+    root = "https://portfolio.test/WebPilot/"
+    page = await browser.new_page()
+    errors = []
+    seen = set()
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+
+    async def serve(route):
+        url = route.request.url
+        path = url.removeprefix(root)
+        if not url.startswith(root) or path not in files:
+            errors.append(url)
+            await route.abort()
+            return
+        if path.endswith(".jpg"):
+            seen.add(path)
+        content_type = "image/jpeg" if path.endswith(".jpg") else "text/html; charset=utf-8"
+        await route.fulfill(body=files[path], content_type=content_type)
+
+    await page.route("**/*", serve)
+    try:
+        for path in paths:
+            name = path.relative_to(docs).as_posix()
+            data = json.loads(files[name].partition(hosted.RECORD)[2].partition(b"</script>")[0])
+            seen.clear()
+            await page.goto(root + name)
+            link = page.get_by_role("link", name="返回 WebPilot 在线导览")
+            assert await link.evaluate("a => a.href") == root
+            if "steps" not in data:
+                await expect(page.locator("main")).to_contain_text("评测报告")
+                assert not seen
+                continue
+            await expect(page.locator("#trace")).to_be_visible()
+            first = data["steps"][0]["frame"].removeprefix("../")
+            await page.evaluate("Promise.all([...document.images].map(i => i.decode()))")
+            assert seen == {first}
+            for step in data["steps"]:
+                await page.locator(f"#trace [data-index='{step['index']}']").click()
+                frame = page.locator('main img[src^="../frames/"]')
+                await expect(frame).to_have_attribute("src", step["frame"])
+                await frame.evaluate("img => img.decode()")
+            assert seen == {step["frame"].removeprefix("../") for step in data["steps"]}
+        assert not errors
+    finally:
+        await page.close()

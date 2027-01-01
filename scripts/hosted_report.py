@@ -12,31 +12,33 @@ from field_report import Data, embedded_evidence
 EVIDENCE = b'<script id="evidence" type="application/json">'
 
 
+def store_frame(
+    files: dict[str, bytes], encoded: str, suffix: Literal["jpg", "png"] = "jpg"
+) -> str:
+    blob = base64.b64decode(encoded, validate=True)
+    if suffix == "jpg":
+        valid = blob.startswith(b"\xff\xd8\xff") and blob.endswith(b"\xff\xd9")
+    else:
+        valid = blob.startswith(b"\x89PNG\r\n\x1a\n") and blob.endswith(b"IEND\xaeB`\x82")
+    if not valid:
+        raise ValueError("实验截图格式与记录不一致")
+    # Asset names derive solely from the bytes, even for repeated images across studies.
+    name = f"frames/{hashlib.sha256(blob).hexdigest()}.{suffix}"
+    files[name] = blob
+    return name
+
+
 def externalize_frames(data: Data) -> dict[str, bytes]:
     """Change only known screenshot fields, never URLs or free text from an observation."""
     files: dict[str, bytes] = {}
-
-    def store(encoded: str, suffix: Literal["jpg", "png"] = "jpg") -> str:
-        blob = base64.b64decode(encoded, validate=True)
-        if suffix == "jpg":
-            valid = blob.startswith(b"\xff\xd8\xff") and blob.endswith(b"\xff\xd9")
-        else:
-            valid = blob.startswith(b"\x89PNG\r\n\x1a\n") and blob.endswith(b"IEND\xaeB`\x82")
-        if not valid:
-            raise ValueError("实验截图格式与记录不一致")
-        # Asset names derive solely from the bytes, even for repeated images across studies.
-        name = f"frames/{hashlib.sha256(blob).hexdigest()}.{suffix}"
-        files[name] = blob
-        return name
-
     images = data["images"]
     for key, encoded in images.items():
-        images[key] = store(encoded)
+        images[key] = store_frame(files, encoded)
     for study in (data["rows"], *data["rowRetests"].values()):
         for row in study["scenes"].values():
-            row["image"] = store(row["image"])
+            row["image"] = store_frame(files, row["image"])
     for scene in data["phrasing"].values():
-        scene["image"] = store(scene["image"], "png")
+        scene["image"] = store_frame(files, scene["image"], "png")
     return files
 
 

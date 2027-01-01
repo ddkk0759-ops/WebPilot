@@ -371,7 +371,9 @@ WEBPILOT_REQUIRE_GYM=1 .venv/bin/pytest -q -m 'not model'
 
 用 `.venv/bin/python scripts/build_gallery.py --pages dist/pages` 可以生成静态站点。请选择一个尚不存在的输出目录。发布时只需将该目录内的内容（包括 `.nojekyll`）放在 `gh-pages` 分支根目录。仓库首页使用 `main` 分支，在线导览使用独立的静态快照。更新源码后，重新构建并发布快照才会更新在线导览。
 
-网页版的可靠性实验按需加载截图。同一张图在多组实验里出现时，浏览器可以复用 `frames/` 下的同一份文件。要在没有网络的环境下看完整回放，请下载[离线演示包](https://ddkk0759-ops.github.io/WebPilot/WebPilot-demo.zip)。[一致性测试](tests/unit/test_hosted_report.py)把线上截图还原到原始位置，并逐条核对两版的实验记录。
+网页版的可靠性实验和任务回放只加载当前画面用到的截图。同一张图在多组实验里出现时，浏览器可以复用 `frames/` 下的同一份文件。回放和评测报告用浏览器的 import map 复用脚本。点左上角 WebPilot 可返回导览。旧浏览器或断网环境可以使用[离线演示包](https://ddkk0759-ops.github.io/WebPilot/WebPilot-demo.zip)。
+
+[实验页测试](tests/unit/test_hosted_report.py)和[回放测试](tests/unit/test_hosted_replay.py)把截图和脚本逐项还原，与离线原件比较。[浏览器测试](tests/integration/test_showcase.py)还会逐步点击，检查实际显示的截图。按本地 gzip 级别 6 估算，分别打开 17 份回放，压缩后的 HTML 与各自第一步原图合计从 6.02 MB 降至 1.82 MB。这里未计请求头、缓存和后续翻页，实际耗时取决于网络。
 
 ## 参考与边界
 
