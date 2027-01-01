@@ -155,6 +155,31 @@ async def test_history_back_does_not_escape_to_blank(browser):
         assert attempt.ok and session.page.url == LAB_ORIGIN + "/"
 
 
+async def test_strict_page_policy_allows_waiting_for_all_busy_regions(browser):
+    req = RunRequest(goal="读取最终状态", record=False)
+    async with open_session(browser, Settings(), req, make_world(42)) as session:
+        page = session.page
+        await page.set_content(
+            """<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'">
+            <main aria-busy="true">处理中</main><aside aria-busy="true"></aside>"""
+        )
+        await page.evaluate("""() => {
+            window.violations = [];
+            document.addEventListener('securitypolicyviolation', e => window.violations.push(e.blockedURI));
+            requestAnimationFrame(() => {
+                document.querySelector('aside').remove();
+                requestAnimationFrame(() => {
+                    const main = document.querySelector('main');
+                    main.textContent = '已就绪';
+                    main.setAttribute('aria-busy', 'false');
+                });
+            });
+        }""")
+        await session.settle()
+        assert await page.locator("main").text_content() == "已就绪"
+        assert await page.evaluate("window.violations") == []
+
+
 async def test_sensitive_page_stops_before_image_or_planner(browser):
     req = RunRequest(goal="检查敏感字段", mode="fusion")
     async with open_session(browser, Settings(), req, make_world(42)) as session:

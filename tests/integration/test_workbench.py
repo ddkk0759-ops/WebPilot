@@ -1050,7 +1050,8 @@ async def test_late_live_snapshots_do_not_hide_approval_or_replace_a_completed_r
       };
     }""")
     await page.evaluate("id => { location.hash = 'run/' + id }", final.id)
-    await page.wait_for_function("typeof window.deliver === 'function'")
+    # Wait for the first visible snapshot. Polling a string expression can violate
+    # the workbench CSP on Chromium before the event stream has been installed.
     await expect(page.locator("#waiting-live")).to_contain_text("等待模型空闲")
     proposal = {**first, "sequence": 3, "waiting": {**waiting, "paused": 1, "awaiting_approval": 1}}
     await page.evaluate("list => list.forEach(deliver)", [proposal, {**first, "sequence": 2}])
