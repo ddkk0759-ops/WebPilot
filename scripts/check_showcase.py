@@ -7,6 +7,7 @@ from collections.abc import Callable, Mapping
 from pathlib import Path
 
 import build_brief
+import build_changes_demo
 import build_field_demo
 import build_form_demo
 import build_grid_demo
@@ -14,6 +15,7 @@ import build_tour
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 BUILDERS: dict[str, Callable[[], str]] = {
+    "changes.html": build_changes_demo.build,
     "field.html": build_field_demo.build,
     "forms.html": build_form_demo.build,
     "grid.html": build_grid_demo.build,

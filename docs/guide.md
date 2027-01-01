@@ -259,6 +259,8 @@ uv sync --locked --extra gym
 
 准备发布前，先用 `scripts/check_showcase.py` 比对各离线页和生成它们的当前代码、记录。需要查看差异时，可加 `--out .cache/my-pages` 生成一份新文件，指定目录须尚不存在。打包和静态站点导出也会执行一致性检查。
 
+[页面变了，还能提交吗？](https://ddkk0759-ops.github.io/WebPilot/changes.html)先看左右两张表，选一次处理方式。点「看三版记录」对照浏览器收到的值，再点「本地规则」对比模型与程序。选择只保存在当前页面，刷新即可清空。
+
 [表单变化实验](../reports/changes-v8/README.md)使用自建的本机网页。要核对 76 种动作条件和 16 种后续任务，运行下面的 `check_form_changes.py` 即可，无需连接模型。
 
 ```bash

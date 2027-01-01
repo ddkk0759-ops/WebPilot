@@ -5,8 +5,8 @@
 <p align="center">用中文给出目标，观察智能体如何操作 Chromium、处理意外、核对结果。</p>
 <p align="center">
   <a href="https://ddkk0759-ops.github.io/WebPilot/"><b>80 秒在线导览</b></a>　·　
+  <a href="https://ddkk0759-ops.github.io/WebPilot/changes.html"><b>页面变了，还能提交吗？</b></a>　·　
   <a href="https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/labels/4"><b>模型在哪一步填错了？</b></a>　·　
-  <a href="https://ddkk0759-ops.github.io/WebPilot/grid.html"><b>逐题看模型改进</b></a>　·　
   <a href="https://ddkk0759-ops.github.io/WebPilot/WebPilot.pdf">一页简介</a>　·　
   <a href="https://ddkk0759-ops.github.io/WebPilot/WebPilot-demo.zip">离线演示包</a>
 </p>
@@ -21,10 +21,11 @@ WebPilot 用 **Python、Playwright 和 FastAPI** 实现异步执行与回放。�
 
 ![工作台左侧展示浏览器，右侧选择任务、策略和感知方式](docs/screenshots/workbench.png)
 
-## 五个可以复查的问题
+## 可以复查的问题
 
 | 问题 | 现场看什么 | 证据和范围 |
 | --- | --- | --- |
+| 页面在点击前变了怎么办？ | [判断是否继续提交](https://ddkk0759-ops.github.io/WebPilot/changes.html)，再看[同一个座位有两个值时的三版记录](https://ddkk0759-ops.github.io/WebPilot/changes.html#duplicate/model/refresh)。 | [自建动态表单开发实验](reports/changes-v8/README.md)中，本机 Qwen3-VL-4B 在有明确答案时正确提交从 6/11 增至 11/11，在依据不足时误提交从 5/5 降至 0/5。停止的 5 题仍记失败。三版调用次数依次为 16、45、27。 |
 | 两格都填对了，为什么还会失败？ | [停在第 4 步](https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/labels/4)，看看姓名被改成了什么。切到「逐项核对」看模型何时提交，或[亲手试填](https://ddkk0759-ops.github.io/WebPilot/forms.html#dev/202/2/practice)。 | 在 [MiniWoB++ 两项读表填表任务](reports/forms-v7/README.md)上固定实现后用 18 个新种子对照。加入标签推断、原文提示和提交前检查后，本机 Qwen3-VL-4B 的正奖励次数从 27/36 提升至 36/36，总 Token 减少 41.3%。 |
 | 没有按钮，模型为什么还想点？ | [在同一张表上换个问题](https://ddkk0759-ops.github.io/WebPilot/grid.html)，对照原始页面、整理后的行列和每步回答。也可以[看一次错答与重试](https://ddkk0759-ops.github.io/WebPilot/grid.html#neighbor/holdout-3-0-0)。 | [24 道留出题](reports/grid-v6/README.md)直接提问时，本机 Qwen3-VL-4B 通过数从 0 增至 24，调用从 72 次降至 24 次，总 Token 减少 76.5%。题目来自 12 张自制静态表，原版的 72 次决策中有 71 次尝试点击。 |
 | 表里有这个时间，就答对了吗？ | [交换西门和南门的末班时间](https://ddkk0759-ops.github.io/WebPilot/field.html)。找得到“21:40”，还要核对站名和列名。 | [72 个预设回答](reports/field-v6/README.md)中，16 个错误值有 12 个出现在正文里。按行列核验时，20 个正确值通过，16 个错误值被拒，36 个证据不足的案例保留为未核验。这里没有调用模型。 |

@@ -225,7 +225,7 @@ def audit(row: Data, change: str, model: bool) -> Result:
     )
 
 
-def followups(version: str, actor: str) -> list[Result]:
+def audited_records(version: str, actor: str) -> list[tuple[Data, Result]]:
     model = actor == "model"
     config = ModelConfig(timeout_s=90, context_window=5120).model_dump(
         exclude={"base_url", "api_key"}
@@ -244,7 +244,13 @@ def followups(version: str, actor: str) -> list[Result]:
         "budget": follow.LIMIT.model_dump(),
     }
     rows = load(ROOT / f"{version}-{actor}.jsonl", header)
-    return [audit(row, change, model) for row, change in zip(rows, follow.CHANGES, strict=True)]
+    return [
+        (row, audit(row, change, model)) for row, change in zip(rows, follow.CHANGES, strict=True)
+    ]
+
+
+def followups(version: str, actor: str) -> list[Result]:
+    return [score for _, score in audited_records(version, actor)]
 
 
 def describe() -> None:
