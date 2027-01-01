@@ -184,6 +184,12 @@ export async function runView(app, signal, id) {
   const steps = replay?.steps || [];
   let chosen = 0, follow = true, pane = "decision", focus = null, playback, citation;
   let stream, latest, fetching = false, reconnect, lastStatus, lastTicket, controlBusy = false;
+  const commandBar = $("#control");
+  function syncCommandButtons() {
+    // A live event can replace the buttons before the preceding POST has returned.
+    // Always update this run's current controls, even if the user has navigated away.
+    for (const button of $$("button[data-command]", commandBar)) button.disabled = controlBusy;
+  }
   const grants = new WeakMap();
   let confirmationClock;
   function countdown(node, deadline) {
@@ -276,12 +282,13 @@ export async function runView(app, signal, id) {
       $("#run-title").textContent = ended ? "任务回放" : "任务执行";
       $("#status").innerHTML = approval
         ? '<span class="badge paused"><i class="dot"></i>待确认</span>' : statusBadge(view.status, view.result);
-      $("#control").hidden = Boolean(replay);
+      commandBar.hidden = Boolean(replay);
       if (!replay) {
-        $("#control").innerHTML = controls(view, approval);
+        commandBar.innerHTML = controls(view, approval);
+        syncCommandButtons();
         if (approval) {
           // Bind only the prompt rendered with this button. No ticket in URLs or storage.
-          grants.set($('[data-command="approve"]'), {index:snapshot.pending.index, ticket:approval.ticket});
+          grants.set($('[data-command="approve"]', commandBar), {index:snapshot.pending.index, ticket:approval.ticket});
         }
         $("#export").hidden = $("#offline").hidden = !ended;
         if ($("#open-summary")) $("#open-summary").hidden = !ended;
@@ -398,12 +405,12 @@ export async function runView(app, signal, id) {
     if (controlBusy || terminal()) return;
     if (name === "approve" && (!payload || payload.ticket !== snapshot.pending?.write?.ticket)) return;
     controlBusy = true;
-    const buttons = $$("#control button");
-    buttons.forEach(button => { button.disabled = true; });
+    syncCommandButtons();
     try {
       await api(path + "/" + name, "POST", payload);
       if (signal.aborted) return;
       await sync(await api(path));
+      if (signal.aborted) return;
       if (name === "step" || name === "resume" || name === "approve") move(total(), true);
     } catch (error) {
       if (signal.aborted) return;
@@ -418,7 +425,7 @@ export async function runView(app, signal, id) {
       } else toast(error.message, true);
     } finally {
       controlBusy = false;
-      buttons.forEach(button => { button.disabled = false; });
+      syncCommandButtons();
     }
   }
   $("#open-summary")?.addEventListener("click", () => {
@@ -429,7 +436,7 @@ export async function runView(app, signal, id) {
       <footer><a class="button" href="/api/${path}/summary" id="view-summary" target="_blank" rel="noopener noreferrer">预览摘要</a>
       <a class="button primary" href="/api/${path}/summary?download=true" id="save-summary">${icon("download", 16)}下载摘要</a></footer>`);
   });
-  $("#control").onclick = async event => {
+  commandBar.onclick = async event => {
     const button = event.target.closest("button");
     if (!button) return;
     if (button.id === "edit") return app.edit(request);

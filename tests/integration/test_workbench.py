@@ -161,6 +161,38 @@ async def test_importing_price_question_never_launches_a_cart_operation(page, wo
     assert posts == [root + "/api/lab/preview"] and not manager.jobs
 
 
+async def test_pause_event_cannot_offer_a_step_while_the_pause_reply_is_pending(page, workbench):
+    """The live event can replace the command buttons before the POST response arrives."""
+    root, manager = workbench
+    release = asyncio.Event()
+
+    async def delay_reply(route):
+        reply = await route.fetch()
+        await release.wait()
+        await route.fulfill(response=reply)
+
+    view = manager.submit(RunRequest(scenario="booking", pace_ms=500))
+    path = f"{root}/api/runs/{view.id}"
+    await page.route(path + "/pause", delay_reply)
+    await page.goto(root + "/#run/" + view.id)
+    step = page.locator("[data-command=step]")
+    try:
+        await page.locator("[data-command=pause]").click()
+        await expect(page.locator("#status")).to_contain_text("已暂停")
+        assert await step.is_disabled()
+        assert await page.locator("[data-command=resume]").is_disabled()
+    finally:
+        release.set()
+    await expect(step).to_be_enabled()
+    before = manager.journal.get(view.id).metrics.steps
+    async with page.expect_response(path + "/step"):
+        await step.click()
+    await expect(page.locator("#step-count")).to_contain_text(f"{before + 1} 步")
+    await expect(page.locator("#status")).to_contain_text("已暂停")
+    assert manager.journal.get(view.id).metrics.steps == before + 1
+    await manager.control(view.id, "cancel")
+
+
 async def test_sample_selection_pause_step_resume_replay_export_and_delete(
     page, workbench, tmp_path
 ):
